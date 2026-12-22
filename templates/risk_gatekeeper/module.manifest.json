@@ -1,0 +1,54 @@
+{
+  "module_id": "__MODULE_ID__",
+  "kind": "risk_gatekeeper",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "Independent causal pre-trade & portfolio risk gatekeeper.",
+  "capabilities_required": [
+    "portfolio.holdings",
+    "equities.global.ohlcv"
+  ],
+  "capabilities_provided": [
+    "portfolio.approved_orders"
+  ],
+  "data_modes": [
+    "simulated",
+    "online",
+    "hybrid",
+    "replay"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "check": "/v1/check"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "256m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-__MODULE_ID__",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-__MODULE_ID__",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "__LABEL__",
+    "color": "#ef4444",
+    "panels": [
+      "checks",
+      "vetoes"
+    ]
+  }
+}

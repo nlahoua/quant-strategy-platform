@@ -1,0 +1,9 @@
+# Hardened unprivileged Caddy image for QSP edge overlays (M11.5, Gate G15).
+# Copies the Caddy binary without file capabilities (`cap_net_bind_service`) so Docker can run it
+# with `cap_drop: [ALL]`, `no-new-privileges: true`, `read_only: true`, and non-root UID 10001 on
+# unprivileged ports (:8443 / :8090).
+FROM caddy:2.8-alpine
+RUN cp /usr/bin/caddy /usr/local/bin/caddy && chmod 0755 /usr/local/bin/caddy
+USER 10001:10001
+ENTRYPOINT ["/usr/local/bin/caddy"]
+CMD ["run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

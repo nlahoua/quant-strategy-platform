@@ -1,0 +1,45 @@
+{
+  "module_id": "reference-data",
+  "kind": "source",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "Offline curated public benchmark instrument master metadata (no internet, no private holdings).",
+  "capabilities_required": [],
+  "capabilities_provided": [
+    "instruments.reference"
+  ],
+  "data_modes": [
+    "online"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "refresh": "/v1/refresh"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "256m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-reference-data",
+    "networks": [
+      "qsp_ingest"
+    ],
+    "containers": [
+      {
+        "name": "qsp-reference-data",
+        "role": "main",
+        "networks": [
+          "qsp_ingest"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Reference Data",
+    "color": "#64748b",
+    "panels": []
+  }
+}

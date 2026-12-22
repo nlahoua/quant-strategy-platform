@@ -1,0 +1,68 @@
+{
+  "module_id": "rnd-alpha-lab",
+  "kind": "rnd",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "Autonomous R&D Alpha Lab: AST whitelist gate, networkless execution sandbox, hold-out token ceiling, and full trial accounting.",
+  "capabilities_required": [
+    "equities.us.ohlcv",
+    "macro.us.rates"
+  ],
+  "capabilities_provided": [
+    "rnd.trials"
+  ],
+  "data_modes": [
+    "simulated",
+    "hybrid",
+    "replay"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "experiments": "/v1/experiments"
+  },
+  "resources": {
+    "cpus": 0.75,
+    "memory": "1024m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-rnd-alpha-lab",
+    "networks": [
+      "qsp_compute",
+      "qsp_egress"
+    ],
+    "containers": [
+      {
+        "name": "qsp-rnd-alpha-lab",
+        "role": "main",
+        "networks": [
+          "qsp_compute",
+          "qsp_egress"
+        ]
+      },
+      {
+        "name": "qsp-rnd-sandbox",
+        "role": "sandbox",
+        "networks": []
+      }
+    ]
+  },
+  "egress": {
+    "allow": [
+      "openrouter.ai",
+      "api.openai.com",
+      "generativelanguage.googleapis.com"
+    ]
+  },
+  "ui": {
+    "label": "R&D Alpha Lab",
+    "color": "#a855f7",
+    "panels": [
+      "experiments",
+      "funnel",
+      "staged"
+    ]
+  }
+}

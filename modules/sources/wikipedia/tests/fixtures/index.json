@@ -1,0 +1,36 @@
+[
+ {
+  "host": "en.wikipedia.org",
+  "path": "/w/api.php",
+  "params": {
+   "rvstart": "2026-01-01T00:00:00Z"
+  },
+  "file": "rev1.json"
+ },
+ {
+  "host": "en.wikipedia.org",
+  "path": "/w/api.php",
+  "params": {
+   "rvstart": "2026-02-01T00:00:00Z"
+  },
+  "file": "rev2.json"
+ },
+ {
+  "host": "en.wikipedia.org",
+  "path": "/w/api.php",
+  "params": {
+   "rvstart": "2026-02-10T00:00:00Z"
+  },
+  "file": "rev3.json"
+ },
+ {
+  "host": "wikimedia.org",
+  "path": "/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Test_Alpha_Inc./daily/2026010100/2026010300",
+  "file": "pageviews_alpha.json"
+ },
+ {
+  "host": "wikimedia.org",
+  "path": "/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Renamed_Article/daily/2026010100/2026010300",
+  "status": 404
+ }
+]

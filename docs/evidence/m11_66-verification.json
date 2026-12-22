@@ -1,0 +1,70 @@
+{
+  "milestone": "M11.66",
+  "gate": "G22",
+  "stack_ram_gib": 4.817,
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "group": "HOLDOUT",
+      "name": "sanitize_seed_profile strips oos_*/holdout fields deterministically",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "HOLDOUT",
+      "name": "live /v1/rnd/evolution-context enforces 403 post-cutoff & 200 pre-cutoff",
+      "ok": true,
+      "detail": {
+        "post": 403,
+        "pre": 200,
+        "seeds": 46
+      }
+    },
+    {
+      "group": "SEEDS",
+      "name": "GET /api/modules/rnd-alpha-lab/v1/seeds returns >= 7 sanitized pre-cutoff seeds",
+      "ok": true,
+      "detail": "HTTP 200 n_seeds=46"
+    },
+    {
+      "group": "EVOLUTION",
+      "name": "Gen 0 (0-parent from_scratch) succeeds & populates cumulative_trials_n",
+      "ok": true,
+      "detail": "exp=69e2185cb6 counts={'rejected_ast': 3, 'timeout': 1, 'rejected_sandbox': 1, 'lookahead': 1, 'below_bar': 2, 'redundant_clone': 1} N=232"
+    },
+    {
+      "group": "EVOLUTION",
+      "name": "Gen 1 (1-parent mutation) increments Trial Ledger N & flags redundant_clone",
+      "ok": true,
+      "detail": "exp=e21cee0ae7 gen=1 counts={'redundant_clone': 2} N=232->234"
+    },
+    {
+      "group": "EVOLUTION",
+      "name": "Gen 2 (2-parent crossover) records lineage & monotonic cumulative N",
+      "ok": true,
+      "detail": "exp=791601b574 gen=1 counts={'timeout': 1} N=234->235"
+    },
+    {
+      "group": "CATALOG",
+      "name": "GET /api/data/v1/rnd/catalog exposes multi-gen entries & pre-cutoff equity curves (0 MiB)",
+      "ok": true,
+      "detail": "HTTP 200 entries=44 has_curves=True has_lineage=True"
+    },
+    {
+      "group": "CHARTS",
+      "name": "data-health lazy chunk includes Charts #1-#4 (2D/3D toggles) within gzip-9 budgets",
+      "ok": true,
+      "detail": "main=217702B stage3d=5890B dh=data-health-BjJZTSHd.js"
+    },
+    {
+      "group": "RESOURCES",
+      "name": "total stack RAM < 5.0 GiB with growing Tier-1 catalog",
+      "ok": true,
+      "detail": "4.82 GiB"
+    }
+  ]
+}

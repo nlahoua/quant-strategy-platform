@@ -1,0 +1,52 @@
+{
+  "module_id": "__MODULE_ID__",
+  "kind": "source",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Scaffolded by `qsp module init --kind source`: US Treasury daily 13-week bill rate (replace provider.py).",
+  "capabilities_required": [],
+  "capabilities_provided": [
+    "macro.us.rates"
+  ],
+  "data_modes": [
+    "online"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "refresh": "/v1/refresh"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "384m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-__MODULE_ID__",
+    "networks": [
+      "qsp_ingest",
+      "qsp_egress"
+    ],
+    "containers": [
+      {
+        "name": "qsp-__MODULE_ID__",
+        "role": "main",
+        "networks": [
+          "qsp_ingest",
+          "qsp_egress"
+        ]
+      }
+    ]
+  },
+  "egress": {
+    "allow": [
+      "home.treasury.gov"
+    ]
+  },
+  "ui": {
+    "label": "__LABEL__",
+    "color": "#8e44ad",
+    "panels": []
+  }
+}

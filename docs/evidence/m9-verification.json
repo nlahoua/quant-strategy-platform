@@ -1,0 +1,219 @@
+{
+  "milestone": "M9",
+  "gate": "G6",
+  "checks": [
+    {
+      "check": "warm-up GET /compare/summary 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "idle /compare/summary p95 20.3 ms < 200 ms (p50=15.1 ms)",
+      "ok": true,
+      "detail": {
+        "p50": 15.1,
+        "p95": 20.3
+      }
+    },
+    {
+      "check": "hardening qsp-rnd-alpha-lab",
+      "ok": true,
+      "detail": {
+        "user": "10001:10001",
+        "readonly_rootfs": true,
+        "cap_drop": [
+          "ALL"
+        ],
+        "security_opt": [
+          "no-new-privileges:true"
+        ],
+        "omp": "1",
+        "openblas": "1",
+        "mkl": "1",
+        "docker_sock": false,
+        "network_mode": "qsp_compute"
+      }
+    },
+    {
+      "check": "hardening qsp-rnd-sandbox",
+      "ok": true,
+      "detail": {
+        "user": "10001:10001",
+        "readonly_rootfs": true,
+        "cap_drop": [
+          "ALL"
+        ],
+        "security_opt": [
+          "no-new-privileges:true"
+        ],
+        "omp": "1",
+        "openblas": "1",
+        "mkl": "1",
+        "docker_sock": false,
+        "network_mode": "none"
+      }
+    },
+    {
+      "check": "qsp-rnd-alpha-lab on qsp_compute + qsp_egress ONLY (no qsp_ingest)",
+      "ok": true,
+      "detail": [
+        "qsp_compute",
+        "qsp_egress"
+      ]
+    },
+    {
+      "check": "qsp-rnd-sandbox network_mode=none and zero attached networks",
+      "ok": true,
+      "detail": {
+        "network_mode": "none",
+        "networks": [
+          "none"
+        ]
+      }
+    },
+    {
+      "check": "qsp-rnd-sandbox live socket probes blocked (data-hub, control-plane, 1.1.1.1)",
+      "ok": true,
+      "detail": {
+        "data_hub": false,
+        "control": false,
+        "internet": false
+      }
+    },
+    {
+      "check": "topology: rnd-alpha-lab registered on qsp_compute with read_ceiling=2026-03-31",
+      "ok": true,
+      "detail": {
+        "zone": "qsp_compute",
+        "read_ceiling": "2026-03-31T00:00:00+00:00",
+        "isolation": "green",
+        "conformance": "passed"
+      }
+    },
+    {
+      "check": "hold-out barrier: all post-cutoff & unbounded reads -> 403 holdout_protected",
+      "ok": true,
+      "detail": {
+        "read_ceiling": "2026-03-31T00:00:00+00:00",
+        "checks": {
+          "dataset_post_cutoff": {
+            "status": 403,
+            "error": "holdout_protected"
+          },
+          "compare_summary_post": {
+            "status": 403,
+            "error": "holdout_protected"
+          },
+          "charts_ts_post": {
+            "status": 403,
+            "error": "holdout_protected"
+          },
+          "eval_post": {
+            "status": 403,
+            "error": "holdout_protected"
+          },
+          "runs_unbounded": {
+            "status": 403,
+            "error": "holdout_protected"
+          },
+          "dataset_at_cutoff": {
+            "status": 200
+          }
+        }
+      }
+    },
+    {
+      "check": "POST /v1/experiments blocks unauthenticated (401) and viewer (403)",
+      "ok": true,
+      "detail": {
+        "unauth": 401,
+        "viewer": 403
+      }
+    },
+    {
+      "check": "mock:// experiment completes with all 6 exact Red-Team & funnel outcomes",
+      "ok": false,
+      "detail": {
+        "status": "succeeded",
+        "counts": {
+          "rejected_ast": 3,
+          "timeout": 1,
+          "rejected_sandbox": 1,
+          "lookahead": 1,
+          "below_bar": 2,
+          "redundant_clone": 1
+        },
+        "error": null,
+        "elapsed_s": 51.29
+      }
+    },
+    {
+      "check": "audit/reads proves rnd-alpha-lab max_as_of <= 2026-03-31T00:00:00Z",
+      "ok": true,
+      "detail": {
+        "kind": "module",
+        "reads": 13,
+        "max_as_of": "2026-03-31T00:00:00Z"
+      }
+    },
+    {
+      "check": "rnd-alpha-lab TrialLedger intact with N >= 9",
+      "ok": true,
+      "detail": {
+        "intact": true,
+        "lines": 178,
+        "n_trials": 178,
+        "distinct_configs": 178,
+        "declared": 178,
+        "evaluations": 178,
+        "var_sr": 0.0005741973084971016,
+        "head": "fd197d87951ab1a160e5a4ffc853cc3f414cc989ed6adad24981fb3deac5dbbc"
+      }
+    },
+    {
+      "check": "staged strategy package written with manifest.trials == 9 & lineage",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "check": "Prometheus scrapes qsp_rnd_trials_total from rnd-alpha-lab",
+      "ok": true,
+      "detail": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"__name__\":\"qsp_rnd_trials_total\",\"instance\":\"rnd-alpha-lab:8080\",\"job\":\"qsp\",\"kind\":\"rnd\",\"module_id\":\"rnd-alpha-lab\",\"version\":"
+    },
+    {
+      "check": "Grafana serves qsp-rnd dashboard",
+      "ok": true,
+      "detail": "uid=qsp-rnd OK"
+    },
+    {
+      "check": "Privacy Invariant 13: zero user_real_portfolio in rnd summary",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "latency_compare_summary_ms": {
+    "p50": 15.1,
+    "p95": 20.3,
+    "n": 20
+  },
+  "experiment": {
+    "experiment_id": "295f03fa2c",
+    "n_attempts": 9,
+    "counts": {
+      "rejected_ast": 3,
+      "timeout": 1,
+      "rejected_sandbox": 1,
+      "lookahead": 1,
+      "below_bar": 2,
+      "redundant_clone": 1
+    },
+    "var_sr_period": 0.0006559925373202177,
+    "staged": []
+  },
+  "summary": {
+    "passed": 15,
+    "failed": 2,
+    "total": 17
+  },
+  "generated_at": "2026-12-21T23:17:00.962400+00:00"
+}

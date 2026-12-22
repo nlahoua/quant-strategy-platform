@@ -1,0 +1,66 @@
+{
+  "milestone": "M11.8",
+  "gate": "G18",
+  "stack_ram_gib": 4.709,
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "group": "ISOLATION",
+      "name": "risk-gatekeeper hardened (read_only, cap_drop ALL, <=256m, 0 docker.sock, qsp_compute only)",
+      "ok": true,
+      "detail": "nets=['qsp_compute'] mem=256MiB ro=True"
+    },
+    {
+      "group": "GATEKEEPER",
+      "name": "clean order approved via live risk-gatekeeper",
+      "ok": true,
+      "detail": "approved"
+    },
+    {
+      "group": "GATEKEEPER",
+      "name": "ADV liquidity breach throttles order",
+      "ok": true,
+      "detail": "decision=throttled"
+    },
+    {
+      "group": "GATEKEEPER",
+      "name": "CVaR-99 / sector / ETF overlap breaches trigger hard veto & record audit",
+      "ok": true,
+      "detail": "decision=vetoed reasons=['cvar_99 breached severely (8.000% > 1.5x cap 4.500%)', 'max_drawdown circuit breaker tripped (52.78% > 20.00%)', 'max_sector_weight exceeded (55.00% > 35.00%)', 'etf_overlap warning/cap exceeded (78.00% > 60.00%)']"
+    },
+    {
+      "group": "GATEKEEPER",
+      "name": "GET /v1/vetoes enforces mandatory as_of (400) & lists causal vetoes (200)",
+      "ok": true,
+      "detail": "missing=400 valid=200 count=8"
+    },
+    {
+      "group": "DOSSIER",
+      "name": "GET /api/data/v1/dossier -> 200 static HTML, 0 <script>, inline SVG, CSP default-src 'none'",
+      "ok": true,
+      "detail": "HTTP 200 bytes=9419 csp=default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    },
+    {
+      "group": "PRIVACY",
+      "name": "dossier refuses non-demo_main portfolio_id with HTTP 403 (Invariant 13)",
+      "ok": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "group": "DOSSIER",
+      "name": "qsp dossier writes standalone zero-script HTML",
+      "ok": true,
+      "detail": "exit=0 bytes=9419"
+    },
+    {
+      "group": "RESOURCES",
+      "name": "total stack RAM < 5.0 GiB with risk-gatekeeper active",
+      "ok": true,
+      "detail": "4.71 GiB"
+    }
+  ]
+}

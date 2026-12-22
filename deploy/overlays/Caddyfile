@@ -1,0 +1,30 @@
+# Hardened Caddy TLS terminator for QSP (overlay: qsp_edge only, non-root, zero docker.sock).
+# Serves internal self-signed TLS on :8443 (never binds :80) and disables buffering for SSE streams.
+{
+	admin off
+	auto_https disable_redirects
+	default_sni 127.0.0.1
+	http_port 8080
+	https_port 8443
+	storage file_system {
+		root /tmp/caddy
+	}
+}
+
+localhost:8443, 127.0.0.1:8443 {
+	tls internal
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	reverse_proxy http://gateway:8080 {
+		# Required so /api/control/v1/events SSE updates stream immediately without buffering.
+		flush_interval -1
+		header_up Host {host}
+		header_up X-Forwarded-Proto https
+	}
+}

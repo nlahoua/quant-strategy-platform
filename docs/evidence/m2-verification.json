@@ -1,0 +1,634 @@
+{
+  "verified_at": "2026-12-20T14:43:45.930806+00:00",
+  "duration_s": 214.1,
+  "passed": true,
+  "gates": {
+    "C": true,
+    "S": true,
+    "Q": true,
+    "HY": true,
+    "R": true,
+    "E": true
+  },
+  "skipped": [
+    "wikipedia live refresh"
+  ],
+  "checks": [
+    {
+      "gate": "C",
+      "check": "all 7 catalogue capabilities specified (schema, key, time semantics, rules)",
+      "passed": true,
+      "detail": "data contract 1.0"
+    },
+    {
+      "gate": "C",
+      "check": "M0 schemas unchanged (fingerprints pinned in qsp.lock)",
+      "passed": true,
+      "detail": {
+        "crypto.spot.ohlcv": true,
+        "crypto.perp.funding": true,
+        "macro.us.rates": true
+      }
+    },
+    {
+      "gate": "C",
+      "check": "online modules conform (manifest, compose, zero-trust invariants)",
+      "passed": true,
+      "detail": {
+        "binance": [],
+        "yahoo": [],
+        "kenneth-french": [],
+        "fred": [],
+        "wikipedia": []
+      }
+    },
+    {
+      "gate": "S",
+      "check": "five online sources hot-plugged, registered \u2264 10 s after compose up",
+      "passed": true,
+      "detail": {
+        "binance": 3.3,
+        "yahoo": 3.1,
+        "kenneth-french": 3.4,
+        "fred": 3.3,
+        "wikipedia": 3.6
+      }
+    },
+    {
+      "gate": "S",
+      "check": "each registers from qsp_ingest, runtime isolation probes green",
+      "passed": true,
+      "detail": {
+        "binance": [
+          "qsp_ingest",
+          "green"
+        ],
+        "yahoo": [
+          "qsp_ingest",
+          "green"
+        ],
+        "kenneth-french": [
+          "qsp_ingest",
+          "green"
+        ],
+        "fred": [
+          "qsp_ingest",
+          "green"
+        ],
+        "wikipedia": [
+          "qsp_ingest",
+          "green"
+        ]
+      }
+    },
+    {
+      "gate": "S",
+      "check": "binance refreshed (online)",
+      "passed": true,
+      "detail": "online"
+    },
+    {
+      "gate": "S",
+      "check": "yahoo refreshed (online)",
+      "passed": true,
+      "detail": "online"
+    },
+    {
+      "gate": "S",
+      "check": "kenneth-french refreshed (online)",
+      "passed": true,
+      "detail": "online"
+    },
+    {
+      "gate": "S",
+      "check": "fred refreshed (online)",
+      "passed": true,
+      "detail": "online"
+    },
+    {
+      "gate": "S",
+      "check": "wikipedia live refresh",
+      "passed": true,
+      "skipped": true,
+      "detail": "QSP_HTTP_CONTACT not set in .env (Wikimedia User-Agent policy)"
+    },
+    {
+      "gate": "S",
+      "check": "wikipedia refuses to run without contact info; the pipeline continues (capabilities not required)",
+      "passed": true,
+      "detail": "RuntimeError: Wikimedia's User-Agent policy requires contact information from automated cl"
+    },
+    {
+      "gate": "S",
+      "check": "online pipeline incl. both strategies succeeded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S",
+      "check": "5 capabilities with real rows in the online snapshot",
+      "passed": true,
+      "detail": {
+        "crypto.spot.ohlcv": 413920,
+        "crypto.perp.funding": 4310,
+        "macro.us.rates": 2992,
+        "equities.us.ohlcv": 45338,
+        "equities.us.factors": 64932
+      }
+    },
+    {
+      "gate": "S",
+      "check": "online snapshot has no seed (it cannot be regenerated)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "gate": "S",
+      "check": "second refresh is incremental: re-read rows are recognised as unchanged",
+      "passed": true,
+      "detail": "unchanged 110068, new 12, 24.4s vs 25.5s"
+    },
+    {
+      "gate": "S",
+      "check": "no spurious revisions (float32 recomputation noise of adjusted prices is not a revision)",
+      "passed": true,
+      "detail": "12 revisions"
+    },
+    {
+      "gate": "Q",
+      "check": "faulty rows quarantined with reasons (simulator's planted faults)",
+      "passed": true,
+      "detail": {
+        "high_below_body": 1,
+        "null_value": 1,
+        "knowledge_before_event": 1
+      }
+    },
+    {
+      "gate": "Q",
+      "check": "snapshot manifest counts them, the snapshot excludes them",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "gate": "Q",
+      "check": "`qsp quarantine` lists them",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "gate": "HY",
+      "check": "hybrid pipeline incl. both strategies succeeded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "HY",
+      "check": "provenance per capability: crypto from binance (online), rates from the simulator",
+      "passed": true,
+      "detail": {
+        "alt.attention.pageviews": "simulator/simulated",
+        "crypto.perp.funding": "binance/online",
+        "crypto.spot.ohlcv": "binance/online",
+        "equities.us.factors": "simulator/simulated",
+        "equities.us.ohlcv": "simulator/simulated",
+        "equities.us.universe": "simulator/simulated",
+        "macro.us.rates": "simulator/simulated"
+      }
+    },
+    {
+      "gate": "HY",
+      "check": "the simulated part keeps its seed",
+      "passed": true,
+      "detail": 2026
+    },
+    {
+      "gate": "HY",
+      "check": "Merkle root covers partitions and their native modes (verify)",
+      "passed": true,
+      "detail": "69f77bfd8468"
+    },
+    {
+      "gate": "HY",
+      "check": "each source refreshed in its native mode, only routed capabilities",
+      "passed": true,
+      "detail": {
+        "binance": "online",
+        "simulator": "simulated"
+      }
+    },
+    {
+      "gate": "HY",
+      "check": "cross-mode guard: [hybrid] next to [online] without flag \u2192 409",
+      "passed": true,
+      "detail": {
+        "strat-trend-carry": "online",
+        "strat-garch-breakout": "hybrid"
+      }
+    },
+    {
+      "gate": "HY",
+      "check": "allowed explicitly \u2192 200 and flagged mixed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "R",
+      "check": "freeze pins the hybrid snapshot in qsp.lock and writes a bundle",
+      "passed": true,
+      "detail": ".qsp/snapshots/69f77bfd84688c185d2a2a9e91ca74e1e169cf93a1040c8e733a23441e871f23.tar (109.7 MiB)"
+    },
+    {
+      "gate": "R",
+      "check": "bundle sha256 matches qsp.lock",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "R",
+      "check": "bundle imports into an empty store: every partition and the Merkle root verify",
+      "passed": true,
+      "detail": "4.08s, 784 partitions"
+    },
+    {
+      "gate": "R",
+      "check": "replay pipeline succeeded without any source",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "R",
+      "check": "replay reproduces the hybrid backtests bit-for-bit (returns hash)",
+      "passed": true,
+      "detail": {
+        "strat-garch-breakout": true,
+        "strat-trend-carry": true
+      }
+    },
+    {
+      "gate": "E",
+      "check": "online source: internet + ingest reachable, nothing else",
+      "passed": true,
+      "detail": {
+        "internet (data-api.binance.vision:443)": true,
+        "data-hub ingest listener": true,
+        "data-hub compute listener": false,
+        "compute port on the ingest address": false,
+        "gateway": false,
+        "another egress member (yahoo via qsp_egress)": false,
+        "a strategy (garch-breakout)": false
+      }
+    },
+    {
+      "gate": "E",
+      "check": "strat-garch-breakout: no internet",
+      "passed": true,
+      "detail": {
+        "internet (1.1.1.1:443)": false,
+        "internet (data-api.binance.vision)": false
+      }
+    },
+    {
+      "gate": "E",
+      "check": "simulator: no internet",
+      "passed": true,
+      "detail": {
+        "internet (1.1.1.1:443)": false,
+        "internet (data-api.binance.vision)": false
+      }
+    },
+    {
+      "gate": "E",
+      "check": "strategies cannot reach online sources",
+      "passed": true,
+      "detail": {
+        "binance module": false,
+        "wikipedia module": false
+      }
+    },
+    {
+      "gate": "E",
+      "check": "qsp_egress has enable_icc=false",
+      "passed": true,
+      "detail": "false"
+    }
+  ],
+  "evidence": {
+    "data_contract": {
+      "version": "1.0",
+      "capabilities": {
+        "crypto.spot.ohlcv": {
+          "key": [
+            "symbol",
+            "event_time"
+          ],
+          "event_time": "bar close",
+          "knowledge_time": "bar close: exchange data is final when the bar closes; open bars are never ingested"
+        },
+        "crypto.perp.funding": {
+          "key": [
+            "symbol",
+            "event_time"
+          ],
+          "event_time": "funding settlement",
+          "knowledge_time": "settlement time"
+        },
+        "macro.us.rates": {
+          "key": [
+            "symbol",
+            "event_time"
+          ],
+          "event_time": "observation date 00:00 UTC",
+          "knowledge_time": "observation date + 1 day (publication lag); revisions: first seen by the platform"
+        },
+        "equities.us.ohlcv": {
+          "key": [
+            "symbol",
+            "event_time"
+          ],
+          "event_time": "session close (21:00 UTC upper bound of the NYSE close)",
+          "knowledge_time": "session close; every retroactive change of adj_close (dividends, splits) is a new row, first seen by the platform"
+        },
+        "equities.us.universe": {
+          "key": [
+            "index_id",
+            "symbol",
+            "event_time"
+          ],
+          "event_time": "date the membership changed (the listed date added; for removals the first revision without it)",
+          "knowledge_time": "timestamp of the first source revision that shows the change (never before event_time)"
+        },
+        "equities.us.factors": {
+          "key": [
+            "symbol",
+            "event_time"
+          ],
+          "event_time": "trading day 00:00 UTC",
+          "knowledge_time": "min(trading day + 60 days, fetch time): the library is updated monthly with a lag; revisions of the CRSP vintage are new rows, first seen by the platform"
+        },
+        "alt.attention.pageviews": {
+          "key": [
+            "symbol",
+            "event_time"
+          ],
+          "event_time": "day 00:00 UTC",
+          "knowledge_time": "day + 36 hours (daily pageview data is published within a day of the day's end)"
+        }
+      }
+    },
+    "hot_plug_registration_s": {
+      "binance": 3.3,
+      "yahoo": 3.1,
+      "kenneth-french": 3.4,
+      "fred": 3.3,
+      "wikipedia": 3.6
+    },
+    "online_first_refresh": {
+      "pipeline_s": 25.5,
+      "snapshot": "1bccaa43b082d09ed4708f18df9e08a8fa6e2e56ec7564a4d2c1bd4d6dde2a27",
+      "capabilities": {
+        "crypto.perp.funding": {
+          "source": "binance",
+          "rows": 4310,
+          "symbols": 2,
+          "min_event_time": "2025-01-01T08:00:00Z",
+          "max_event_time": "2026-12-20T08:00:00Z",
+          "quarantined": 0
+        },
+        "crypto.spot.ohlcv": {
+          "source": "binance",
+          "rows": 413920,
+          "symbols": 2,
+          "min_event_time": "2025-01-01T00:05:00Z",
+          "max_event_time": "2026-12-20T14:40:00Z",
+          "quarantined": 0
+        },
+        "equities.us.factors": {
+          "source": "kenneth-french",
+          "rows": 64932,
+          "symbols": 7,
+          "min_event_time": "1990-01-02T00:00:00Z",
+          "max_event_time": "2026-10-30T00:00:00Z",
+          "quarantined": 0
+        },
+        "equities.us.ohlcv": {
+          "source": "yahoo",
+          "rows": 45338,
+          "symbols": 15,
+          "min_event_time": "2015-01-02T21:00:00Z",
+          "max_event_time": "2026-12-18T21:00:00Z",
+          "quarantined": 0
+        },
+        "macro.us.rates": {
+          "source": "fred",
+          "rows": 2992,
+          "symbols": 1,
+          "min_event_time": "2015-01-02T00:00:00Z",
+          "max_event_time": "2026-12-18T00:00:00Z",
+          "quarantined": 0
+        }
+      },
+      "sources": {
+        "wikipedia": null,
+        "fred": {
+          "session_id": "cdac347d7086451d98aa117025486561",
+          "series": "US Treasury TBILL13W (no FRED_API_KEY)",
+          "requests": 1,
+          "pushed": {
+            "macro.us.rates": {
+              "accepted": 0,
+              "quarantined": 0,
+              "unchanged": 9,
+              "revisions": 0
+            }
+          }
+        },
+        "binance": {
+          "session_id": "89739b7991dc45afb3734edec833545a",
+          "requests": 4,
+          "pushed": {
+            "crypto.spot.ohlcv": {
+              "accepted": 22,
+              "quarantined": 0,
+              "unchanged": 2,
+              "revisions": 0
+            },
+            "crypto.perp.funding": {
+              "accepted": 0,
+              "quarantined": 0,
+              "unchanged": 2,
+              "revisions": 0
+            }
+          }
+        },
+        "kenneth-french": {
+          "session_id": "fc8c0b66cc8c409ab4befbf831408648",
+          "vintages": {
+            "F-F_Research_Data_5_Factors_2x3_daily_CSV.zip": "2026-12-08T21:24:11+00:00",
+            "F-F_Momentum_Factor_daily_CSV.zip": "2026-12-08T21:24:12+00:00"
+          },
+          "pushed": {
+            "equities.us.factors": {
+              "accepted": 0,
+              "quarantined": 0,
+              "unchanged": 64932,
+              "revisions": 0
+            }
+          }
+        },
+        "yahoo": {
+          "session_id": "281aa864ab6b4bfd8538bb4bdca4f0dc",
+          "requests": 15,
+          "pushed": {
+            "equities.us.ohlcv": {
+              "accepted": 14,
+              "quarantined": 0,
+              "unchanged": 45121,
+              "revisions": 14
+            }
+          },
+          "failed": {}
+        }
+      }
+    },
+    "online_kpis": {
+      "strat-garch-breakout": {
+        "sharpe": -1.4173091636750301,
+        "cagr": -0.3594305658671847,
+        "max_drawdown": -0.5792936197363932,
+        "psr": 0.04178270769216762,
+        "dsr": 0.00015432737880025877,
+        "verdict": "red",
+        "n_trials": 12
+      },
+      "strat-trend-carry": {
+        "sharpe": -0.08205947469324257,
+        "cagr": 0.02455038699284584,
+        "max_drawdown": -0.11942385876814232,
+        "psr": 0.45826923274373454,
+        "dsr": 0.29952357755125836,
+        "verdict": "red",
+        "n_trials": 6
+      }
+    },
+    "online_second_refresh": {
+      "pipeline_s": 24.4,
+      "pushed": {
+        "macro.us.rates": {
+          "accepted": 0,
+          "quarantined": 0,
+          "unchanged": 9,
+          "revisions": 0
+        },
+        "crypto.spot.ohlcv": {
+          "accepted": 0,
+          "quarantined": 0,
+          "unchanged": 2,
+          "revisions": 0
+        },
+        "crypto.perp.funding": {
+          "accepted": 0,
+          "quarantined": 0,
+          "unchanged": 2,
+          "revisions": 0
+        },
+        "equities.us.factors": {
+          "accepted": 0,
+          "quarantined": 0,
+          "unchanged": 64932,
+          "revisions": 0
+        },
+        "equities.us.ohlcv": {
+          "accepted": 12,
+          "quarantined": 0,
+          "unchanged": 45123,
+          "revisions": 12
+        }
+      }
+    },
+    "quarantine": {
+      "crypto.spot.ohlcv": {
+        "high_below_body": 1,
+        "null_value": 1,
+        "knowledge_before_event": 1
+      }
+    },
+    "quarantine_online_capabilities": {},
+    "hybrid": {
+      "snapshot": "69f77bfd84688c185d2a2a9e91ca74e1e169cf93a1040c8e733a23441e871f23",
+      "provenance": {
+        "alt.attention.pageviews": [
+          "simulator",
+          "simulated"
+        ],
+        "crypto.perp.funding": [
+          "binance",
+          "online"
+        ],
+        "crypto.spot.ohlcv": [
+          "binance",
+          "online"
+        ],
+        "equities.us.factors": [
+          "simulator",
+          "simulated"
+        ],
+        "equities.us.ohlcv": [
+          "simulator",
+          "simulated"
+        ],
+        "equities.us.universe": [
+          "simulator",
+          "simulated"
+        ],
+        "macro.us.rates": [
+          "simulator",
+          "simulated"
+        ]
+      },
+      "kpis": {
+        "strat-cluster-momentum": {
+          "sharpe": 1.2559428323445427,
+          "cagr": 0.21552178543991563,
+          "max_drawdown": -0.08600661934649467,
+          "psr": 0.9445751101791814,
+          "dsr": 0.910148432343098,
+          "verdict": "yellow",
+          "n_trials": 6
+        },
+        "strat-garch-breakout": {
+          "sharpe": -1.4928391335681168,
+          "cagr": -0.3633826779856697,
+          "max_drawdown": -0.5747647528631878,
+          "psr": 0.03294799311644781,
+          "dsr": 6.071015702371603e-05,
+          "verdict": "red",
+          "n_trials": 12
+        },
+        "strat-sentiment": {
+          "sharpe": 1.9352804013563916,
+          "cagr": 0.21561135089259964,
+          "max_drawdown": -0.06904557030756975,
+          "psr": 0.9936537406931581,
+          "dsr": 0.9654472747972005,
+          "verdict": "green",
+          "n_trials": 6
+        },
+        "strat-trend-carry": {
+          "sharpe": -0.3832472594981581,
+          "cagr": -0.006163985258895721,
+          "max_drawdown": -0.11942385876814177,
+          "psr": 0.3123909648229456,
+          "dsr": 0.18523460461742763,
+          "verdict": "red",
+          "n_trials": 6
+        }
+      }
+    },
+    "replay": {
+      "snapshot": "69f77bfd84688c185d2a2a9e91ca74e1e169cf93a1040c8e733a23441e871f23",
+      "bundle_mib": 109.75
+    }
+  },
+  "environment": "Docker Desktop | 6.6.87.2-microsoft-standard-WSL2 | 16 CPU | server 29.9.3"
+}

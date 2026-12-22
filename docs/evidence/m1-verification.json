@@ -1,0 +1,417 @@
+{
+  "verified_at": "2026-12-20T14:40:10.652291+00:00",
+  "duration_s": 120.5,
+  "passed": true,
+  "gates": {
+    "H": true,
+    "G8": true,
+    "G7": true
+  },
+  "checks": [
+    {
+      "gate": "H",
+      "check": "static conformance: every module and the core (contract 1.1, invariants 1\u201312)",
+      "passed": true,
+      "detail": "12 units clean"
+    },
+    {
+      "gate": "H",
+      "check": "qsp_egress created with enable_icc=false",
+      "passed": true,
+      "detail": "false"
+    },
+    {
+      "gate": "H",
+      "check": "egress: container \u219b container (positive control on a normal bridge connects)",
+      "passed": true,
+      "detail": {
+        "reference_bridge": true,
+        "qsp_egress": false
+      }
+    },
+    {
+      "gate": "H",
+      "check": "reads need a token: module without token \u2192 401 (direct and via the gateway)",
+      "passed": true,
+      "detail": {
+        "direct": 401,
+        "via_gateway": 401
+      }
+    },
+    {
+      "gate": "H",
+      "check": "browser via the gateway gets the read-only viewer token \u2192 200",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "H",
+      "check": "reads are attributed per module (audit log, after a fresh backtest of strat-trend-carry)",
+      "passed": true,
+      "detail": {
+        "pipeline": "succeeded",
+        "admin": 309,
+        "strat-garch-breakout": 2,
+        "strat-sentiment": 15,
+        "strat-cluster-momentum": 4,
+        "strat-trend-carry": 6,
+        "viewer": 3,
+        "strat-g2-probe-4222a5": 1
+      }
+    },
+    {
+      "gate": "H",
+      "check": "no container mounts the Docker socket",
+      "passed": true,
+      "detail": "12 containers inspected"
+    },
+    {
+      "gate": "H",
+      "check": "every running container: read-only, cap_drop ALL, no-new-privileges, non-root, limits, healthcheck",
+      "passed": true,
+      "detail": "12 containers"
+    },
+    {
+      "gate": "H",
+      "check": "control-plane restart: every module re-registers (backoff + jitter) \u2264 15 s",
+      "passed": true,
+      "detail": "2.32s after the API was back (3.49s restart)"
+    },
+    {
+      "gate": "G8",
+      "check": "qsp module add grafana-observability",
+      "passed": true,
+      "detail": "10.0s incl. build; prometheus SD 0.0s)"
+    },
+    {
+      "gate": "G8",
+      "check": "Prometheus discovers every module and the core via HTTP-SD \u2264 10 s",
+      "passed": true,
+      "detail": "9.42s after registration"
+    },
+    {
+      "gate": "G8",
+      "check": "all targets scraped successfully (health up)",
+      "passed": true,
+      "detail": {
+        "grafana-observability": [
+          "up",
+          "http://grafana-observability:8080/metrics"
+        ],
+        "simulator": [
+          "up",
+          "http://control-plane:8000/v1/metrics/proxy/simulator"
+        ],
+        "strat-cluster-momentum": [
+          "up",
+          "http://strat-cluster-momentum:8080/metrics"
+        ],
+        "strat-garch-breakout": [
+          "up",
+          "http://strat-garch-breakout:8080/metrics"
+        ],
+        "strat-sentiment": [
+          "up",
+          "http://strat-sentiment:8080/metrics"
+        ],
+        "strat-trend-carry": [
+          "up",
+          "http://strat-trend-carry:8080/metrics"
+        ],
+        "control-plane": [
+          "up",
+          "http://control-plane:8000/metrics"
+        ],
+        "data-hub": [
+          "up",
+          "http://data-hub:8000/metrics"
+        ]
+      }
+    },
+    {
+      "gate": "G8",
+      "check": "ingest-zone module scraped through the control-plane metrics proxy",
+      "passed": true,
+      "detail": [
+        "up",
+        "http://control-plane:8000/v1/metrics/proxy/simulator"
+      ]
+    },
+    {
+      "gate": "G8",
+      "check": "Prometheus config (running container): http_sd_configs only \u2013 no static targets, no docker_sd",
+      "passed": true,
+      "detail": [
+        "http_sd_configs"
+      ]
+    },
+    {
+      "gate": "G8",
+      "check": "Grafana reachable through the gateway module route",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "G8",
+      "check": "dashboards provisioned without a manual step",
+      "passed": true,
+      "detail": [
+        "qsp-data-hub",
+        "qsp-network",
+        "qsp-platform",
+        "qsp-runs"
+      ]
+    },
+    {
+      "gate": "G8",
+      "check": "dashboard datasource answers (registry metric through Grafana \u2192 Prometheus)",
+      "passed": true,
+      "detail": "sum(qsp_registry_modules) = 6, registry 6"
+    },
+    {
+      "gate": "G7",
+      "check": "zones egress / ingest / compute / edge / none",
+      "passed": true,
+      "detail": [
+        "none",
+        "qsp_compute",
+        "qsp_edge",
+        "qsp_egress",
+        "qsp_ingest"
+      ]
+    },
+    {
+      "gate": "G7",
+      "check": "core containers present and healthy (HTTP checks, no socket)",
+      "passed": true,
+      "detail": {
+        "gateway": "healthy",
+        "control-plane": "healthy",
+        "data-hub": "healthy",
+        "ui-workbench": "healthy"
+      }
+    },
+    {
+      "gate": "G7",
+      "check": "every registered module is on the map with a live heartbeat",
+      "passed": true,
+      "detail": {
+        "grafana-observability": "ttl 13.61s, 3 hb",
+        "simulator": "ttl 14.54s, 7 hb",
+        "strat-cluster-momentum": "ttl 10.88s, 6 hb",
+        "strat-garch-breakout": "ttl 14.45s, 7 hb",
+        "strat-sentiment": "ttl 14.45s, 7 hb",
+        "strat-trend-carry": "ttl 14.59s, 7 hb"
+      }
+    },
+    {
+      "gate": "G7",
+      "check": "capability flows source \u2192 data-hub \u2192 strategy \u2192 results",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "gate": "G7",
+      "check": "declared zone = observed zone (registration source IP)",
+      "passed": true,
+      "detail": {
+        "grafana-observability": [
+          "qsp_compute",
+          "qsp_compute"
+        ],
+        "simulator": [
+          "qsp_ingest",
+          "qsp_ingest"
+        ],
+        "strat-cluster-momentum": [
+          "qsp_compute",
+          "qsp_compute"
+        ],
+        "strat-garch-breakout": [
+          "qsp_compute",
+          "qsp_compute"
+        ],
+        "strat-sentiment": [
+          "qsp_compute",
+          "qsp_compute"
+        ],
+        "strat-trend-carry": [
+          "qsp_compute",
+          "qsp_compute"
+        ]
+      }
+    },
+    {
+      "gate": "G7",
+      "check": "runtime isolation probes green for every module",
+      "passed": true,
+      "detail": {
+        "grafana-observability": "green",
+        "simulator": "green",
+        "strat-cluster-momentum": "green",
+        "strat-garch-breakout": "green",
+        "strat-sentiment": "green",
+        "strat-trend-carry": "green"
+      }
+    },
+    {
+      "gate": "G7",
+      "check": "contract endpoints answered after registration (conformance)",
+      "passed": true,
+      "detail": {
+        "grafana-observability": "passed",
+        "simulator": "passed",
+        "strat-cluster-momentum": "passed",
+        "strat-garch-breakout": "passed",
+        "strat-sentiment": "passed",
+        "strat-trend-carry": "passed"
+      }
+    },
+    {
+      "gate": "G7",
+      "check": "hot-plugged module appears on the map \u2264 5 s after container start",
+      "passed": true,
+      "detail": "2.33s"
+    },
+    {
+      "gate": "G8",
+      "check": "hot-plugged module becomes a Prometheus target \u2264 10 s (HTTP-SD)",
+      "passed": true,
+      "detail": "8.81s after it appeared on the map"
+    },
+    {
+      "gate": "G7",
+      "check": "its isolation probes report green",
+      "passed": true,
+      "detail": "0.01s"
+    },
+    {
+      "gate": "G7",
+      "check": "SIGTERM \u2192 disappears from the map at once",
+      "passed": true,
+      "detail": "0.0s"
+    },
+    {
+      "gate": "G7",
+      "check": "qsp doctor finds no shadow containers",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "gate": "G7",
+      "check": "negative test: a rogue container on qsp_compute is reported as shadow",
+      "passed": true,
+      "detail": [
+        "qsp-rogue-m1"
+      ]
+    },
+    {
+      "gate": "G7",
+      "check": "workbench ships the 'Architecture & Network Map' view",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G8",
+      "check": "qsp module remove grafana-observability \u2192 gone from the registry",
+      "passed": true,
+      "detail": "5.6s total"
+    },
+    {
+      "gate": "G8",
+      "check": "gateway answers 'module not installed' afterwards",
+      "passed": true,
+      "detail": 404
+    },
+    {
+      "gate": "G8",
+      "check": "core untouched: all core containers healthy, no observability container left",
+      "passed": true,
+      "detail": {
+        "qsp-gateway": "healthy",
+        "qsp-control-plane": "healthy",
+        "qsp-data-hub": "healthy",
+        "qsp-ui-workbench": "healthy"
+      }
+    },
+    {
+      "gate": "G8",
+      "check": "other modules stay registered",
+      "passed": true,
+      "detail": [
+        "simulator",
+        "strat-cluster-momentum",
+        "strat-garch-breakout",
+        "strat-sentiment",
+        "strat-trend-carry"
+      ]
+    }
+  ],
+  "evidence": {
+    "h_icc": {
+      "reference_bridge": true,
+      "qsp_egress": false
+    },
+    "h_tokens": {
+      "module_without_token": {
+        "direct": 401,
+        "via_gateway": 401
+      },
+      "browser_via_gateway": 200
+    },
+    "h_control_plane_restart": {
+      "api_back_s": 3.49,
+      "all_reregistered_after_s": 2.32,
+      "modules": [
+        "grafana-observability",
+        "simulator",
+        "strat-cluster-momentum",
+        "strat-garch-breakout",
+        "strat-sentiment",
+        "strat-trend-carry"
+      ]
+    },
+    "g8_targets": {
+      "grafana-observability": [
+        "up",
+        "http://grafana-observability:8080/metrics"
+      ],
+      "simulator": [
+        "up",
+        "http://control-plane:8000/v1/metrics/proxy/simulator"
+      ],
+      "strat-cluster-momentum": [
+        "up",
+        "http://strat-cluster-momentum:8080/metrics"
+      ],
+      "strat-garch-breakout": [
+        "up",
+        "http://strat-garch-breakout:8080/metrics"
+      ],
+      "strat-sentiment": [
+        "up",
+        "http://strat-sentiment:8080/metrics"
+      ],
+      "strat-trend-carry": [
+        "up",
+        "http://strat-trend-carry:8080/metrics"
+      ],
+      "control-plane": [
+        "up",
+        "http://control-plane:8000/metrics"
+      ],
+      "data-hub": [
+        "up",
+        "http://data-hub:8000/metrics"
+      ]
+    },
+    "g8_hotplug_prometheus_s": 8.81,
+    "g7_hotplug": {
+      "appear_s": 2.33,
+      "green_s": 0.01,
+      "gone_after_stop_s": 0.0,
+      "stop_total_s": 0.84
+    }
+  },
+  "environment": "Docker Desktop | 6.6.87.2-microsoft-standard-WSL2 | 16 CPU | server 29.9.3"
+}

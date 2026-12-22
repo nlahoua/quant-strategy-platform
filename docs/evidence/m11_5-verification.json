@@ -1,0 +1,248 @@
+{
+  "milestone": "M11.5",
+  "gate": "G15",
+  "summary": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0
+  },
+  "bundles_live_gzip_bytes": {
+    "main": 217675,
+    "layout_worker": 450160,
+    "stage3d": 5729
+  },
+  "latency_ms": {
+    "compare_summary_warm": {
+      "p50_ms": 17.09,
+      "p95_ms": 20.31,
+      "p99_ms": 22.09
+    },
+    "compare_validation_warm": {
+      "p50_ms": 17.51,
+      "p95_ms": 25.37,
+      "p99_ms": 27.59
+    },
+    "overview_regime_warm": {
+      "p50_ms": 4.93,
+      "p95_ms": 5.49,
+      "p99_ms": 5.83
+    },
+    "dsp_indices_warm": {
+      "p50_ms": 8.39,
+      "p95_ms": 10.66,
+      "p99_ms": 12.49
+    },
+    "terminal_4view_first_ms": 256.87,
+    "terminal_4view_warm": {
+      "p50_ms": 22.51,
+      "p95_ms": 27.68,
+      "p99_ms": 27.99
+    }
+  },
+  "checks": [
+    {
+      "group": "OVERLAY",
+      "name": "docker-compose.https.yml passes Zero-Trust hardening invariants",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "OVERLAY",
+      "name": "docker-compose.https.yml docker compose config valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "OVERLAY",
+      "name": "docker-compose.direct.yml passes Zero-Trust hardening invariants",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "OVERLAY",
+      "name": "docker-compose.direct.yml docker compose config valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "BUNDLE",
+      "name": "gzip-9 budgets met after UI overhaul (main<260KiB, worker<600KiB, stage3d<15KiB)",
+      "ok": true,
+      "detail": "main=217675B worker=450160B stage3d=5729B"
+    },
+    {
+      "group": "ENV",
+      "name": "qsp doctor --mode online prints zero raw .env contact/secret values",
+      "ok": true,
+      "detail": "checked=2 exit=0"
+    },
+    {
+      "group": "ENV",
+      "name": "qsp doctor --mode online shows news-flow & rnd-alpha-lab readiness",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "SEC",
+      "name": "zero .env online secrets injected into qsp_compute containers",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "ONLINE",
+      "name": "LlmClient zero-key local Ollama endpoint falls back cleanly to mock://",
+      "ok": true,
+      "detail": {
+        "provider": "mock-catalog-v1",
+        "fallback_used": true
+      }
+    },
+    {
+      "group": "ONLINE",
+      "name": "cached S&P-500 + Wikipedia backfill snapshot present in data-hub",
+      "ok": true,
+      "detail": {
+        "snapshot": "76b1216f49c3",
+        "yahoo_rows": 1449035,
+        "wiki_uni_rows": 636,
+        "wiki_pv_rows": 226145
+      }
+    },
+    {
+      "group": "ONLINE",
+      "name": "zero raw third-party market dumps written to Git workspace",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "ONLINE",
+      "name": "fred live refresh succeeds (DTB3 key or TBILL13W zero-key fallback)",
+      "ok": true,
+      "detail": {
+        "step": "refresh",
+        "pushed": {
+          "macro.us.rates": {
+            "accepted": 1,
+            "quarantined": 0,
+            "unchanged": 9,
+            "revisions": 0
+          }
+        },
+        "series": "US Treasury TBILL13W (no FRED_API_KEY)"
+      }
+    },
+    {
+      "group": "ONLINE",
+      "name": "news-flow live refresh succeeds (RSS ok; SEC EDGAR requires email contact)",
+      "ok": true,
+      "detail": {
+        "sources_ok": [
+          "yahoo-rss",
+          "coindesk-rss"
+        ],
+        "skipped": [],
+        "errors": {
+          "sec-edgar": "www.sec.gov/cgi-bin/browse-edgar: HTTP 403"
+        }
+      }
+    },
+    {
+      "group": "SEC",
+      "name": "qsp-news-flow logs contain zero private portfolio identifiers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "HTTPS",
+      "name": "Caddy TLS overlay started & healthy on qsp_edge",
+      "ok": true,
+      "detail": "healthy"
+    },
+    {
+      "group": "HTTPS",
+      "name": "qsp-tls-proxy attached to qsp_edge only with zero docker.sock",
+      "ok": true,
+      "detail": "nets=qsp_edge"
+    },
+    {
+      "group": "HTTPS",
+      "name": "GET https://127.0.0.1:8443/healthz -> 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "HTTPS",
+      "name": "GET https://127.0.0.1:8443/api/data/v1/compare/summary -> 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "HTTPS",
+      "name": "SSE /api/control/v1/events streams over HTTPS",
+      "ok": true,
+      "detail": "text/event-stream; charset=utf-8"
+    },
+    {
+      "group": "HTTPS",
+      "name": "HTTP :8088 works in parallel with zero Secure-only cookies",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "HTTPS",
+      "name": "qsp doctor reports 0 shadow containers & recognizes Edge overlay",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "group": "PERF",
+      "name": "warm /v1/compare/summary p50 < 50 ms & p95 < 100 ms",
+      "ok": true,
+      "detail": {
+        "p50_ms": 17.09,
+        "p95_ms": 20.31,
+        "p99_ms": 22.09
+      }
+    },
+    {
+      "group": "PERF",
+      "name": "warm /v1/compare/validation p50 < 50 ms & p95 < 100 ms",
+      "ok": true,
+      "detail": {
+        "p50_ms": 17.51,
+        "p95_ms": 25.37,
+        "p99_ms": 27.59
+      }
+    },
+    {
+      "group": "PERF",
+      "name": "warm /v1/overview/regime p50 < 50 ms & p95 < 100 ms",
+      "ok": true,
+      "detail": {
+        "p50_ms": 4.93,
+        "p95_ms": 5.49,
+        "p99_ms": 5.83
+      }
+    },
+    {
+      "group": "PERF",
+      "name": "warm /v1/dsp/indices p50 < 50 ms & p95 < 100 ms",
+      "ok": true,
+      "detail": {
+        "p50_ms": 8.39,
+        "p95_ms": 10.66,
+        "p99_ms": 12.49
+      }
+    },
+    {
+      "group": "PERF",
+      "name": "warm 4-view terminal scrubber p50 < 120 ms & p95 < 250 ms (G10 SLA: 300 ms)",
+      "ok": true,
+      "detail": {
+        "p50_ms": 22.51,
+        "p95_ms": 27.68,
+        "p99_ms": 27.99
+      }
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+# Observability as a plug-in (PLAN 3.12): attached to qsp_compute ONLY, reachable through the gateway at
+# /api/modules/grafana-observability/. Prometheus finds every target through the control-plane registry
+# (http_sd_configs) – no static targets, no docker_sd, no Docker socket. Ingest-zone modules are scraped
+# through the control-plane's metrics proxy. The images are foreign: a lease-agent registers them.
+#
+#   qsp module add grafana-observability        (or: qsp up --monitoring)
+#   qsp module remove grafana-observability     the core is untouched
+name: qsp-mod-grafana-observability
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+x-health: &health
+  interval: 5s
+  timeout: 3s
+  retries: 36
+  start_period: 10s
+
+services:
+  grafana-observability:
+    <<: *hardening
+    build:
+      context: ../../..
+      dockerfile: modules/observability/grafana_observability/grafana/Dockerfile
+    image: qsp/grafana-observability-grafana:0.1.0
+    container_name: qsp-grafana-observability
+    hostname: grafana-observability          # = module_id: DNS name and gateway route
+    user: "472:0"
+    environment:
+      GF_SERVER_HTTP_PORT: "8080"
+      GF_SERVER_ROOT_URL: "http://localhost:${WEB_PORT:-8088}/api/modules/grafana-observability/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "false"   # the gateway strips the prefix
+      GF_SECURITY_ADMIN_PASSWORD: ${QSP_GRAFANA_ADMIN_PASSWORD:?start the module with 'qsp module add'}
+      GF_SECURITY_COOKIE_SAMESITE: strict
+      GF_AUTH_ANONYMOUS_ENABLED: "true"        # read-only, and the gateway binds to 127.0.0.1 only
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"   # qsp_compute has no internet by design
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: "true"
+      GF_LIVE_MAX_CONNECTIONS: "0"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/qsp-platform.json
+      GF_LOG_MODE: console
+    networks: [qsp_compute]
+    expose: ["8080"]
+    volumes:
+      - qsp_grafana:/var/lib/grafana
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cpus: 0.5
+    mem_limit: 320m
+    pids_limit: 256
+    stop_grace_period: 10s
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+    labels: { io.qsp.role: module, io.qsp.module_id: grafana-observability, io.qsp.kind: observability, io.qsp.container: grafana }
+
+  grafana-observability-prometheus:
+    <<: *hardening
+    build:
+      context: ../../..
+      dockerfile: modules/observability/grafana_observability/prometheus/Dockerfile
+    image: qsp/grafana-observability-prometheus:0.1.0
+    container_name: qsp-obs-prometheus
+    hostname: qsp-obs-prometheus
+    user: "65534:65534"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --web.listen-address=:9090
+    networks: [qsp_compute]
+    expose: ["9090"]
+    volumes:
+      - qsp_prometheus:/prometheus
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cpus: 0.5
+    mem_limit: 320m
+    pids_limit: 128
+    stop_grace_period: 10s
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+    labels: { io.qsp.role: module, io.qsp.module_id: grafana-observability, io.qsp.kind: observability, io.qsp.container: prometheus }
+
+  grafana-observability-agent:
+    <<: *hardening
+    build:
+      context: ../../..
+      dockerfile: modules/observability/grafana_observability/agent/Dockerfile
+      args: { QSP_BASE: "qsp-base:${QSP_BASE_TAG:-local}" }
+    image: qsp/grafana-observability-agent:0.1.0
+    container_name: qsp-obs-lease-agent
+    hostname: qsp-obs-lease-agent
+    user: "10001:10001"
+    environment:
+      QSP_CONTROL_URL: http://control-plane:8000
+      QSP_AGENT_TARGETS: http://grafana-observability:8080/api/health,http://qsp-obs-prometheus:9090/-/ready
+    networks: [qsp_compute]
+    expose: ["8081"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cpus: 0.5
+    mem_limit: 160m
+    pids_limit: 64
+    stop_grace_period: 10s
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/health', timeout=2)"]
+    labels: { io.qsp.role: module, io.qsp.module_id: grafana-observability, io.qsp.kind: observability, io.qsp.container: lease-agent }
+
+networks:
+  qsp_compute:
+    external: true
+    name: qsp_compute
+
+volumes:
+  qsp_prometheus: { name: qsp_prometheus }
+  qsp_grafana: { name: qsp_grafana }

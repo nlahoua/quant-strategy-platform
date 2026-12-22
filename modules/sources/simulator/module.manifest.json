@@ -1,0 +1,63 @@
+{
+  "module_id": "simulator",
+  "kind": "source",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Deterministic bitemporal markets: crypto (GARCH/Student-t/regimes, planted signals, a revision, broken rows) and a US equity index with point-in-time membership, delistings and a factor library, plus daily page views of the equity names with a planted attention effect.",
+  "capabilities_required": [],
+  "capabilities_provided": [
+    "crypto.spot.ohlcv",
+    "crypto.perp.funding",
+    "macro.us.rates",
+    "equities.us.ohlcv",
+    "equities.us.universe",
+    "equities.us.factors",
+    "alt.attention.pageviews",
+    "equities.global.ohlcv",
+    "fx.eur.reference",
+    "macro.eu.rates",
+    "etf.holdings",
+    "instruments.reference",
+    "market.intraday.ohlcv",
+    "market.flow.aggregates",
+    "market.news.events"
+  ],
+  "partitions_provided": {
+    "market.intraday.ohlcv": ["equity", "etf", "crypto"],
+    "market.flow.aggregates": ["equity", "etf", "crypto"]
+  },
+  "data_modes": [
+    "simulated"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "refresh": "/v1/refresh"
+  },
+  "resources": {
+    "cpus": 1.0,
+    "memory": "1536m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-simulator",
+    "networks": [
+      "qsp_ingest"
+    ],
+    "containers": [
+      {
+        "name": "qsp-simulator",
+        "role": "main",
+        "networks": [
+          "qsp_ingest"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Simulator",
+    "color": "#8a8f98",
+    "panels": []
+  }
+}

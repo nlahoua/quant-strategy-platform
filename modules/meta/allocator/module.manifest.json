@@ -1,0 +1,56 @@
+{
+  "module_id": "allocator",
+  "kind": "allocator",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Meta-strategy S4 allocator: causal multi-strategy Inverse-Volatility, Equal Risk Contribution (Spinu 2013), and Hierarchical Risk Parity (Lopez de Prado 2016) with Ledoit-Wolf shrinkage and trailing viability gate.",
+  "capabilities_required": [
+    "strategy.returns",
+    "macro.us.rates"
+  ],
+  "capabilities_provided": [
+    "portfolio.target_weights"
+  ],
+  "data_modes": [
+    "simulated",
+    "online",
+    "hybrid",
+    "replay"
+  ],
+  "trials": 6,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run"
+  },
+  "resources": {
+    "cpus": 1.0,
+    "memory": "512m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-allocator",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-allocator",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Risk-Parity Allocator (S4)",
+    "color": "#7c3aed",
+    "panels": [
+      "equity",
+      "drawdown",
+      "turnover"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "module_id": "universe-selector",
+  "kind": "universe",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "Causal asset/ETF screener (EUR-normalized), ETF overlap & sector/correlation cluster detector, and bitemporal active basket.",
+  "capabilities_required": [
+    "equities.global.ohlcv",
+    "crypto.spot.ohlcv",
+    "fx.eur.reference",
+    "etf.holdings",
+    "instruments.reference",
+    "portfolio.holdings"
+  ],
+  "capabilities_provided": [
+    "universe.active_basket"
+  ],
+  "data_modes": [
+    "simulated",
+    "online",
+    "hybrid",
+    "replay"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "screen": "/v1/screen",
+    "basket": "/v1/basket"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "512m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-universe-selector",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-universe-selector",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Universe Selector",
+    "color": "#0ea5e9",
+    "panels": [
+      "screener",
+      "overlap",
+      "clusters"
+    ]
+  }
+}

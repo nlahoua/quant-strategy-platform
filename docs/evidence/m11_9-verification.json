@@ -1,0 +1,54 @@
+{
+  "milestone": "M11.9",
+  "gate": "G19",
+  "stack_ram_gib": 4.708,
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "group": "ATTRIBUTION",
+      "name": "FF5+Momentum OLS/HAC exact factor recovery parity <= 1e-10",
+      "ok": true,
+      "detail": "max_err=0.00e+00 r2=1.0"
+    },
+    {
+      "group": "EXECUTION",
+      "name": "apply_execution_layer bit-identical before future perturbation cutoff",
+      "ok": true,
+      "detail": "raw_to=0.672 exec_to=0.000"
+    },
+    {
+      "group": "ATTRIBUTION",
+      "name": "live /v1/portfolio/attribution enforces mandatory as_of (400) & returns 200",
+      "ok": true,
+      "detail": "missing=400 valid=200 ok=True n_obs=334"
+    },
+    {
+      "group": "STAT_ARB",
+      "name": "strat-stat-arb Dual-Layer math spec registered",
+      "ok": true,
+      "detail": "in_modules=True in_math_spec=True"
+    },
+    {
+      "group": "STAT_ARB",
+      "name": "strat-stat-arb strictly causal (bit-identical future perturbation)",
+      "ok": true,
+      "detail": "book_rows=111 trial_configs=4"
+    },
+    {
+      "group": "UI",
+      "name": "lazy concept-anim chunk includes stat_arb_ou with 0 API calls",
+      "ok": true,
+      "detail": "concept-anim-Dl_frQJk.js"
+    },
+    {
+      "group": "RESOURCES",
+      "name": "total stack RAM < 5.0 GiB",
+      "ok": true,
+      "detail": "4.71 GiB"
+    }
+  ]
+}

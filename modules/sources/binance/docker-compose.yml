@@ -1,0 +1,50 @@
+# Online source module: qsp_ingest (writes to the data-hub) + qsp_egress (internet, enable_icc=false: no traffic
+# to any other container on it). Unreachable for strategies. Own compose project: `qsp module add|remove binance`.
+name: qsp-mod-binance
+
+services:
+  binance:
+    build:
+      context: ../../..
+      dockerfile: modules/sources/binance/Dockerfile
+      args: { QSP_BASE: "qsp-base:${QSP_BASE_TAG:-local}" }
+    image: qsp/binance:0.1.0
+    container_name: qsp-binance
+    hostname: binance
+    user: "10001:10001"
+    environment:
+      QSP_CONTROL_URL: http://control-plane:8000
+      QSP_DATAHUB_URL: http://data-hub:8001
+      QSP_HTTP_CONTACT: ${QSP_HTTP_CONTACT:-}
+      QSP_BINANCE_SYMBOLS: ${QSP_BINANCE_SYMBOLS:-BTCUSDT,ETHUSDT}
+      QSP_BINANCE_START: ${QSP_BINANCE_START:-2025-01-01}
+      QSP_BINANCE_INTERVAL: ${QSP_BINANCE_INTERVAL:-5m}
+    networks: [qsp_ingest, qsp_egress]
+    expose: ["8080"]
+    read_only: true
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.5
+    mem_limit: 768m
+    pids_limit: 128
+    stop_grace_period: 20s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels: { io.qsp.role: module, io.qsp.module_id: binance, io.qsp.kind: source }
+
+networks:
+  qsp_ingest:
+    external: true
+    name: qsp_ingest
+  qsp_egress:
+    external: true
+    name: qsp_egress

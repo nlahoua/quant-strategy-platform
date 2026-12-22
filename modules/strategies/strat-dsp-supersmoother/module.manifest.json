@@ -1,0 +1,57 @@
+{
+  "module_id": "strat-dsp-supersmoother",
+  "kind": "strategy",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "Orthogonal offspring M09 of strat-trend-carry (OP_DSP_FILTER_SWAP): causal 2-pole Ehlers SuperSmoother crossover via sosfilt with contrarian perpetual funding-carry tilt, volatility targeting, |w_i| <= 0.25 cap, and L1 deadband.",
+  "capabilities_required": [
+    "crypto.spot.ohlcv",
+    "crypto.perp.funding"
+  ],
+  "capabilities_provided": [
+    "strategy.returns",
+    "strategy.signals"
+  ],
+  "data_modes": [
+    "simulated",
+    "online",
+    "hybrid",
+    "replay"
+  ],
+  "trials": 4,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "512m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-strat-dsp-supersmoother",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-strat-dsp-supersmoother",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "SuperSmoother Carry (M09)",
+    "color": "#06b6d4",
+    "panels": [
+      "equity",
+      "drawdown",
+      "turnover"
+    ]
+  }
+}

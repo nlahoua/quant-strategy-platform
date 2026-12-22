@@ -1,0 +1,50 @@
+# qsp.toml – desired state of the platform. `qsp up` makes reality match it;
+# `qsp module add|remove` and `qsp mode` edit it for you.
+
+[platform]
+name     = "quant-strategy-platform"
+runtime  = "auto"                    # auto | projects | include  (auto = projects, fallback on failed probe)
+web_port = 8088
+
+[platform.networks]                  # change if these collide with networks on your host (qsp doctor)
+compute = "10.230.10"                # /24 prefix: data-hub .10, control-plane .11
+ingest  = "10.230.20"
+edge    = "10.230.30.0/24"
+egress  = "10.230.40.0/24"
+
+[modules]
+sources    = ["simulator"]              # online: "binance", "yahoo", "kenneth-french", "fred", "wikipedia", "ecb", "etf-holdings", "reference-data", "news-flow" (qsp module add)
+strategies = ["strat-garch-breakout", "strat-trend-carry", "strat-cluster-momentum", "strat-sentiment", "strat-dsp-kalman", "strat-garch-intraday"]   # optional: qsp module add strat-macro-etf-rotator strat-residual-momentum strat-dsp-supersmoother strat-stat-arb risk-gatekeeper
+meta       = ["allocator", "portfolio-optimizer"] # M7: allocator; M8: portfolio-optimizer
+universe   = ["universe-selector"]   # M8: universe-selector
+rnd        = ["rnd-alpha-lab"]       # offline mock:// by default; optional live LLM via .env
+observability = []                                           # `qsp module add grafana-observability` (or `qsp up --monitoring`)
+
+[data]
+mode = "simulated"                   # simulated | online | hybrid | replay
+
+[data.routing]                       # capability -> source. hybrid: routed capabilities come from their source,
+"crypto.spot.ohlcv"   = "binance"    # everything else from the simulator. online: picks one of several providers.
+"crypto.perp.funding" = "binance"    # (price and funding must share symbols: trend-carry joins them)
+
+[data.simulation]
+seed = 2026
+
+[compare]
+cost_bps          = 10
+calendar_policy   = "intersection"   # intersection | union_ffill | weekly | monthly
+allow_mixed_modes = false
+min_dsr           = 0.95
+
+[portfolio]                          # M8: private file stays local (gitignored & dockerignored)
+file     = "config/portfolios/user_real_portfolio.toml"
+fallback = "config/portfolios/demo_portfolio.toml"
+
+[rnd]                                # only with an active rnd-alpha-lab (PLAN 3.10)
+llm_base_url       = "mock://"       # e.g. https://openrouter.ai/api/v1 or http://host.docker.internal:11434/v1
+llm_model          = "mock-catalog-v1"
+train_cutoff_as_of = "2026-03-31T00:00:00Z"   # hold-out after this, enforced by the data-hub per lease
+max_attempts       = 50
+max_tokens_total   = 400000
+min_in_sample_dsr  = 0.95
+# The API key never goes here (committed file) – only into .env as QSP_LLM_API_KEY.

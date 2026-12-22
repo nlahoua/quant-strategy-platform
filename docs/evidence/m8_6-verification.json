@@ -1,0 +1,305 @@
+{
+  "milestone": "M8.6",
+  "gate": "G14",
+  "verified_at": "2026-12-21T00:31:47.970981+00:00",
+  "passed": 24,
+  "failed": 0,
+  "total": 24,
+  "evidence": {
+    "bundles_gzip_bytes": {
+      "index": 215629,
+      "layout_worker": 450160,
+      "dsp_lab": 4966
+    },
+    "math_parity": {
+      "sosfilt_max_abs_err": 0.0,
+      "kalman_perturbation_max_abs_err": 0.0,
+      "rmt_min_eig": 0.00032878172485251964,
+      "rmt_denoised_pct": 1.0
+    },
+    "container_hardening": {
+      "networks": [
+        "qsp_compute"
+      ],
+      "user": "10001:10001",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "docker_sock_mounted": false
+    },
+    "indices_summary": [
+      {
+        "id": "sp500",
+        "proxy": "SIM200 EW proxy",
+        "n": 4409
+      },
+      {
+        "id": "nasdaq100",
+        "proxy": "SIM200 Tech/Comm EW proxy",
+        "n": 4409
+      },
+      {
+        "id": "msci_world",
+        "proxy": "IWDA.AS (Developed World ETF)",
+        "n": 1540
+      },
+      {
+        "id": "dax",
+        "proxy": "XETRA basket (SAP/SIE/LHA/EXV6)",
+        "n": 1540
+      },
+      {
+        "id": "btc",
+        "proxy": "SIMBTC spot close",
+        "n": 729
+      }
+    ],
+    "strat_dsp_kalman": {
+      "sharpe": 0.6011376736598185,
+      "cagr": 0.06542818429569763,
+      "max_drawdown": null,
+      "dsr": 0.9697713374942352,
+      "n_trials": 6,
+      "selected_kalman_q": 0.0003,
+      "selected_laplacian_weight": 0.25,
+      "kpis": {
+        "effective_group_delay_bars": 1.5210387151202638,
+        "ema_lag_reduction_bars": 17.978961284879738,
+        "mean_spectral_entropy": 0.9413758782533254,
+        "spectral_snr_db": -6.379175899836802,
+        "turnover_ratio_vs_ema": 2.4295760402092603,
+        "delay_test_sharpe_ratio": 0.9634377171998719,
+        "rmt_denoised_eig_pct": 0.9583333333333334,
+        "mst_fiedler_lambda2": 0.9639713006265896,
+        "cusum_alarm_rate_ann": 3.646207701283547
+      },
+      "waterfall": [
+        {
+          "cagr": 2.2859547421286273,
+          "lookahead": true,
+          "sharpe": 6.307123849447645,
+          "step": "1. EX-POST LOOK-AHEAD: two-sided sosfiltfilt (diagnostic only \u2014 forbidden in production)"
+        },
+        {
+          "cagr": 0.180107423560677,
+          "lookahead": false,
+          "sharpe": 1.160830598455798,
+          "step": "2. Causal EMA(40) baseline (no entropy, no CUSUM, no MST, sample cov)"
+        },
+        {
+          "cagr": 0.165716791198127,
+          "lookahead": false,
+          "sharpe": 1.0820785874291103,
+          "step": "3. Causal 1D Kalman trend (velocity z-score, sample cov)"
+        },
+        {
+          "cagr": 0.10611505955009437,
+          "lookahead": false,
+          "sharpe": 1.187177051520187,
+          "step": "4. + Welch spectral-entropy gate & CUSUM structural-break brake"
+        },
+        {
+          "cagr": 0.10111008716083014,
+          "lookahead": false,
+          "sharpe": 1.1444559214345664,
+          "step": "5. + Mantegna MST Graph-Laplacian & Marchenko-Pastur RMT (hardened)"
+        }
+      ],
+      "verdict": {
+        "criteria": {
+          "psr": "green",
+          "dsr": "green",
+          "oos_is_sharpe": "green",
+          "breakeven_ratio": "green",
+          "pbo": "green",
+          "mdd_vs_benchmark": "green"
+        },
+        "headline": "green",
+        "decision": "fund"
+      }
+    },
+    "allocator": {
+      "n_constituents": 6,
+      "sharpe": 0.8224051762569474,
+      "dsr": 0.9943957846673656
+    },
+    "compare_latency_ms": {
+      "p50": 94.6,
+      "p95": 106.7
+    }
+  },
+  "checks": [
+    {
+      "check": "bundle main gzip 215629 B < 266240 B",
+      "ok": true,
+      "detail": 215629
+    },
+    {
+      "check": "bundle layout.worker gzip 450160 B < 614400 B",
+      "ok": true,
+      "detail": 450160
+    },
+    {
+      "check": "bundle dsp-lab chunk emitted (code-split)",
+      "ok": true,
+      "detail": 4966
+    },
+    {
+      "check": "Privacy Invariant 13: zero user_real_portfolio in dist/",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "qsp_core.dsp sosfilt parity <= 1e-10",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "check": "qsp_core.dsp Kalman future-perturbation bit-identical",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "check": "Marchenko-Pastur RMT covariance strictly SPD (min_eig > 0)",
+      "ok": true,
+      "detail": 0.00032878172485251964
+    },
+    {
+      "check": "qsp-strat-dsp-kalman hardened (qsp_compute only, 10001, RO, CapDrop ALL)",
+      "ok": true,
+      "detail": {
+        "networks": [
+          "qsp_compute"
+        ],
+        "user": "10001:10001",
+        "read_only": true,
+        "cap_drop": [
+          "ALL"
+        ],
+        "security_opt": [
+          "no-new-privileges:true"
+        ],
+        "docker_sock_mounted": false
+      }
+    },
+    {
+      "check": "Zero-Socket: 0 containers mount /var/run/docker.sock",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "GET /api/data/v1/dsp/indices without as_of -> 400",
+      "ok": true,
+      "detail": 400
+    },
+    {
+      "check": "GET /api/control/v1/dsp/indices without as_of -> 400",
+      "ok": true,
+      "detail": 400
+    },
+    {
+      "check": "GET /api/data/v1/dsp/indices with as_of -> 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "GET /api/control/v1/dsp/indices proxy with as_of -> 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "all 5 benchmark indices returned",
+      "ok": true,
+      "detail": [
+        "btc",
+        "dax",
+        "msci_world",
+        "nasdaq100",
+        "sp500"
+      ]
+    },
+    {
+      "check": "bitemporal truncation strictly <= 2025-12-31",
+      "ok": true,
+      "detail": 1767052800
+    },
+    {
+      "check": "signal_lab panels complete (time_domain, bode, modwt, spectrum, graph+rmt)",
+      "ok": true,
+      "detail": {
+        "n_nodes": 14,
+        "fiedler_lambda2": 0.0783,
+        "rmt_min_eig": 1.6452290856137922e-05
+      }
+    },
+    {
+      "check": "GET /evaluation/strat-dsp-kalman -> 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "all 9 DSP archetype KPIs finite",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "5-stage filter waterfall with Stage 1 lookahead=True",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "check": "strat-dsp-kalman trial ledger intact & n_trials >= 6",
+      "ok": true,
+      "detail": {
+        "intact": true,
+        "n_trials": 6
+      }
+    },
+    {
+      "check": "strat-dsp-kalman tearsheet CSP default-src 'none' & zero <script>",
+      "ok": true,
+      "detail": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    },
+    {
+      "check": "allocator combines 6 constituents incl. strat-dsp-kalman",
+      "ok": true,
+      "detail": {
+        "n_constituents": 6,
+        "constituents": [
+          "strat-cluster-momentum",
+          "strat-dsp-kalman",
+          "strat-garch-breakout",
+          "strat-garch-intraday",
+          "strat-sentiment",
+          "strat-trend-carry"
+        ]
+      }
+    },
+    {
+      "check": "/v1/compare/summary p95 106.7 ms < 200 ms",
+      "ok": true,
+      "detail": {
+        "p50": 94.6,
+        "p95": 106.7
+      }
+    },
+    {
+      "check": "overview/regime contains causal dsp block",
+      "ok": true,
+      "detail": {
+        "symbol": "SIMBTC",
+        "spectral_entropy": 0.9374681414867532,
+        "spectral_snr_db": -3.8277100360925957,
+        "spectrum_regime": "noisy",
+        "cusum_pos": 0.0,
+        "cusum_neg": 0.4708148259370737,
+        "cusum_recent_alarms_20d": 2,
+        "kalman_velocity_z": -0.3020528112773368
+      }
+    }
+  ]
+}

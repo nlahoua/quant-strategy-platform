@@ -1,0 +1,121 @@
+{
+  "milestone": "M11.65",
+  "gate": "G21",
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "bundles_gzip_bytes": {
+    "main": 217702,
+    "layout_worker": 450160,
+    "stage3d": 5890,
+    "settings": 6722
+  },
+  "checks": [
+    {
+      "group": "BUNDLE",
+      "name": "gzip-9 budgets met (main<260KiB, worker<600KiB, stage3d<15KiB) with lazy settings chunk",
+      "ok": true,
+      "detail": "main=217702B worker=450160B stage3d=5890B settings=6722B"
+    },
+    {
+      "group": "PRIVACY",
+      "name": "settings.tsx is code-split & never writes secrets to localStorage/sessionStorage/cookie",
+      "ok": true,
+      "detail": "settings_chunk=settings-Cgihj4JB.js"
+    },
+    {
+      "group": "CHARTS",
+      "name": "lazy settings chunk includes Charts #5 & #6 (Token Stack & Validation Survival Funnel)",
+      "ok": true,
+      "detail": "settings-Cgihj4JB.js"
+    },
+    {
+      "group": "VAULT",
+      "name": "mask_secret_fingerprint emits sha256:6hex without leaking plaintext",
+      "ok": true,
+      "detail": {
+        "name": "QSP_LLM_API_KEY",
+        "configured": true,
+        "masked": "tes\u2022\u2022\u2022\u2022210",
+        "fingerprint": "sha256:d42b6a",
+        "source": "ram_override",
+        "fallback": "Deterministic mock:// catalog"
+      }
+    },
+    {
+      "group": "EGRESS",
+      "name": "validate_llm_egress_url allows declared host & blocks SSRF metadata IP",
+      "ok": true,
+      "detail": "ssrf_reason=host '169.254.169.254' blocked: not in manifest egress.allow ['api.openai.com']"
+    },
+    {
+      "group": "ECONOMICS",
+      "name": "model price catalog USD->EUR parity exact",
+      "ok": true,
+      "detail": "usd=0.7500 eur=0.694444"
+    },
+    {
+      "group": "API",
+      "name": "viewer GET /api/data/v1/settings -> 200 with 9 sources & key_vault",
+      "ok": true,
+      "detail": "HTTP 200 sources=9 fx=1.0707 fx_src=ecb_snapshot"
+    },
+    {
+      "group": "PRIVACY",
+      "name": "viewer /v1/settings leaks 0 plaintext keys or admin token",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "API",
+      "name": "control-plane GET /v1/sources/readiness -> 200 with masked key_status",
+      "ok": true,
+      "detail": "HTTP 200 egress_stage=sdk_stage_1"
+    },
+    {
+      "group": "AUTH",
+      "name": "viewer rejected on PUT /settings, POST /revert-mock, POST /ping (401/403)",
+      "ok": true,
+      "detail": "put=401 rev=401 ping=401"
+    },
+    {
+      "group": "VAULT",
+      "name": "admin PUT volatile key override stores only masked sha256:6hex (no plaintext leak)",
+      "ok": true,
+      "detail": "HTTP 200 fp=sha256:d42b6a"
+    },
+    {
+      "group": "EGRESS",
+      "name": "non-declared LLM URL blocked with HTTP 403 on PUT & POST /ping",
+      "ok": true,
+      "detail": "put=403 ping=403"
+    },
+    {
+      "group": "API",
+      "name": "admin POST /v1/settings/ping mock:// -> 200 ok",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "host": "mock://",
+        "http_status": 200,
+        "latency_ms": 0.1,
+        "egress_checked": true,
+        "detail": "Offline deterministic mock:// catalog ready."
+      }
+    },
+    {
+      "group": "VAULT",
+      "name": "admin POST /v1/settings/revert-mock clears volatile key override",
+      "ok": true,
+      "detail": "HTTP 200 base=mock://"
+    },
+    {
+      "group": "DOCTOR",
+      "name": "qsp doctor --mode online exits 0 with 0 shadow containers",
+      "ok": true,
+      "detail": "exit=0"
+    }
+  ]
+}

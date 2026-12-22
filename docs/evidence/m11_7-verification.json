@@ -1,0 +1,47 @@
+{
+  "milestone": "M11.7",
+  "gate": "G17",
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "group": "BUY_ONLY",
+      "name": "live /v1/propose buy_only=True yields 0 sales, >=50 EUR buys & exact 1000 EUR budget",
+      "ok": true,
+      "detail": "HTTP 200 buys=2 sells=0 sum=998.00 fee=2.00 cash=0.00"
+    },
+    {
+      "group": "STRESS",
+      "name": "live /v1/stress enforces as_of (400), returns 5 causal scenarios & permanent disclaimer",
+      "ok": true,
+      "detail": "missing=400 HTTP 200 n_scenarios=5 worst_eur=-3232.40"
+    },
+    {
+      "group": "CSV_IMPORT",
+      "name": "offline qsp portfolio import-csv (trade_republic) -> valid TOML",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "group": "CSV_IMPORT",
+      "name": "offline qsp portfolio import-csv (scalable) -> valid TOML",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "group": "CSV_IMPORT",
+      "name": "offline qsp portfolio import-csv (ing) -> valid TOML",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "group": "SHADOW",
+      "name": "SHA-256 shadow journal hash chain intact & CUSUM alarm triggers on persistent drift",
+      "ok": true,
+      "detail": "entries=6 intact=True cusum=5.2 alarm=True"
+    }
+  ]
+}

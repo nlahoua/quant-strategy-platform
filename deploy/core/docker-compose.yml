@@ -1,0 +1,204 @@
+# Platform core (microkernel): gateway, control-plane, data-hub (+compare-engine), ui-workbench.
+# Creates the fixed-name networks every module attaches to as `external`.
+#
+#   qsp_edge     the only network with a published host port (gateway only)
+#   qsp_compute  internal: core + strategies + meta modules        – no internet
+#   qsp_ingest   internal: data-hub ingest listener + sources      – no internet
+#   qsp_egress   internet for online ingestors and the R&D LLM client – created by `qsp up` with
+#                enable_icc=false (no container-to-container traffic)
+#
+# Observability is a module (modules/observability/grafana_observability), not part of the core.
+#
+# Start it with `qsp up` (generates the admin token and builds the shared base image first).
+name: qsp-core
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+x-hardening: &hardening
+  read_only: true
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging: *logging
+
+x-health: &health
+  interval: 5s
+  timeout: 3s
+  retries: 24
+  start_period: 10s
+
+services:
+  control-plane:
+    <<: *hardening
+    build:
+      context: ../..
+      dockerfile: services/control-plane/Dockerfile
+      args: { QSP_BASE: "qsp-base:${QSP_BASE_TAG:-local}" }
+    image: qsp/control-plane:${QSP_VERSION:-0.1.0}
+    container_name: qsp-control-plane
+    hostname: control-plane
+    user: "10001:10001"
+    environment:
+      QSP_ADMIN_TOKEN: ${QSP_ADMIN_TOKEN:?start the platform with 'qsp up'}
+      QSP_DATAHUB_URL: http://data-hub:8000
+      QSP_LEASE_TTL: ${QSP_LEASE_TTL:-15}
+      QSP_AUTO_RUN: ${QSP_AUTO_RUN:-true}
+      # the control-plane maps registration source IPs to zones (observed zone in the topology map)
+      QSP_COMPUTE_PREFIX: ${QSP_COMPUTE_PREFIX:-10.230.10}
+      QSP_INGEST_PREFIX: ${QSP_INGEST_PREFIX:-10.230.20}
+      QSP_EDGE_SUBNET: ${QSP_EDGE_SUBNET:-10.230.30.0/24}
+      QSP_EGRESS_SUBNET: ${QSP_EGRESS_SUBNET:-10.230.40.0/24}
+      WEB_PORT: ${WEB_PORT:-8088}
+      # full API on the compute address only; on qsp_ingest a lease-only listener (register/heartbeat/
+      # unregister) – same port, so modules keep http://control-plane:8000 (ADR 0004, E19)
+      QSP_COMPUTE_BIND: "${QSP_COMPUTE_PREFIX:-10.230.10}.11"
+      QSP_INGEST_BIND: "${QSP_INGEST_PREFIX:-10.230.20}.11"
+      # hold-out barrier bound to rnd leases ([rnd] train_cutoff_as_of in qsp.toml)
+      QSP_RND_TRAIN_CUTOFF_AS_OF: ${QSP_RND_TRAIN_CUTOFF_AS_OF:-}
+    networks:
+      qsp_compute: { ipv4_address: "${QSP_COMPUTE_PREFIX:-10.230.10}.11" }
+      qsp_ingest: { ipv4_address: "${QSP_INGEST_PREFIX:-10.230.20}.11" }
+    expose: ["8000"]
+    cpus: 0.5
+    mem_limit: 384m
+    pids_limit: 128
+    stop_grace_period: 10s
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://${QSP_COMPUTE_PREFIX:-10.230.10}.11:8000/health', timeout=2)"]
+    labels: { io.qsp.role: core, io.qsp.component: control-plane }
+
+  data-hub:
+    <<: *hardening
+    build:
+      context: ../..
+      dockerfile: services/data-hub/Dockerfile
+      args: { QSP_BASE: "qsp-base:${QSP_BASE_TAG:-local}" }
+    image: qsp/data-hub:${QSP_VERSION:-0.1.0}
+    container_name: qsp-data-hub
+    hostname: data-hub
+    user: "10001:10001"
+    environment:
+      QSP_ADMIN_TOKEN: ${QSP_ADMIN_TOKEN:?start the platform with 'qsp up'}
+      QSP_VIEWER_TOKEN: ${QSP_VIEWER_TOKEN:?start the platform with 'qsp up'}
+      # the data-hub shares both networks with the control-plane; it needs the full API (lease verify/
+      # resolve, module list), so it addresses the compute listener explicitly instead of trusting DNS order
+      QSP_CONTROL_URL: "http://${QSP_COMPUTE_PREFIX:-10.230.10}.11:8000"
+      # each listener is bound to the data-hub's address on exactly one network
+      QSP_COMPUTE_BIND: "${QSP_COMPUTE_PREFIX:-10.230.10}.10"
+      QSP_INGEST_BIND: "${QSP_INGEST_PREFIX:-10.230.20}.10"
+      QSP_RND_TRAIN_CUTOFF_AS_OF: ${QSP_RND_TRAIN_CUTOFF_AS_OF:-2026-03-31T00:00:00Z}
+    networks:
+      qsp_compute: { ipv4_address: "${QSP_COMPUTE_PREFIX:-10.230.10}.10" }
+      qsp_ingest: { ipv4_address: "${QSP_INGEST_PREFIX:-10.230.20}.10" }
+    volumes:
+      - qsp_datastore:/data
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    expose: ["8000", "8001"]
+    cpus: 2.0
+    mem_limit: 1536m
+    pids_limit: 256
+    stop_grace_period: 15s
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://${QSP_COMPUTE_PREFIX:-10.230.10}.10:8000/health', timeout=2)"]
+    labels: { io.qsp.role: core, io.qsp.component: data-hub }
+
+  ui-workbench:
+    <<: *hardening
+    build:
+      context: ../..
+      dockerfile: services/ui-workbench/Dockerfile
+    image: qsp/ui-workbench:${QSP_VERSION:-0.1.0}
+    container_name: qsp-ui-workbench
+    hostname: ui-workbench
+    user: "101:101"
+    networks: [qsp_compute]
+    expose: ["8080"]
+    cpus: 0.25
+    mem_limit: 64m
+    pids_limit: 64
+    stop_grace_period: 5s
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+    labels: { io.qsp.role: core, io.qsp.component: ui-workbench }
+
+  gateway:
+    <<: *hardening
+    build:
+      context: ../..
+      dockerfile: services/gateway/Dockerfile
+    image: qsp/gateway:${QSP_VERSION:-0.1.0}
+    container_name: qsp-gateway
+    hostname: gateway
+    user: "101:101"
+    environment:
+      QSP_VIEWER_TOKEN: ${QSP_VIEWER_TOKEN:?start the platform with 'qsp up'}
+      QSP_COMPUTE_PREFIX: ${QSP_COMPUTE_PREFIX:-10.230.10}
+      NGINX_ENVSUBST_OUTPUT_DIR: /tmp
+    networks: [qsp_edge, qsp_compute]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8088}:8080"   # the platform's only published port
+    depends_on:
+      control-plane: { condition: service_healthy }
+      data-hub: { condition: service_healthy }
+      ui-workbench: { condition: service_healthy }
+    cpus: 0.5
+    mem_limit: 64m
+    pids_limit: 64
+    stop_grace_period: 5s
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+    labels: { io.qsp.role: core, io.qsp.component: gateway }
+
+  # Optional read-only research profile (M10): reaches ONLY the gateway via qsp_edge with qsp_sdk preinstalled.
+  research:
+    <<: *hardening
+    profiles: ["research"]
+    image: qsp-base:${QSP_BASE_TAG:-local}
+    container_name: qsp-research
+    hostname: research
+    user: "10001:10001"
+    environment:
+      QSP_GATEWAY_URL: http://gateway:8080
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONPATH: /opt/qsp_sdk/src:/opt/qsp_core/src
+    networks: [qsp_edge]
+    command: ["python", "-m", "http.server", "8888", "--directory", "/tmp"]
+    expose: ["8888"]
+    cpus: 1.0
+    mem_limit: 512m
+    pids_limit: 128
+    labels: { io.qsp.role: optional, io.qsp.component: research }
+
+networks:
+  qsp_edge:
+    name: qsp_edge
+    ipam: { config: [{ subnet: "${QSP_EDGE_SUBNET:-10.230.30.0/24}" }] }
+    labels: { io.qsp.network: edge }
+  qsp_compute:
+    name: qsp_compute
+    internal: true
+    ipam:
+      config:
+        - subnet: "${QSP_COMPUTE_PREFIX:-10.230.10}.0/24"
+          ip_range: "${QSP_COMPUTE_PREFIX:-10.230.10}.64/26"
+    labels: { io.qsp.network: compute }
+  qsp_ingest:
+    name: qsp_ingest
+    internal: true
+    ipam:
+      config:
+        - subnet: "${QSP_INGEST_PREFIX:-10.230.20}.0/24"
+          ip_range: "${QSP_INGEST_PREFIX:-10.230.20}.64/26"
+    labels: { io.qsp.network: ingest }
+
+volumes:
+  qsp_datastore: { name: qsp_datastore }

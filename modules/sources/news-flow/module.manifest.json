@@ -1,0 +1,54 @@
+{
+  "module_id": "news-flow",
+  "kind": "source",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "Bitemporal public news & catalyst wire (Yahoo Finance RSS, CoinDesk RSS, optional SEC EDGAR with QSP_HTTP_CONTACT). Scores headlines deterministically on CPU (qsp-finlex-vader) with zero portfolio awareness.",
+  "capabilities_required": [],
+  "capabilities_provided": [
+    "market.news.events"
+  ],
+  "data_modes": [
+    "online"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "refresh": "/v1/refresh"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "256m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-news-flow",
+    "networks": [
+      "qsp_ingest",
+      "qsp_egress"
+    ],
+    "containers": [
+      {
+        "name": "qsp-news-flow",
+        "role": "main",
+        "networks": [
+          "qsp_ingest",
+          "qsp_egress"
+        ]
+      }
+    ]
+  },
+  "egress": {
+    "allow": [
+      "feeds.finance.yahoo.com",
+      "www.coindesk.com",
+      "www.sec.gov"
+    ]
+  },
+  "ui": {
+    "label": "News Flow",
+    "color": "#14b8a6",
+    "panels": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "module_id": "strat-sentiment",
+  "kind": "strategy",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Course strategy S2: monthly ranking by attention (Wikipedia page views per company), top 5 equal weight. Hardened: abnormal attention as a z-score against the name's own year, point-in-time universe, 36 h publication lag, grid top 5 / top 10 / long-short quintiles chosen on 2016-2021, hold-out from 2022.",
+  "capabilities_required": [
+    "equities.us.ohlcv",
+    "equities.us.universe",
+    "alt.attention.pageviews"
+  ],
+  "capabilities_provided": [
+    "strategy.returns",
+    "strategy.signals"
+  ],
+  "data_modes": [
+    "simulated",
+    "hybrid",
+    "replay"
+  ],
+  "trials": 6,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run"
+  },
+  "resources": {
+    "cpus": 1.0,
+    "memory": "2g"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-strat-sentiment",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-strat-sentiment",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Attention",
+    "color": "#f2a600",
+    "panels": [
+      "equity",
+      "drawdown",
+      "turnover"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+**/.venv
+**/__pycache__
+**/*.pyc
+**/node_modules
+**/dist
+.git
+.qsp
+.pytest_cache
+.ruff_cache
+.mypy_cache
+deploy/fallback/*.generated.yml
+docs/*
+!docs/evidence/
+docs/evidence/*
+!docs/evidence/system_benchmarks.json
+!docs/evidence/mutation_campaign.json
+!docs/evidence/live_data_reconciliation.json
+.agents
+GEMINI.md
+PLAN.md
+# private user data (real brokerage holdings): never in a build context or image (PLAN 3.14, invariant 13)
+config/portfolios/user_*.toml
+# secrets and personal settings (QSP_HTTP_CONTACT, FRED_API_KEY, LLM keys): never in a build context
+.env
+.env.*
+# R&D Alpha Lab staged candidates are bind-mounted at runtime, never copied into images
+modules/strategies/_staged/

@@ -1,0 +1,14 @@
+[
+  {
+    "host": "www.ecb.europa.eu",
+    "path": "/stats/eurofxref/eurofxref-hist.xml",
+    "file": "eurofxref_hist.xml",
+    "status": 200
+  },
+  {
+    "host": "data-api.ecb.europa.eu",
+    "path": "/service/data/EST/B.EU000A2X2A25.WT",
+    "file": "estr.csv",
+    "status": 200
+  }
+]

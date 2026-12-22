@@ -1,0 +1,48 @@
+# Online source module: qsp_ingest (writes to the data-hub) + qsp_egress (internet, enable_icc=false: no traffic
+# to any other container on it). Unreachable for strategies. Own compose project: `qsp module add|remove __MODULE_ID__`.
+name: qsp-mod-__MODULE_ID__
+
+services:
+  __MODULE_ID__:
+    build:
+      context: ../../..
+      dockerfile: __MODULE_DIR__/Dockerfile
+      args: { QSP_BASE: "qsp-base:${QSP_BASE_TAG:-local}" }
+    image: qsp/__MODULE_ID__:0.1.0
+    container_name: qsp-__MODULE_ID__
+    hostname: __MODULE_ID__
+    user: "10001:10001"
+    environment:
+      QSP_CONTROL_URL: http://control-plane:8000
+      QSP_DATAHUB_URL: http://data-hub:8001
+      QSP_HTTP_CONTACT: ${QSP_HTTP_CONTACT:-}
+      QSP_SOURCE_START: ${QSP_SOURCE_START:-2020-01-01}
+    networks: [qsp_ingest, qsp_egress]
+    expose: ["8080"]
+    read_only: true
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.5
+    mem_limit: 384m
+    pids_limit: 128
+    stop_grace_period: 20s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels: { io.qsp.role: module, io.qsp.module_id: __MODULE_ID__, io.qsp.kind: source }
+
+networks:
+  qsp_ingest:
+    external: true
+    name: qsp_ingest
+  qsp_egress:
+    external: true
+    name: qsp_egress

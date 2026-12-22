@@ -1,0 +1,66 @@
+{
+  "module_id": "portfolio-optimizer",
+  "kind": "allocator",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "Security-level 5-method portfolio optimizer (Markowitz, Min-Variance, Max-Sharpe, ERC, Black-Litterman) with two-stage discrete EUR trade filter (50 EUR min delta, 1 EUR fee, non_tradable lock, core_hold no-sell).",
+  "capabilities_required": [
+    "portfolio.holdings",
+    "universe.active_basket",
+    "equities.global.ohlcv",
+    "crypto.spot.ohlcv",
+    "fx.eur.reference",
+    "macro.eu.rates",
+    "etf.holdings",
+    "instruments.reference"
+  ],
+  "capabilities_provided": [
+    "strategy.returns",
+    "strategy.signals",
+    "portfolio.target_weights",
+    "portfolio.proposals"
+  ],
+  "data_modes": [
+    "simulated",
+    "online",
+    "hybrid",
+    "replay"
+  ],
+  "trials": 10,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run",
+    "propose": "/v1/propose"
+  },
+  "resources": {
+    "cpus": 1.0,
+    "memory": "512m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-portfolio-optimizer",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-portfolio-optimizer",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Portfolio Optimizer",
+    "color": "#059669",
+    "panels": [
+      "proposals",
+      "equity",
+      "drawdown"
+    ]
+  }
+}

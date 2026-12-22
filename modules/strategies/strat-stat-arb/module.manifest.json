@@ -1,0 +1,56 @@
+{
+  "module_id": "strat-stat-arb",
+  "kind": "strategy",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "Market-neutral cointegration statistical arbitrage with causal online Kalman hedge ratio, Ornstein-Uhlenbeck half-life gating, cost-aware no-trade execution band, and full trial-ledger accounting.",
+  "capabilities_required": [
+    "equities.us.ohlcv",
+    "macro.us.rates"
+  ],
+  "capabilities_provided": [
+    "strategy.returns",
+    "strategy.signals"
+  ],
+  "data_modes": [
+    "simulated",
+    "online",
+    "hybrid",
+    "replay"
+  ],
+  "trials": 4,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run"
+  },
+  "resources": {
+    "cpus": 0.75,
+    "memory": "768m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-strat-stat-arb",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-strat-stat-arb",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Stat-Arb Cointegration",
+    "color": "#14b8a6",
+    "panels": [
+      "returns",
+      "signals"
+    ]
+  }
+}

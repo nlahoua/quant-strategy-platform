@@ -1,0 +1,48 @@
+# Optional hardened Stage-2 Egress Allowlist Proxy overlay (M11.10, Gate G20, E19/E37).
+#
+# Opt-in only (`qsp up --egress-enforced`): attaches strictly to `qsp_egress` with `io.qsp.role=overlay`.
+# Zero /var/run/docker.sock, read_only rootfs, cap_drop ALL, non-root, explicit CPU/mem/PIDs limits.
+name: qsp-overlay-egress
+
+services:
+  egress-proxy:
+    image: qsp-base:${QSP_BASE_TAG:-local}
+    container_name: qsp-egress-proxy
+    hostname: egress-proxy
+    user: "10001:10001"
+    environment:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    command: ["python", "/app/egress_proxy.py"]
+    volumes:
+      - ./egress_proxy.py:/app/egress_proxy.py:ro
+    networks: [qsp_egress]
+    expose: ["3128", "8081"]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.25
+    mem_limit: 128m
+    pids_limit: 64
+    stop_grace_period: 5s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels:
+      io.qsp.role: overlay
+      io.qsp.component: egress-proxy
+      io.qsp.egress_stage: network_stage_2
+
+networks:
+  qsp_egress:
+    external: true
+    name: qsp_egress

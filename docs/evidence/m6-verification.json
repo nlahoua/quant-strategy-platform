@@ -1,0 +1,390 @@
+{
+  "milestone": "M6",
+  "module_id": "strat-garch-intraday",
+  "verified_at": "2026-12-20T19:36:19.868357+00:00",
+  "passed": true,
+  "estimator_validation": {
+    "seed_2026": {
+      "seed": 2026,
+      "n_days": 1200,
+      "stationary": {
+        "true_alpha": 0.1,
+        "est_alpha": 0.05126449557179381,
+        "err_alpha": 0.0487355044282062,
+        "true_beta": 0.85,
+        "est_beta": 0.9176986718540358,
+        "err_beta": 0.06769867185403577,
+        "true_persistence": 0.95,
+        "est_persistence": 0.9689631674258296,
+        "err_persistence": 0.018963167425829597,
+        "true_omega": 3.1250000000000035e-05,
+        "est_omega": 1.5876849487652457e-05,
+        "est_nu": 5.685027044533767,
+        "converged_ok": true
+      },
+      "markov_tracking": {
+        "n_refits": 146,
+        "convergence_rate": 0.6917808219178082,
+        "n_aligned": 1019,
+        "corr_fc_vs_true_h": 0.852250977671734,
+        "mz_r2_vs_true_h": 0.7263317289424267
+      },
+      "tolerances": {
+        "err_alpha_max": 0.055,
+        "err_beta_max": 0.075,
+        "err_persistence_max": 0.03,
+        "corr_min": 0.65,
+        "mz_r2_min": 0.25
+      },
+      "passed": true
+    },
+    "multi_seed_mean": {
+      "alpha": 0.084606287841357,
+      "beta": 0.8764044415969329,
+      "persistence": 0.96101072943829
+    }
+  },
+  "conformance": {
+    "main_gz": 212599,
+    "worker_gz": 450160
+  },
+  "simulated": {
+    "evaluation": {
+      "sharpe": -2.7083191752297338,
+      "cagr": -0.1098391153632382,
+      "max_drawdown": -0.1624032717469963,
+      "psr": 0.0004693530792318792,
+      "dsr": 3.169639400756818e-06,
+      "n_trials": 9,
+      "verdict": "reject",
+      "post_publication": {
+        "start": "2025-05-30 00:00:00",
+        "end": "2026-11-30 00:00:00",
+        "n": 550,
+        "sharpe": -2.7083191752297338,
+        "cagr": -0.1098391153632382,
+        "max_drawdown": -0.1624032717469963
+      },
+      "archetype_kpis": {
+        "qlike": -5.555438938938247,
+        "mse": 3.25990993643069e-06,
+        "mz_r2": 0.10499403137130991,
+        "dm_t_vs_ewma": 2.293774483242451,
+        "dm_t_vs_rolling": -5.42489904791271,
+        "convergence_rate": 0.9324894514767933,
+        "trades_per_day": 1.06,
+        "mean_trade_gross_bps": -26.984533180401275,
+        "breakeven_cost_bps": -13.492266590200643,
+        "long_pnl_share": -0.04571161947900978,
+        "short_pnl_share": -0.9542883805209902
+      },
+      "waterfall": [
+        {
+          "cagr": -0.3643781023402982,
+          "sharpe": -0.6797101611942059,
+          "step": "tutorial: full-sample GARCH & z-score, no flatten, no vol-target"
+        },
+        {
+          "cagr": -0.32902203107053607,
+          "sharpe": -0.6015149390668184,
+          "step": "+ causal rolling GARCH(1,1) refits (panel_as_of)"
+        },
+        {
+          "cagr": 1.785968753716376,
+          "sharpe": 2.5719596444101964,
+          "step": "+ causal prediction-premium z-score (ddof=1)"
+        },
+        {
+          "cagr": -0.22882632303308015,
+          "sharpe": -1.3529941319159353,
+          "step": "+ UTC session-end flattening (zero overnight)"
+        },
+        {
+          "cagr": -0.06510479655804402,
+          "sharpe": -1.1798171611640855,
+          "step": "+ GARCH volatility targeting (hardened)"
+        }
+      ],
+      "delay_test_sharpe": -1.174978539560745,
+      "mean_alpha": 0.09928595072494413,
+      "mean_beta": 0.7534665132146909,
+      "mean_persistence": 0.852752463939635,
+      "trades": 583,
+      "round_trips": 36.9395798131289,
+      "data_mode": "simulated",
+      "data_origin": "simulated"
+    },
+    "trials": {
+      "intact": true,
+      "n_trials": 9,
+      "lines": 216
+    },
+    "compare_summary_p95_ms": 121.85,
+    "compare_summary_median_ms": 98.02
+  },
+  "live_binance": {
+    "mode": "hybrid",
+    "evaluation": {
+      "sharpe": -0.8782205916104218,
+      "cagr": -0.017819439417312344,
+      "max_drawdown": -0.07234130115186821,
+      "psr": 0.15177470064574627,
+      "dsr": 0.03402425422975371,
+      "n_trials": 9,
+      "verdict": "reject",
+      "post_publication": {
+        "start": "2025-06-30 00:00:00",
+        "end": "2026-12-20 00:00:00",
+        "n": 539,
+        "sharpe": -0.8782205916104218,
+        "cagr": -0.017819439417312344,
+        "max_drawdown": -0.07234130115186821
+      },
+      "archetype_kpis": {
+        "qlike": -6.134021464890554,
+        "mse": 1.362201261957774e-06,
+        "mz_r2": 0.14844692784566227,
+        "dm_t_vs_ewma": 2.2082183707285035,
+        "dm_t_vs_rolling": -1.2527236980208507,
+        "convergence_rate": 0.9285714285714286,
+        "trades_per_day": 0.6419294990723562,
+        "mean_trade_gross_bps": 15.454139876571986,
+        "breakeven_cost_bps": 7.727069938285991,
+        "long_pnl_share": -0.26909690156423627,
+        "short_pnl_share": 0.7309030984357638
+      },
+      "waterfall": [
+        {
+          "cagr": 0.17261960673017396,
+          "sharpe": 0.5636409307751946,
+          "step": "tutorial: full-sample GARCH & z-score, no flatten, no vol-target"
+        },
+        {
+          "cagr": -0.19128142906809653,
+          "sharpe": -1.1031348601119386,
+          "step": "+ causal rolling GARCH(1,1) refits (panel_as_of)"
+        },
+        {
+          "cagr": -0.06888774855053914,
+          "sharpe": -0.3670176393142569,
+          "step": "+ causal prediction-premium z-score (ddof=1)"
+        },
+        {
+          "cagr": 0.06297536423628514,
+          "sharpe": 0.5598072332971187,
+          "step": "+ UTC session-end flattening (zero overnight)"
+        },
+        {
+          "cagr": 0.05250284981916886,
+          "sharpe": 0.8802227704515834,
+          "step": "+ GARCH volatility targeting (hardened)"
+        }
+      ],
+      "delay_test_sharpe": 0.8589788856307919,
+      "mean_alpha": 0.15702377098767234,
+      "mean_beta": 0.6462466130812492,
+      "mean_persistence": 0.8032703840689215,
+      "trades": 346,
+      "round_trips": 51.04875869924646,
+      "data_mode": "hybrid",
+      "data_origin": "hybrid"
+    }
+  },
+  "checks": [
+    {
+      "gate": "M6_EST",
+      "check": "seed=2026 estimator recovery within tolerances",
+      "passed": true,
+      "detail": {
+        "true_alpha": 0.1,
+        "est_alpha": 0.05126449557179381,
+        "err_alpha": 0.0487355044282062,
+        "true_beta": 0.85,
+        "est_beta": 0.9176986718540358,
+        "err_beta": 0.06769867185403577,
+        "true_persistence": 0.95,
+        "est_persistence": 0.9689631674258296,
+        "err_persistence": 0.018963167425829597,
+        "true_omega": 3.1250000000000035e-05,
+        "est_omega": 1.5876849487652457e-05,
+        "est_nu": 5.685027044533767,
+        "converged_ok": true
+      }
+    },
+    {
+      "gate": "M6_EST",
+      "check": "3-seed mean unbiasedness (alpha, beta, persistence)",
+      "passed": true,
+      "detail": {
+        "mean_alpha": 0.0846,
+        "mean_beta": 0.8764,
+        "mean_pers": 0.961
+      }
+    },
+    {
+      "gate": "M6_CONF",
+      "check": "static manifest & compose conformance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "gate": "M6_CONF",
+      "check": "strat-garch-intraday registered with active lease",
+      "passed": true,
+      "detail": [
+        "allocator",
+        "grafana-observability",
+        "portfolio-optimizer",
+        "simulator",
+        "strat-cluster-momentum",
+        "strat-garch-breakout",
+        "strat-garch-intraday",
+        "strat-sentiment",
+        "strat-trend-carry",
+        "universe-selector"
+      ]
+    },
+    {
+      "gate": "M6_CONF",
+      "check": "registered from qsp_compute",
+      "passed": true,
+      "detail": "qsp_compute"
+    },
+    {
+      "gate": "M6_CONF",
+      "check": "runtime isolation probes green",
+      "passed": true,
+      "detail": "green"
+    },
+    {
+      "gate": "M6_CONF",
+      "check": "main gzip 212599 B < 266240 B",
+      "passed": true,
+      "detail": 212599
+    },
+    {
+      "gate": "M6_CONF",
+      "check": "layout.worker gzip 450160 B < 614400 B",
+      "passed": true,
+      "detail": 450160
+    },
+    {
+      "gate": "M6_SIM",
+      "check": "set simulated mode -> 200",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "M6_SIM",
+      "check": "simulated pipeline succeeded for strat-garch-intraday",
+      "passed": true,
+      "detail": "succeeded"
+    },
+    {
+      "gate": "M6_SIM",
+      "check": "trial ledger intact with >= 9 distinct configs",
+      "passed": true,
+      "detail": {
+        "intact": true,
+        "n_trials": 9,
+        "lines": 216
+      }
+    },
+    {
+      "gate": "M6_SIM",
+      "check": "/v1/evaluation/strat-garch-intraday -> 200",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "M6_SIM",
+      "check": "math_spec exposes all 5 derivation sections",
+      "passed": true,
+      "detail": [
+        "filtration",
+        "estimators",
+        "optimization",
+        "execution_costs",
+        "bias_decomposition"
+      ]
+    },
+    {
+      "gate": "M6_SIM",
+      "check": "all 11 required [SIM] archetype KPIs finite",
+      "passed": true,
+      "detail": {
+        "qlike": -5.55544,
+        "mse": 0.0,
+        "mz_r2": 0.10499,
+        "dm_t_vs_ewma": 2.29377,
+        "dm_t_vs_rolling": -5.4249,
+        "convergence_rate": 0.93249,
+        "trades_per_day": 1.06,
+        "mean_trade_gross_bps": -26.98453,
+        "breakeven_cost_bps": -13.49227,
+        "long_pnl_share": -0.04571,
+        "short_pnl_share": -0.95429
+      }
+    },
+    {
+      "gate": "M6_SIM",
+      "check": "5-step tutorial->hardened waterfall emitted",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "gate": "M6_SIM",
+      "check": "tearsheet strict CSP & zero <script>",
+      "passed": true,
+      "detail": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    },
+    {
+      "gate": "M6_SIM",
+      "check": "time-travel as_of summary deterministic",
+      "passed": true,
+      "detail": "2026-03-01T00:00:00Z"
+    },
+    {
+      "gate": "M6_SIM",
+      "check": "/v1/compare/summary p95 121.8 ms < 200 ms",
+      "passed": true,
+      "detail": 121.8
+    },
+    {
+      "gate": "M6_LIVE",
+      "check": "hybrid S3 run succeeded on Binance snapshot",
+      "passed": true,
+      "detail": "succeeded"
+    },
+    {
+      "gate": "M6_LIVE",
+      "check": "/v1/evaluation/strat-garch-intraday (hybrid/Binance) -> 200",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "M6_LIVE",
+      "check": "all 11 required [LIVE] archetype KPIs finite",
+      "passed": true,
+      "detail": {
+        "qlike": -6.13402,
+        "mse": 0.0,
+        "mz_r2": 0.14845,
+        "dm_t_vs_ewma": 2.20822,
+        "dm_t_vs_rolling": -1.25272,
+        "convergence_rate": 0.92857,
+        "trades_per_day": 0.64193,
+        "mean_trade_gross_bps": 15.45414,
+        "breakeven_cost_bps": 7.72707,
+        "long_pnl_share": -0.2691,
+        "short_pnl_share": 0.7309
+      }
+    },
+    {
+      "gate": "M6_LIVE",
+      "check": "restore mode to simulated -> 200",
+      "passed": true,
+      "detail": 200
+    }
+  ]
+}

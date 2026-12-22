@@ -1,0 +1,481 @@
+{
+  "verified_at": "2026-12-20T19:41:38.663486+00:00",
+  "duration_s": 118.9,
+  "passed": false,
+  "gates": {
+    "G1": true,
+    "G2": false,
+    "G3": true,
+    "G4": true,
+    "G5": true
+  },
+  "checks": [
+    {
+      "gate": "G1",
+      "check": "external networks exist",
+      "passed": true,
+      "detail": {
+        "qsp_edge": "false",
+        "qsp_compute": "true",
+        "qsp_ingest": "true",
+        "qsp_egress": "false"
+      }
+    },
+    {
+      "gate": "G1",
+      "check": "qsp_compute and qsp_ingest are internal (no route out)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "strategy \u2192 data-hub:8000 reachable (positive control)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "strategy \u219b simulator (DNS)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "strategy \u219b simulator (TCP)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "strategy \u219b ingest listener by IP",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "strategy \u219b ingest port via data-hub name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "strategy \u219b internet 1.1.1.1:443",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "strategy \u219b public DNS example.com",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "simulator \u2192 data-hub ingest listener reachable (positive control)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "simulator \u219b internet",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "simulator \u219b strategies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "simulator \u219b data-hub compute listener",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G1",
+      "check": "only the gateway publishes a host port",
+      "passed": true,
+      "detail": [
+        "qsp-gateway"
+      ]
+    },
+    {
+      "gate": "G1",
+      "check": "no container mounts the Docker socket",
+      "passed": true,
+      "detail": "0 mounts"
+    },
+    {
+      "gate": "G1",
+      "check": "every container: read-only rootfs, cap_drop ALL, memory limit, non-root",
+      "passed": true,
+      "detail": 16
+    },
+    {
+      "gate": "G1",
+      "check": "strategies only on qsp_compute, sources only on qsp_ingest",
+      "passed": true,
+      "detail": {
+        "qsp-strat-garch-intraday": [
+          "qsp_compute"
+        ],
+        "qsp-universe-selector": [
+          "qsp_compute"
+        ],
+        "qsp-portfolio-optimizer": [
+          "qsp_compute"
+        ],
+        "qsp-data-hub": [
+          "qsp_compute",
+          "qsp_ingest"
+        ],
+        "qsp-ui-workbench": [
+          "qsp_compute"
+        ],
+        "qsp-obs-lease-agent": [
+          "qsp_compute"
+        ],
+        "qsp-allocator": [
+          "qsp_compute"
+        ],
+        "qsp-strat-sentiment": [
+          "qsp_compute"
+        ],
+        "qsp-strat-cluster-momentum": [
+          "qsp_compute"
+        ],
+        "qsp-strat-trend-carry": [
+          "qsp_compute"
+        ],
+        "qsp-strat-garch-breakout": [
+          "qsp_compute"
+        ],
+        "qsp-simulator": [
+          "qsp_ingest"
+        ],
+        "qsp-control-plane": [
+          "qsp_compute",
+          "qsp_ingest"
+        ],
+        "qsp-obs-prometheus": [
+          "qsp_compute"
+        ],
+        "qsp-grafana-observability": [
+          "qsp_compute"
+        ],
+        "qsp-gateway": [
+          "qsp_compute",
+          "qsp_edge"
+        ]
+      }
+    },
+    {
+      "gate": "G2",
+      "check": "qsp module init scaffolds a complete module",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G2",
+      "check": "appears in /v1/modules \u2264 5 s after container start",
+      "passed": false,
+      "detail": "5.01s after start (6.13s incl. compose up)"
+    },
+    {
+      "gate": "G2",
+      "check": "appears in /v1/prometheus/targets",
+      "passed": true,
+      "detail": "0.01s"
+    },
+    {
+      "gate": "G2",
+      "check": "gateway routes /api/modules/<id>/ while registered",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "G2",
+      "check": "scheduler backtests the new module automatically (event-driven)",
+      "passed": true,
+      "detail": "results 10.8s after registration"
+    },
+    {
+      "gate": "G2",
+      "check": "SIGTERM \u2192 drained and unregistered at once",
+      "passed": true,
+      "detail": "gone 0.01s after docker stop returned (1.48s total)"
+    },
+    {
+      "gate": "G2",
+      "check": "gateway answers 'module not installed' after removal",
+      "passed": true,
+      "detail": 404
+    },
+    {
+      "gate": "G2",
+      "check": "SIGKILL \u2192 lease expires and module disappears \u2264 20 s",
+      "passed": true,
+      "detail": "15.25s (TTL 15 s + reaper)"
+    },
+    {
+      "gate": "G2",
+      "check": "\u2026and leaves Prometheus targets",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G2",
+      "check": "blast radius: all other containers stay healthy",
+      "passed": true,
+      "detail": {
+        "qsp-strat-garch-breakout": "healthy",
+        "qsp-strat-trend-carry": "healthy",
+        "qsp-simulator": "healthy",
+        "qsp-data-hub": "healthy"
+      }
+    },
+    {
+      "gate": "G3",
+      "check": "read without as_of \u2192 400",
+      "passed": true,
+      "detail": "as_of is mandatory: reads are bounded by what was known then"
+    },
+    {
+      "gate": "G3",
+      "check": "snapshot contains a revised record",
+      "passed": true,
+      "detail": "1 revised key(s)"
+    },
+    {
+      "gate": "G3",
+      "check": "as_of before the event: not visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G3",
+      "check": "as_of = T1 (after first print): original value",
+      "passed": true,
+      "detail": "35121.03"
+    },
+    {
+      "gate": "G3",
+      "check": "as_of = T2 (after correction): revised value",
+      "passed": true,
+      "detail": "32519.47"
+    },
+    {
+      "gate": "G3",
+      "check": "no event_time or knowledge_time beyond as_of in a full read",
+      "passed": true,
+      "detail": "157,248 rows, max event 2025-06-01 00:00:00+00:00"
+    },
+    {
+      "gate": "G4",
+      "check": "snapshot frozen and pinned in qsp.lock",
+      "passed": true,
+      "detail": "90d4d2662b34"
+    },
+    {
+      "gate": "G4",
+      "check": "replay backtest on the frozen snapshot",
+      "passed": true,
+      "detail": "90d4d2662b34"
+    },
+    {
+      "gate": "G4",
+      "check": "replay reproduces the simulated run bit-for-bit (returns hash)",
+      "passed": true,
+      "detail": "2ccb999a69d81315"
+    },
+    {
+      "gate": "G4",
+      "check": "mixing [replay] with [simulated] \u2192 409",
+      "passed": true,
+      "detail": {
+        "strat-trend-carry": "simulated",
+        "strat-garch-breakout": "replay(simulated)",
+        "strat-cluster-momentum": "simulated",
+        "strat-sentiment": "simulated",
+        "strat-garch-intraday": "hybrid",
+        "allocator": "hybrid",
+        "portfolio-optimizer": "simulated"
+      }
+    },
+    {
+      "gate": "G4",
+      "check": "allowed explicitly \u2192 200 and flagged mixed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "G4",
+      "check": "CLI refuses with exit code 3",
+      "passed": true,
+      "detail": "exit 3"
+    },
+    {
+      "gate": "G5",
+      "check": "DSR/PSR false-positive rate on pure noise within \u00b12\u03c3 of 5 %",
+      "passed": true,
+      "detail": "5.2% (band 2.8%\u20137.2%)"
+    },
+    {
+      "gate": "G5",
+      "check": "best-of-20 selection bias removed by the Deflated Sharpe",
+      "passed": true,
+      "detail": "66% \u2192 0.0%"
+    },
+    {
+      "gate": "G5",
+      "check": "strong planted signal detected",
+      "passed": true,
+      "detail": "power 100% at Sharpe 3"
+    },
+    {
+      "gate": "perf",
+      "check": "slider round trip (summary + curves) p95 < 200 ms",
+      "passed": false,
+      "detail": {
+        "p50": 189.7,
+        "p95": 271.5,
+        "n": 30,
+        "what": "summary + 1200-point curves, cost slider sweep"
+      }
+    }
+  ],
+  "evidence": {
+    "g1_strategy_probe": {
+      "data-hub compute API": true,
+      "simulator (DNS)": false,
+      "simulator (TCP)": false,
+      "ingest listener by IP": false,
+      "ingest port via data-hub name": false,
+      "internet 1.1.1.1:443": false,
+      "public DNS example.com": false
+    },
+    "g1_simulator_probe": {
+      "data-hub ingest": true,
+      "internet 1.1.1.1:443": false,
+      "strategy": false,
+      "compute API": false
+    },
+    "g1_networks": {
+      "qsp-strat-garch-intraday": [
+        "qsp_compute"
+      ],
+      "qsp-universe-selector": [
+        "qsp_compute"
+      ],
+      "qsp-portfolio-optimizer": [
+        "qsp_compute"
+      ],
+      "qsp-data-hub": [
+        "qsp_compute",
+        "qsp_ingest"
+      ],
+      "qsp-ui-workbench": [
+        "qsp_compute"
+      ],
+      "qsp-obs-lease-agent": [
+        "qsp_compute"
+      ],
+      "qsp-allocator": [
+        "qsp_compute"
+      ],
+      "qsp-strat-sentiment": [
+        "qsp_compute"
+      ],
+      "qsp-strat-cluster-momentum": [
+        "qsp_compute"
+      ],
+      "qsp-strat-trend-carry": [
+        "qsp_compute"
+      ],
+      "qsp-strat-garch-breakout": [
+        "qsp_compute"
+      ],
+      "qsp-simulator": [
+        "qsp_ingest"
+      ],
+      "qsp-control-plane": [
+        "qsp_compute",
+        "qsp_ingest"
+      ],
+      "qsp-obs-prometheus": [
+        "qsp_compute"
+      ],
+      "qsp-grafana-observability": [
+        "qsp_compute"
+      ],
+      "qsp-gateway": [
+        "qsp_compute",
+        "qsp_edge"
+      ]
+    },
+    "g2_register_seconds": {
+      "compose_up": 1.12,
+      "after_up_registry": 5.01,
+      "after_up_prometheus_sd": 0.01,
+      "total": 6.13
+    },
+    "g2_sigterm_removed_seconds": 1.48,
+    "g2_sigkill_expired_seconds": 15.25,
+    "g3_revision": {
+      "symbol": "SIMBTC",
+      "event_time": "2026-03-12T14:05:00Z",
+      "as_of_T1": "2026-03-12T15:05:00+00:00",
+      "value_T1": 35121.02799485574,
+      "as_of_T2": "2026-03-14T15:05:00+00:00",
+      "value_T2": 32519.470365607165
+    },
+    "g5_calibration": {
+      "seed": 2026,
+      "n": 400,
+      "t": 730,
+      "alpha": 0.05,
+      "band": [
+        0.028205505282296636,
+        0.07179449471770337
+      ],
+      "null_green_rate": 0.0525,
+      "null_green_rate_garch": 0.035,
+      "best_of": 20,
+      "best_of_green_uncorrected": 0.6575,
+      "best_of_green_dsr": 0.0,
+      "best_of_expected_uncorrected": 0.6415140775914581,
+      "strong_signal_sr": 3.0,
+      "power": 1.0,
+      "passed": true,
+      "seconds": 1.69,
+      "computed_at": "2026-12-20T19:41:30.268204+00:00"
+    },
+    "compare_roundtrip_ms": {
+      "p50": 189.7,
+      "p95": 271.5,
+      "n": 30,
+      "what": "summary + 1200-point curves, cost slider sweep"
+    },
+    "memory_idle": {
+      "qsp-strat-garch-intraday": "393.1MiB",
+      "qsp-universe-selector": "128.4MiB",
+      "qsp-portfolio-optimizer": "392.7MiB",
+      "qsp-data-hub": "1.04GiB",
+      "qsp-ui-workbench": "3.059MiB",
+      "qsp-obs-lease-agent": "49.11MiB",
+      "qsp-allocator": "149.6MiB",
+      "qsp-strat-sentiment": "497.9MiB",
+      "qsp-strat-cluster-momentum": "554.2MiB",
+      "qsp-strat-trend-carry": "282.6MiB",
+      "qsp-strat-garch-breakout": "428.4MiB",
+      "qsp-simulator": "452.1MiB",
+      "qsp-control-plane": "61.51MiB",
+      "qsp-obs-prometheus": "49.64MiB",
+      "qsp-grafana-observability": "130.7MiB",
+      "qsp-gateway": "16.44MiB"
+    }
+  },
+  "environment": "Docker Desktop | 6.6.87.2-microsoft-standard-WSL2 | 16 CPU | server 29.9.3"
+}

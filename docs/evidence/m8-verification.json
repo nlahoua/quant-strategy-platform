@@ -1,0 +1,905 @@
+{
+  "milestone": "M8",
+  "gate": "G9",
+  "checks": [
+    {
+      "check": "demo portfolio import 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "demo import detects +150.00 EUR discrepancy",
+      "ok": true,
+      "detail": 150.0
+    },
+    {
+      "check": "demo import detects missing ISIN (SIMBTC)",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "check": "demo import quarantines 3 non_tradable at 0.00 EUR",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "check": "missing as_of on /v1/screen -> 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "missing as_of on /v1/analyze -> 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "missing as_of on /v1/propose -> 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "missing as_of on /v1/portfolio/meta -> 400",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "viewer blocked on POST /v1/basket -> 403",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "viewer blocked on POST /v1/portfolio/import -> 401/403",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "universe.active_basket in capabilities",
+      "ok": true,
+      "detail": [
+        "universe-selector"
+      ]
+    },
+    {
+      "check": "portfolio.holdings in capabilities",
+      "ok": true,
+      "detail": [
+        "data-hub"
+      ]
+    },
+    {
+      "check": "topology includes universe-selector & portfolio-optimizer result flows",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "universe-selector /v1/analyze 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "planted VWCE.DE <-> IWDA.AS overlap 87% +- 1 pp",
+      "ok": true,
+      "detail": "0.8700"
+    },
+    {
+      "check": "planted Aviation & Travel cluster detected",
+      "ok": true,
+      "detail": [
+        {
+          "symbols": [
+            "IWDA.AS",
+            "VWCE.DE"
+          ],
+          "weight": 0.45,
+          "mean_corr": 0.9015,
+          "min_corr": 0.9015
+        },
+        {
+          "symbols": [
+            "ABNB",
+            "AF.PA",
+            "BKNG",
+            "LHA.DE"
+          ],
+          "weight": 0.17,
+          "mean_corr": 0.9275,
+          "min_corr": 0.9158
+        }
+      ]
+    },
+    {
+      "check": "screener /v1/screen 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "low-corr ETF screener strictly <= 0.45 and finds XEON.DE & EWG2.DE",
+      "ok": true,
+      "detail": [
+        "EWG2.DE",
+        "XEON.DE"
+      ]
+    },
+    {
+      "check": "admin POST /v1/basket add 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "active basket contains XEON.DE after add",
+      "ok": true,
+      "detail": [
+        "XEON.DE"
+      ]
+    },
+    {
+      "check": "admin POST /v1/basket remove 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "active basket excludes XEON.DE after remove",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "portfolio-optimizer /v1/propose 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "all 5 optimizers + 2 baselines returned",
+      "ok": true,
+      "detail": [
+        "hold_current",
+        "equal_weight",
+        "markowitz",
+        "min_variance",
+        "max_sharpe",
+        "erc",
+        "black_litterman"
+      ]
+    },
+    {
+      "check": "all 5 optimizer proposals obey discrete & status constraints",
+      "ok": true,
+      "detail": [
+        {
+          "method": "hold_current",
+          "trade_count": 0,
+          "trades_suppressed": 0,
+          "total_fees_eur": 0.0,
+          "ex_ante_vol": 0.1098,
+          "diversification_ratio": 1.829,
+          "effective_n": 7.7815,
+          "etf_overlap_pct": 0.87,
+          "realized_gain_total_eur": 0.0,
+          "ok": true
+        },
+        {
+          "method": "equal_weight",
+          "trade_count": 10,
+          "trades_suppressed": 5,
+          "total_fees_eur": 10.0,
+          "ex_ante_vol": 0.1081,
+          "diversification_ratio": 1.8164,
+          "effective_n": 8.3416,
+          "etf_overlap_pct": 0.87,
+          "realized_gain_total_eur": 145.01,
+          "ok": true
+        },
+        {
+          "method": "markowitz",
+          "trade_count": 13,
+          "trades_suppressed": 2,
+          "total_fees_eur": 13.0,
+          "ex_ante_vol": 0.1269,
+          "diversification_ratio": 1.4476,
+          "effective_n": 4.1099,
+          "etf_overlap_pct": 0.87,
+          "realized_gain_total_eur": 623.23,
+          "ok": true
+        },
+        {
+          "method": "min_variance",
+          "trade_count": 14,
+          "trades_suppressed": 1,
+          "total_fees_eur": 14.0,
+          "ex_ante_vol": 0.0902,
+          "diversification_ratio": 1.6254,
+          "effective_n": 5.7729,
+          "etf_overlap_pct": 0.87,
+          "realized_gain_total_eur": 326.2,
+          "ok": true
+        },
+        {
+          "method": "max_sharpe",
+          "trade_count": 12,
+          "trades_suppressed": 3,
+          "total_fees_eur": 12.0,
+          "ex_ante_vol": 0.1215,
+          "diversification_ratio": 1.4618,
+          "effective_n": 4.3155,
+          "etf_overlap_pct": 0.87,
+          "realized_gain_total_eur": 577.38,
+          "ok": true
+        },
+        {
+          "method": "erc",
+          "trade_count": 14,
+          "trades_suppressed": 1,
+          "total_fees_eur": 14.0,
+          "ex_ante_vol": 0.0998,
+          "diversification_ratio": 1.7574,
+          "effective_n": 8.0924,
+          "etf_overlap_pct": 0.87,
+          "realized_gain_total_eur": 166.71,
+          "ok": true
+        },
+        {
+          "method": "black_litterman",
+          "trade_count": 15,
+          "trades_suppressed": 2,
+          "total_fees_eur": 15.0,
+          "ex_ante_vol": 0.102,
+          "diversification_ratio": 1.4934,
+          "effective_n": 4.5044,
+          "etf_overlap_pct": 0.87,
+          "realized_gain_total_eur": 275.15,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "check": "evaluation/portfolio-optimizer 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "walk-forward flags hindsight_universe=true",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "trial ledger intact with n_trials >= 10",
+      "ok": true,
+      "detail": {
+        "module_id": "portfolio-optimizer",
+        "intact": true,
+        "lines": 60,
+        "n_trials": 10,
+        "distinct_configs": 10,
+        "declared": 10,
+        "evaluations": 60,
+        "var_sr": 0.00013508109326729453,
+        "head": "01db0b09023f2698314dfb8d15f5e80ab10ba840c45aff422d040c12ad20b8ed",
+        "latest": [
+          {
+            "config_id": "010dff95818bbe55",
+            "data_mode": "simulated",
+            "hash": "6314ff3198dfa4d2afdf1f9bfef161847da8e9c31b3537917991d31e437c984f",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 126,
+              "method": "min_variance"
+            },
+            "prev": "7dc27dd1febdf6f1a79c919d40f6bb30fe228017b25aed18442b75d9cdc2bb67",
+            "recorded_at": "2026-12-20T21:47:39.413334+00:00",
+            "run_id": "portfolio-optimizer-5ab96237",
+            "seq": 40,
+            "sharpe": 0.03861302841657954,
+            "snapshot_hash": "90d4d2662b34b71087d7f9b8cebfc18e9e0d21481e22ce79f2b4956305432612"
+          },
+          {
+            "config_id": "416b40c378baef75",
+            "data_mode": "simulated",
+            "hash": "dcbecd1ac3c91f4a46b7aa0cb52289fab6c9dbf4421de649f1e83702f78ad4e8",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 252,
+              "method": "min_variance"
+            },
+            "prev": "6314ff3198dfa4d2afdf1f9bfef161847da8e9c31b3537917991d31e437c984f",
+            "recorded_at": "2026-12-20T21:47:39.413334+00:00",
+            "run_id": "portfolio-optimizer-5ab96237",
+            "seq": 41,
+            "sharpe": 0.046414153066152965,
+            "snapshot_hash": "90d4d2662b34b71087d7f9b8cebfc18e9e0d21481e22ce79f2b4956305432612"
+          },
+          {
+            "config_id": "536b87167bbf4c39",
+            "data_mode": "simulated",
+            "hash": "48a04021ad5fa7cf9b4b5d66324a291e25101b1d58d08176ede0dc136f403833",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 252,
+              "method": "erc"
+            },
+            "prev": "dcbecd1ac3c91f4a46b7aa0cb52289fab6c9dbf4421de649f1e83702f78ad4e8",
+            "recorded_at": "2026-12-20T21:47:39.413334+00:00",
+            "run_id": "portfolio-optimizer-5ab96237",
+            "seq": 42,
+            "sharpe": 0.07539632076169678,
+            "snapshot_hash": "90d4d2662b34b71087d7f9b8cebfc18e9e0d21481e22ce79f2b4956305432612"
+          },
+          {
+            "config_id": "55354d63927274e5",
+            "data_mode": "simulated",
+            "hash": "42d93339ed0e05016eef11df1f0817da5bd5ae9e86f207bd390768b2744ab6bf",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 126,
+              "method": "erc"
+            },
+            "prev": "48a04021ad5fa7cf9b4b5d66324a291e25101b1d58d08176ede0dc136f403833",
+            "recorded_at": "2026-12-20T21:47:39.413334+00:00",
+            "run_id": "portfolio-optimizer-5ab96237",
+            "seq": 43,
+            "sharpe": 0.06993577141412456,
+            "snapshot_hash": "90d4d2662b34b71087d7f9b8cebfc18e9e0d21481e22ce79f2b4956305432612"
+          },
+          {
+            "config_id": "5c5abeb7baf6f6d8",
+            "data_mode": "simulated",
+            "hash": "b494c6b5e582ab895533c3bbe1109830d1cbedac6b1779c8468497c5fb0a2f75",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 126,
+              "method": "max_sharpe"
+            },
+            "prev": "42d93339ed0e05016eef11df1f0817da5bd5ae9e86f207bd390768b2744ab6bf",
+            "recorded_at": "2026-12-20T21:47:39.413334+00:00",
+            "run_id": "portfolio-optimizer-5ab96237",
+            "seq": 44,
+            "sharpe": 0.060116984624521495,
+            "snapshot_hash": "90d4d2662b34b71087d7f9b8cebfc18e9e0d21481e22ce79f2b4956305432612"
+          },
+          {
+            "config_id": "78c3eb6c912eae69",
+            "data_mode": "simulated",
+            "hash": "4dcd04d147ca81500835c2d1785375298dccd42d0e6341159d84db855583e1db",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 252,
+              "method": "max_sharpe"
+            },
+            "prev": "b494c6b5e582ab895533c3bbe1109830d1cbedac6b1779c8468497c5fb0a2f75",
+            "recorded_at": "2026-12-20T21:47:39.413334+00:00",
+            "run_id": "portfolio-optimizer-5ab96237",
+            "seq": 45,
+            "sharpe": 0.05412546631643978,
+            "snapshot_hash": "90d4d2662b34b71087d7f9b8cebfc18e9e0d21481e22ce79f2b4956305432612"
+          },
+          {
+            "config_id": "8e451e779cc0e369",
+            "data_mode": "simulated",
+            "hash": "a56e69f46faa8f184b6d85b9b9c9def83e60626c954ca74a46f08cdeae4ee5d7",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 252,
+              "method": "black_litterman"
+            },
+            "prev": "4dcd04d147ca81500835c2d1785375298dccd42d0e6341159d84db855583e1db",
+            "recorded_at": "2026-12-20T21:47:39.413334+00:00",
+            "run_id": "portfolio-optimizer-5ab96237",
+            "seq": 46,
+            "sharpe": 0.06460450289338214,
+            "snapshot_hash": "90d4d2662b34b71087d7f9b8cebfc18e9e0d21481e22ce79f2b4956305432612"
+          },
+          {
+            "config_id": "a9810e27b9a39b6f",
+            "data_mode": "simulated",
+            "hash": "e7bec0f2fd657758998dd6e9528ddb0386a0fc51f9504aedef43e40e2e055513",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 126,
+              "method": "markowitz"
+            },
+            "prev": "a56e69f46faa8f184b6d85b9b9c9def83e60626c954ca74a46f08cdeae4ee5d7",
+            "recorded_at": "2026-12-20T21:47:39.413334+00:00",
+            "run_id": "portfolio-optimizer-5ab96237",
+            "seq": 47,
+            "sharpe": 0.05598983623625007,
+            "snapshot_hash": "90d4d2662b34b71087d7f9b8cebfc18e9e0d21481e22ce79f2b4956305432612"
+          },
+          {
+            "config_id": "cf7a9c1cbfa9212b",
+            "data_mode": "simulated",
+            "hash": "c970ce0d2dfe58b72df19eee6d89a6052087ca27b3bfad425ea92382ff26618b",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 252,
+              "method": "markowitz"
+            },
+            "prev": "e7bec0f2fd657758998dd6e9528ddb0386a0fc51f9504aedef43e40e2e055513",
+            "recorded_at": "2026-12-20T21:47:39.413334+00:00",
+            "run_id": "portfolio-optimizer-5ab96237",
+            "seq": 48,
+            "sharpe": 0.04556015722471926,
+            "snapshot_hash": "90d4d2662b34b71087d7f9b8cebfc18e9e0d21481e22ce79f2b4956305432612"
+          },
+          {
+            "config_id": "febfb7bfd666a44d",
+            "data_mode": "simulated",
+            "hash": "71a5bb430761e22c18b85475b15ce912c8e24bdc2140545806e521c32430f019",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 126,
+              "method": "black_litterman"
+            },
+            "prev": "c970ce0d2dfe58b72df19eee6d89a6052087ca27b3bfad425ea92382ff26618b",
+            "recorded_at": "2026-12-20T21:47:39.413334+00:00",
+            "run_id": "portfolio-optimizer-5ab96237",
+            "seq": 49,
+            "sharpe": 0.06440227924479497,
+            "snapshot_hash": "90d4d2662b34b71087d7f9b8cebfc18e9e0d21481e22ce79f2b4956305432612"
+          },
+          {
+            "config_id": "010dff95818bbe55",
+            "data_mode": "simulated",
+            "hash": "bcb183b948b64d383a43836369782b8f87aebd69562b4a30c987e4dac162c614",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 126,
+              "method": "min_variance"
+            },
+            "prev": "71a5bb430761e22c18b85475b15ce912c8e24bdc2140545806e521c32430f019",
+            "recorded_at": "2026-12-20T23:05:44.557627+00:00",
+            "run_id": "portfolio-optimizer-5431cc1f",
+            "seq": 50,
+            "sharpe": 0.03861302841657954,
+            "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c"
+          },
+          {
+            "config_id": "416b40c378baef75",
+            "data_mode": "simulated",
+            "hash": "790d9e49513a3b38d2ab3bef657ebb0b34fb6ad5a9f936df032aa679e9a9b9b2",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 252,
+              "method": "min_variance"
+            },
+            "prev": "bcb183b948b64d383a43836369782b8f87aebd69562b4a30c987e4dac162c614",
+            "recorded_at": "2026-12-20T23:05:44.557627+00:00",
+            "run_id": "portfolio-optimizer-5431cc1f",
+            "seq": 51,
+            "sharpe": 0.046414153066152965,
+            "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c"
+          },
+          {
+            "config_id": "536b87167bbf4c39",
+            "data_mode": "simulated",
+            "hash": "90542d80b25da6d8b0b5fd01480c28b6927ccbd565f2f5f0abdd852bffe81c2e",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 252,
+              "method": "erc"
+            },
+            "prev": "790d9e49513a3b38d2ab3bef657ebb0b34fb6ad5a9f936df032aa679e9a9b9b2",
+            "recorded_at": "2026-12-20T23:05:44.557627+00:00",
+            "run_id": "portfolio-optimizer-5431cc1f",
+            "seq": 52,
+            "sharpe": 0.07539632076169678,
+            "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c"
+          },
+          {
+            "config_id": "55354d63927274e5",
+            "data_mode": "simulated",
+            "hash": "ec8e30aac9bc35fc5d0dc7217a544fca065e97e4b7abe136d416dada6a36b2e6",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 126,
+              "method": "erc"
+            },
+            "prev": "90542d80b25da6d8b0b5fd01480c28b6927ccbd565f2f5f0abdd852bffe81c2e",
+            "recorded_at": "2026-12-20T23:05:44.557627+00:00",
+            "run_id": "portfolio-optimizer-5431cc1f",
+            "seq": 53,
+            "sharpe": 0.06993577141412456,
+            "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c"
+          },
+          {
+            "config_id": "5c5abeb7baf6f6d8",
+            "data_mode": "simulated",
+            "hash": "07cd96b49425d775d098584aad157109c1120bfb861a1c613baa437416a544e9",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 126,
+              "method": "max_sharpe"
+            },
+            "prev": "ec8e30aac9bc35fc5d0dc7217a544fca065e97e4b7abe136d416dada6a36b2e6",
+            "recorded_at": "2026-12-20T23:05:44.557627+00:00",
+            "run_id": "portfolio-optimizer-5431cc1f",
+            "seq": 54,
+            "sharpe": 0.060116984624521495,
+            "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c"
+          },
+          {
+            "config_id": "78c3eb6c912eae69",
+            "data_mode": "simulated",
+            "hash": "58f432b94488ade90375fe66378ab443934b84f0b6d54ecee583f007b95039e8",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 252,
+              "method": "max_sharpe"
+            },
+            "prev": "07cd96b49425d775d098584aad157109c1120bfb861a1c613baa437416a544e9",
+            "recorded_at": "2026-12-20T23:05:44.557627+00:00",
+            "run_id": "portfolio-optimizer-5431cc1f",
+            "seq": 55,
+            "sharpe": 0.05412546631643978,
+            "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c"
+          },
+          {
+            "config_id": "8e451e779cc0e369",
+            "data_mode": "simulated",
+            "hash": "d89215e7cceb11edb4589f465a94dac3e9f0e5f610d2ecf8c9476d15da0e6031",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 252,
+              "method": "black_litterman"
+            },
+            "prev": "58f432b94488ade90375fe66378ab443934b84f0b6d54ecee583f007b95039e8",
+            "recorded_at": "2026-12-20T23:05:44.557627+00:00",
+            "run_id": "portfolio-optimizer-5431cc1f",
+            "seq": 56,
+            "sharpe": 0.06460450289338214,
+            "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c"
+          },
+          {
+            "config_id": "a9810e27b9a39b6f",
+            "data_mode": "simulated",
+            "hash": "7903d17e23d32f08cbd3457f79e0227676c834f5a6cb222c3f844f45350d8006",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 126,
+              "method": "markowitz"
+            },
+            "prev": "d89215e7cceb11edb4589f465a94dac3e9f0e5f610d2ecf8c9476d15da0e6031",
+            "recorded_at": "2026-12-20T23:05:44.557627+00:00",
+            "run_id": "portfolio-optimizer-5431cc1f",
+            "seq": 57,
+            "sharpe": 0.05598983623625007,
+            "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c"
+          },
+          {
+            "config_id": "cf7a9c1cbfa9212b",
+            "data_mode": "simulated",
+            "hash": "e4c1c7e840c52a9f0ed931d4265e4cc7b050137d4fa2051f4b9126c9f818bc3f",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 252,
+              "method": "markowitz"
+            },
+            "prev": "7903d17e23d32f08cbd3457f79e0227676c834f5a6cb222c3f844f45350d8006",
+            "recorded_at": "2026-12-20T23:05:44.557627+00:00",
+            "run_id": "portfolio-optimizer-5431cc1f",
+            "seq": 58,
+            "sharpe": 0.04556015722471926,
+            "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c"
+          },
+          {
+            "config_id": "febfb7bfd666a44d",
+            "data_mode": "simulated",
+            "hash": "01db0b09023f2698314dfb8d15f5e80ab10ba840c45aff422d040c12ad20b8ed",
+            "module_id": "portfolio-optimizer",
+            "n_obs": 1498,
+            "params": {
+              "lookback_days": 126,
+              "method": "black_litterman"
+            },
+            "prev": "e4c1c7e840c52a9f0ed931d4265e4cc7b050137d4fa2051f4b9126c9f818bc3f",
+            "recorded_at": "2026-12-20T23:05:44.557627+00:00",
+            "run_id": "portfolio-optimizer-5431cc1f",
+            "seq": 59,
+            "sharpe": 0.06440227924479497,
+            "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c"
+          }
+        ]
+      }
+    },
+    {
+      "check": "CSP tearsheet 200 with zero <script>",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "math-specs/portfolio-optimizer 200 with 5 sections",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "compare/summary p95 < 200 ms",
+      "ok": true,
+      "detail": "p50=125.6ms p95=179.6ms"
+    },
+    {
+      "check": "hot-plug remove -> gateway 404 module_not_installed",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "check": "hot-plug re-add restores universe-selector",
+      "ok": true,
+      "detail": "10.21s"
+    },
+    {
+      "check": "Privacy Invariant 13: 0 private leaks in metrics/logs/evidence",
+      "ok": true,
+      "detail": 0
+    }
+  ],
+  "demo_import": {
+    "portfolio_id": "demo_main",
+    "position_count": 20,
+    "authoritative_total_eur": 10000.0,
+    "stated_total_eur": 9850.0,
+    "discrepancy_eur": 150.0,
+    "missing_isin_count": 1,
+    "quarantined_zero_count": 3,
+    "warnings": [
+      "Authoritative sum 10000.00 EUR differs from stated_total_eur 9850.00 EUR by +150.00 EUR",
+      "1 position(s) missing ISIN",
+      "3 non_tradable position(s) quarantined at 0.00 EUR"
+    ]
+  },
+  "etf_overlap": {
+    "etf_a": "IWDA.AS",
+    "etf_b": "VWCE.DE",
+    "date_a": "2021-01-04",
+    "date_b": "2021-01-04",
+    "warning": true,
+    "weight_overlap": 0.8700000000000001,
+    "shared_count": 20,
+    "count_a": 30,
+    "count_b": 30,
+    "count_overlap_min": 0.6666666666666666,
+    "jaccard_count": 0.5,
+    "top_shared": [
+      {
+        "key": "US000DM00001",
+        "name": "Global Developed Leader 01",
+        "overlap_weight": 0.116,
+        "w_a": 0.116,
+        "w_b": 0.116
+      },
+      {
+        "key": "US000DM00002",
+        "name": "Global Developed Leader 02",
+        "overlap_weight": 0.09666666666666668,
+        "w_a": 0.09666666666666668,
+        "w_b": 0.09666666666666668
+      },
+      {
+        "key": "US000DM00003",
+        "name": "Global Developed Leader 03",
+        "overlap_weight": 0.08700000000000002,
+        "w_a": 0.08700000000000002,
+        "w_b": 0.08700000000000002
+      },
+      {
+        "key": "US000DM00004",
+        "name": "Global Developed Leader 04",
+        "overlap_weight": 0.07733333333333335,
+        "w_a": 0.07733333333333335,
+        "w_b": 0.07733333333333335
+      },
+      {
+        "key": "US000DM00005",
+        "name": "Global Developed Leader 05",
+        "overlap_weight": 0.06766666666666668,
+        "w_a": 0.06766666666666668,
+        "w_b": 0.06766666666666668
+      },
+      {
+        "key": "US000DM00006",
+        "name": "Global Developed Leader 06",
+        "overlap_weight": 0.058,
+        "w_a": 0.058,
+        "w_b": 0.058
+      },
+      {
+        "key": "US000DM00007",
+        "name": "Global Developed Leader 07",
+        "overlap_weight": 0.04833333333333334,
+        "w_a": 0.04833333333333334,
+        "w_b": 0.04833333333333334
+      },
+      {
+        "key": "US000DM00008",
+        "name": "Global Developed Leader 08",
+        "overlap_weight": 0.04833333333333334,
+        "w_a": 0.04833333333333334,
+        "w_b": 0.04833333333333334
+      },
+      {
+        "key": "US000DM00009",
+        "name": "Global Developed Leader 09",
+        "overlap_weight": 0.038666666666666676,
+        "w_a": 0.038666666666666676,
+        "w_b": 0.038666666666666676
+      },
+      {
+        "key": "US000DM00010",
+        "name": "Global Developed Leader 10",
+        "overlap_weight": 0.038666666666666676,
+        "w_a": 0.038666666666666676,
+        "w_b": 0.038666666666666676
+      }
+    ],
+    "definition": "sum(min(w_A, w_B)) matched by holding_isin (fallback holding_symbol)"
+  },
+  "correlation_clusters": [
+    {
+      "symbols": [
+        "IWDA.AS",
+        "VWCE.DE"
+      ],
+      "weight": 0.45,
+      "mean_corr": 0.9015,
+      "min_corr": 0.9015
+    },
+    {
+      "symbols": [
+        "ABNB",
+        "AF.PA",
+        "BKNG",
+        "LHA.DE"
+      ],
+      "weight": 0.17,
+      "mean_corr": 0.9275,
+      "min_corr": 0.9158
+    }
+  ],
+  "low_corr_etfs": [
+    {
+      "symbol": "EWG2.DE",
+      "corr": -0.1587,
+      "ter": 0.0015
+    },
+    {
+      "symbol": "XEON.DE",
+      "corr": 0.1907,
+      "ter": 0.001
+    }
+  ],
+  "proposals": [
+    {
+      "method": "hold_current",
+      "trade_count": 0,
+      "trades_suppressed": 0,
+      "total_fees_eur": 0.0,
+      "ex_ante_vol": 0.1098,
+      "diversification_ratio": 1.829,
+      "effective_n": 7.7815,
+      "etf_overlap_pct": 0.87,
+      "realized_gain_total_eur": 0.0,
+      "ok": true
+    },
+    {
+      "method": "equal_weight",
+      "trade_count": 10,
+      "trades_suppressed": 5,
+      "total_fees_eur": 10.0,
+      "ex_ante_vol": 0.1081,
+      "diversification_ratio": 1.8164,
+      "effective_n": 8.3416,
+      "etf_overlap_pct": 0.87,
+      "realized_gain_total_eur": 145.01,
+      "ok": true
+    },
+    {
+      "method": "markowitz",
+      "trade_count": 13,
+      "trades_suppressed": 2,
+      "total_fees_eur": 13.0,
+      "ex_ante_vol": 0.1269,
+      "diversification_ratio": 1.4476,
+      "effective_n": 4.1099,
+      "etf_overlap_pct": 0.87,
+      "realized_gain_total_eur": 623.23,
+      "ok": true
+    },
+    {
+      "method": "min_variance",
+      "trade_count": 14,
+      "trades_suppressed": 1,
+      "total_fees_eur": 14.0,
+      "ex_ante_vol": 0.0902,
+      "diversification_ratio": 1.6254,
+      "effective_n": 5.7729,
+      "etf_overlap_pct": 0.87,
+      "realized_gain_total_eur": 326.2,
+      "ok": true
+    },
+    {
+      "method": "max_sharpe",
+      "trade_count": 12,
+      "trades_suppressed": 3,
+      "total_fees_eur": 12.0,
+      "ex_ante_vol": 0.1215,
+      "diversification_ratio": 1.4618,
+      "effective_n": 4.3155,
+      "etf_overlap_pct": 0.87,
+      "realized_gain_total_eur": 577.38,
+      "ok": true
+    },
+    {
+      "method": "erc",
+      "trade_count": 14,
+      "trades_suppressed": 1,
+      "total_fees_eur": 14.0,
+      "ex_ante_vol": 0.0998,
+      "diversification_ratio": 1.7574,
+      "effective_n": 8.0924,
+      "etf_overlap_pct": 0.87,
+      "realized_gain_total_eur": 166.71,
+      "ok": true
+    },
+    {
+      "method": "black_litterman",
+      "trade_count": 15,
+      "trades_suppressed": 2,
+      "total_fees_eur": 15.0,
+      "ex_ante_vol": 0.102,
+      "diversification_ratio": 1.4934,
+      "effective_n": 4.5044,
+      "etf_overlap_pct": 0.87,
+      "realized_gain_total_eur": 275.15,
+      "ok": true
+    }
+  ],
+  "walk_forward": {
+    "hindsight_universe": true,
+    "diversification_ratio": 1.9864,
+    "rc_dispersion": 0.0142,
+    "effective_n": 8.5542,
+    "etf_overlap_pct": 0.87,
+    "max_sector_weight": 0.2212,
+    "trades_suppressed": 256,
+    "delta_sharpe_vs_ew": -0.1192,
+    "sharpe": 0.8954647340249916,
+    "cagr": 0.13206706636637833,
+    "max_drawdown": -0.16136076782293007,
+    "dsr": 0.9194214970531412,
+    "psr": 0.9857088629407551,
+    "verdict": "reject"
+  },
+  "trial_ledger": {
+    "intact": true,
+    "n_trials": 10,
+    "lines": 60
+  },
+  "compare_latency_ms": {
+    "p50": 125.6,
+    "p95": 179.6
+  },
+  "hotplug_universe_add_s": 10.21,
+  "privacy_invariant_13": {
+    "leaks": 0
+  },
+  "summary": {
+    "passed": 34,
+    "total": 34,
+    "all_passed": true
+  }
+}

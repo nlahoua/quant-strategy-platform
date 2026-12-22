@@ -1,0 +1,54 @@
+{
+  "module_id": "wikipedia",
+  "kind": "source",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Wikipedia: point-in-time S&P 500 membership rebuilt from the revision history of the constituents list, and daily pageviews of company articles.",
+  "capabilities_required": [],
+  "capabilities_provided": [
+    "equities.us.universe",
+    "alt.attention.pageviews"
+  ],
+  "data_modes": [
+    "online"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "refresh": "/v1/refresh"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "512m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-wikipedia",
+    "networks": [
+      "qsp_ingest",
+      "qsp_egress"
+    ],
+    "containers": [
+      {
+        "name": "qsp-wikipedia",
+        "role": "main",
+        "networks": [
+          "qsp_ingest",
+          "qsp_egress"
+        ]
+      }
+    ]
+  },
+  "egress": {
+    "allow": [
+      "en.wikipedia.org",
+      "wikimedia.org"
+    ]
+  },
+  "ui": {
+    "label": "Wikipedia",
+    "color": "#636e72",
+    "panels": []
+  }
+}

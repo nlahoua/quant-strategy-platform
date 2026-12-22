@@ -1,0 +1,56 @@
+# Optional hardened HTTPS/TLS overlay for QSP (M11.5, Gate G15).
+#
+# Attaches EXCLUSIVELY to `qsp_edge` (never qsp_compute, qsp_ingest, or qsp_egress).
+# Zero /var/run/docker.sock, read_only rootfs, cap_drop ALL, non-root, SSE-safe flush_interval -1.
+# Auth remains header-/RAM-token-based with zero Secure-only cookies, so http://127.0.0.1:8088 keeps working.
+#
+# Usage:
+#   qsp up --https
+#   docker compose -p qsp-overlay-https -f deploy/overlays/docker-compose.https.yml up -d
+name: qsp-overlay-https
+
+services:
+  tls-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile.tls
+    image: qsp/tls-proxy:0.1.0
+    container_name: qsp-tls-proxy
+    hostname: tls-proxy
+    user: "10001:10001"
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      HOME: /tmp/caddy
+      XDG_DATA_HOME: /tmp/caddy
+      XDG_CONFIG_HOME: /tmp/caddy
+      GOMAXPROCS: "2"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    networks: [qsp_edge]
+    ports:
+      - "127.0.0.1:${HTTPS_PORT:-8443}:8443"
+    cpus: 0.5
+    mem_limit: 128m
+    pids_limit: 128
+    stop_grace_period: 5s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-check-certificate", "-q", "-O", "/dev/null", "https://localhost:8443/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels:
+      io.qsp.role: overlay
+      io.qsp.component: tls-proxy
+
+networks:
+  qsp_edge:
+    external: true
+    name: qsp_edge

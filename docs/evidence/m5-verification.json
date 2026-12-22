@@ -1,0 +1,584 @@
+{
+  "verified_at": "2026-12-20T19:37:52.204052+00:00",
+  "duration_s": 51.2,
+  "passed": true,
+  "gates": {
+    "AT": true,
+    "S2": true,
+    "TT2": true,
+    "FA2": true,
+    "TS2": true,
+    "LAT2": true
+  },
+  "checks": [
+    {
+      "gate": "AT",
+      "check": "snapshot carries alt.attention.pageviews",
+      "passed": true,
+      "detail": [
+        "alt.attention.pageviews",
+        "crypto.perp.funding",
+        "crypto.spot.ohlcv",
+        "equities.global.ohlcv",
+        "equities.us.factors",
+        "equities.us.ohlcv",
+        "equities.us.universe",
+        "etf.holdings",
+        "fx.eur.reference",
+        "instruments.reference",
+        "macro.eu.rates",
+        "macro.us.rates"
+      ]
+    },
+    {
+      "gate": "AT",
+      "check": "all M4 partitions bit-identical: crypto, equities, factors, rates (own seed stream)",
+      "passed": true,
+      "detail": {
+        "crypto.perp.funding": true,
+        "crypto.spot.ohlcv": true,
+        "equities.us.factors": true,
+        "equities.us.ohlcv": true,
+        "equities.us.universe": true,
+        "macro.us.rates": true
+      }
+    },
+    {
+      "gate": "AT",
+      "check": "77700 rows of 19 sample names: each day published 36 h later, stamped at 00:00",
+      "passed": true,
+      "detail": [
+        "1 days 12:00:00"
+      ]
+    },
+    {
+      "gate": "AT",
+      "check": "history from 2015-07-01 (Wikimedia's per-article API starts 2015-07), views \u2265 0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "AT",
+      "check": "as of 2020-01-01 the last visible day is 2019-12-30 (barrier 1 with the publication lag)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "AT",
+      "check": "coverage gaps: 22 of 260 names have no article",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S2",
+      "check": "ledger: N = 6 == 6 configurations, chain intact",
+      "passed": true,
+      "detail": "e57115a4218e"
+    },
+    {
+      "gate": "S2",
+      "check": "research IC 0.036 (t 4.3, IC-IR 0.53, 66 months, hit rate 67%): the planted effect is found",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S2",
+      "check": "signal decays over 1\u20133 months: IC 0.036 \u2192 0.015 \u2192 -0.008",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S2",
+      "check": "quintile spread Q5\u2212Q1 12.3% p.a. (t 3.7), top quintile above bottom",
+      "passed": true,
+      "detail": [
+        0.0097,
+        0.0117,
+        0.0156,
+        0.0169,
+        0.02
+      ]
+    },
+    {
+      "gate": "S2",
+      "check": "coverage ratio 90.5% of point-in-time members have a signal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S2",
+      "check": "top-5 concentration: best five stock-months carry 22% of the top-5 book's P&L (long-short 6%)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S2",
+      "check": "tutorial \u2192 hardened waterfall with 4 steps (course window and research window)",
+      "passed": true,
+      "detail": [
+        [
+          1.39,
+          1.14,
+          0.016
+        ],
+        [
+          1.26,
+          0.99,
+          0.012
+        ],
+        [
+          0.25,
+          0.95,
+          0.038
+        ],
+        [
+          0.25,
+          0.97,
+          0.037
+        ]
+      ]
+    },
+    {
+      "gate": "S2",
+      "check": "the course's engagement level carries little information: research IC 0.016 vs 0.037 for abnormal attention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S2",
+      "check": "honest finding: 11 monthly returns give Sharpe 2.13 with a 95 % interval [0.06, 4.21], PSR 0.98",
+      "passed": true,
+      "detail": {
+        "course": 2.131802717965876,
+        "benchmark": 0.8483625755445737,
+        "hardened": 2.8661765847656
+      }
+    },
+    {
+      "gate": "S2",
+      "check": "long_short, 14-day window chosen on the research window only",
+      "passed": true,
+      "detail": "best gross Sharpe on the research window (2016\u20132021) among the grid"
+    },
+    {
+      "gate": "S2",
+      "check": "hold-out from 2022-01-03 reported apart (Sharpe 2.92, IC 0.062)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S2",
+      "check": "committee decision at 10 bps: watch (DSR 1.000, OOS/IS 0.31, PBO 0.27)",
+      "passed": true,
+      "detail": {
+        "psr": "green",
+        "dsr": "green",
+        "oos_is_sharpe": "yellow",
+        "breakeven_ratio": "green",
+        "pbo": "yellow",
+        "mdd_vs_benchmark": "green"
+      }
+    },
+    {
+      "gate": "S2",
+      "check": "data modes: S2 scheduled in simulated, not in online (equity prices need a keyed or contact-bound source)",
+      "passed": true,
+      "detail": {
+        "online_consumers": [
+          "allocator",
+          "portfolio-optimizer",
+          "strat-garch-breakout",
+          "strat-garch-intraday",
+          "strat-trend-carry",
+          "universe-selector"
+        ]
+      }
+    },
+    {
+      "gate": "TT2",
+      "check": "S2 run as of 2021-12-31 succeeded (8 s)",
+      "passed": true,
+      "detail": {
+        "strat-sentiment": {
+          "run_id": "strat-sentiment-a0114150",
+          "status": "succeeded",
+          "error": null
+        }
+      }
+    },
+    {
+      "gate": "TT2",
+      "check": "book up to the research end identical bit for bit (1416 days)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "gate": "TT2",
+      "check": "deterministic full re-run restores the scorecard",
+      "passed": true,
+      "detail": "strat-sentiment-1eb0a770"
+    },
+    {
+      "gate": "FA2",
+      "check": "FF5 + MOM regression, n = 2655 days from the run's snapshot",
+      "passed": true,
+      "detail": "FF5 + MOM, daily, Newey-West HAC"
+    },
+    {
+      "gate": "FA2",
+      "check": "alpha 12.29% p.a. (t 4.9), R\u00b2 0.003, MOM t -1.0: no \u2013 no factor loads significantly, the alpha remains",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "FA2",
+      "check": "the published book is market-neutral when long-short (beta 0.002)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS2",
+      "check": "S2 tearsheet as viewer through the gateway: 200, strict CSP, no script",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "TS2",
+      "check": "tearsheet contains 'Factor attribution'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS2",
+      "check": "tearsheet contains 'ic mean'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS2",
+      "check": "tearsheet contains 'ic decay'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS2",
+      "check": "tearsheet contains 'quintile monthly return'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS2",
+      "check": "tearsheet contains 'honest finding course window'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS2",
+      "check": "tearsheet contains 'concentration by variant'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS2",
+      "check": "tearsheet contains 'course setup'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "LAT2",
+      "check": "slider round trip with four strategies p95 < 200 ms",
+      "passed": true,
+      "detail": {
+        "p50": 143.7,
+        "p95": 187.6,
+        "n": 40
+      }
+    },
+    {
+      "gate": "LAT2",
+      "check": "evaluation S2 timed (p50 1043.8 ms, p95 1161.6 ms; budget 5 s)",
+      "passed": true,
+      "detail": {
+        "p50": 1043.8,
+        "p95": 1161.6,
+        "n": 6
+      }
+    },
+    {
+      "gate": "LAT2",
+      "check": "tearsheet S2 timed (p50 1027.7 ms, p95 1127.1 ms; budget 5 s)",
+      "passed": true,
+      "detail": {
+        "p50": 1027.7,
+        "p95": 1127.1,
+        "n": 6
+      }
+    }
+  ],
+  "evidence": {
+    "pageviews": {
+      "partitions": 238,
+      "equity_names": 260,
+      "rows": 922106,
+      "sample_rows": 77700
+    },
+    "s2_run": {
+      "run_id": "strat-sentiment-01fde32f",
+      "diagnostics": {
+        "concentration_by_variant": [
+          {
+            "effective_n": 4.999999999999999,
+            "max_sector_share": 0.3360000000000001,
+            "monthly_turnover": 1.8774193548387095,
+            "top5_stock_months_pnl_share": 0.22283267465422577,
+            "variant": "top5"
+          },
+          {
+            "effective_n": 9.999999999999998,
+            "max_sector_share": 0.2504,
+            "monthly_turnover": 1.7741935483870972,
+            "top5_stock_months_pnl_share": 0.13055404247655966,
+            "variant": "top10"
+          },
+          {
+            "effective_n": 72.656,
+            "max_sector_share": 0.16923030257147906,
+            "monthly_turnover": 2.8322310993563358,
+            "top5_stock_months_pnl_share": 0.05515933519376898,
+            "variant": "long_short"
+          }
+        ],
+        "coverage_ratio": 0.9053030303030304,
+        "effective_n": 72.656,
+        "grid_research_sharpe": [
+          {
+            "research_sharpe": 0.9865057945969334,
+            "variant": "top5",
+            "window_days": 14
+          },
+          {
+            "research_sharpe": 0.9698458529635644,
+            "variant": "top5",
+            "window_days": 28
+          },
+          {
+            "research_sharpe": 1.1609021302522191,
+            "variant": "top10",
+            "window_days": 14
+          },
+          {
+            "research_sharpe": 1.2859446030133355,
+            "variant": "top10",
+            "window_days": 28
+          },
+          {
+            "research_sharpe": 1.6075831132516814,
+            "variant": "long_short",
+            "window_days": 14
+          },
+          {
+            "research_sharpe": 1.3998645341714693,
+            "variant": "long_short",
+            "window_days": 28
+          }
+        ],
+        "holdout_cagr": 0.25658646704882737,
+        "holdout_ic_mean": 0.06188166760673983,
+        "holdout_ic_t": 5.656008970300813,
+        "holdout_sharpe": 2.921300479687307,
+        "holdout_start": "2022-01-03 21:00:00+00:00",
+        "honest_finding_course_window": [
+          {
+            "months": 11,
+            "months_for_ci_above_zero": 13,
+            "psr_vs_zero": 0.9780131757570975,
+            "setup": "course (top 5 by engagement level)",
+            "sharpe_annual": 2.131802717965876,
+            "sharpe_lower_95": 0.05751071098531836,
+            "sharpe_upper_95": 4.206094724946434
+          },
+          {
+            "months": 11,
+            "months_for_ci_above_zero": 66,
+            "psr_vs_zero": 0.7801172881498559,
+            "setup": "benchmark (equal-weight index)",
+            "sharpe_annual": 0.8483625755445737,
+            "sharpe_lower_95": -1.3038681727346542,
+            "sharpe_upper_95": 3.0005933238238014
+          },
+          {
+            "months": 11,
+            "months_for_ci_above_zero": 8,
+            "psr_vs_zero": 0.9957328021064002,
+            "setup": "hardened (published book, gross)",
+            "sharpe_annual": 2.8661765847656,
+            "sharpe_lower_95": 0.7302989683074178,
+            "sharpe_upper_95": 5.002054201223783
+          }
+        ],
+        "ic_decay": [
+          {
+            "horizon": "1 month",
+            "ic_hit_rate": 0.6666666666666666,
+            "ic_ir": 0.5287692895740974,
+            "ic_mean": 0.0357337370935223,
+            "ic_months": 66,
+            "ic_t": 4.295742015692041
+          },
+          {
+            "horizon": "2 months",
+            "ic_hit_rate": 0.5757575757575758,
+            "ic_ir": 0.19497419725233545,
+            "ic_mean": 0.014565013348318154,
+            "ic_months": 66,
+            "ic_t": 1.5839778663910404
+          },
+          {
+            "horizon": "3 months",
+            "ic_hit_rate": 0.4696969696969697,
+            "ic_ir": -0.12161575196327942,
+            "ic_mean": -0.008403407277207639,
+            "ic_months": 66,
+            "ic_t": -0.9880110395583633
+          }
+        ],
+        "ic_hit_rate": 0.6666666666666666,
+        "ic_ir": 0.5287692895740974,
+        "ic_mean": 0.0357337370935223,
+        "ic_months": 66,
+        "ic_t": 4.295742015692041,
+        "index_id_resolved": "SIM200",
+        "max_sector_share": 0.16923030257147906,
+        "monthly_turnover": 2.8322310993563358,
+        "post_publication_cagr": 0.2765048412020452,
+        "post_publication_ic_mean": 0.07097541577868811,
+        "post_publication_sharpe": 3.1175829559161254,
+        "quintile_monthly_return": [
+          {
+            "mean_return": 0.00972663386936409,
+            "quintile": "Q1 (low)"
+          },
+          {
+            "mean_return": 0.011735463299138308,
+            "quintile": "Q2"
+          },
+          {
+            "mean_return": 0.015591647690169708,
+            "quintile": "Q3"
+          },
+          {
+            "mean_return": 0.016920990785753362,
+            "quintile": "Q4"
+          },
+          {
+            "mean_return": 0.020006005802802942,
+            "quintile": "Q5 (high)"
+          }
+        ],
+        "quintile_spread_annual": 0.12335246320126615,
+        "quintile_spread_t": 3.7190973777696135,
+        "research_sharpe": 1.6075831132516814,
+        "selected_variant": "long_short",
+        "selected_window_days": 14,
+        "selection": "best gross Sharpe on the research window (2016\u20132021) among the grid",
+        "top5_stock_months_pnl_share": 0.05515933519376898,
+        "waterfall": [
+          {
+            "cagr_research": 0.25982368296146197,
+            "ic_research": 0.01626709234881913,
+            "sharpe_course_window": 1.3870324724950744,
+            "sharpe_research": 1.1365295845285814,
+            "step": "course setup: today's list, engagement level, data of the whole month, top 5"
+          },
+          {
+            "cagr_research": 0.21764202360519191,
+            "ic_research": 0.012115791956601365,
+            "sharpe_course_window": 1.2603203245150174,
+            "sharpe_research": 0.9901043600624428,
+            "step": "+ point-in-time index membership"
+          },
+          {
+            "cagr_research": 0.19159077489791398,
+            "ic_research": 0.038008332283810765,
+            "sharpe_course_window": 0.2479571134720226,
+            "sharpe_research": 0.9474543597848801,
+            "step": "+ abnormal attention instead of its level"
+          },
+          {
+            "cagr_research": 0.19794185346629578,
+            "ic_research": 0.03736302008937469,
+            "sharpe_course_window": 0.2479571134720226,
+            "sharpe_research": 0.9698458529635644,
+            "step": "+ publication lag of the page views, 36 h (the hardened signal)"
+          }
+        ]
+      }
+    },
+    "s2_decision": {
+      "module_id": "strat-sentiment",
+      "dsr": 0.9998522526468928,
+      "sharpe": 1.5108839273047776,
+      "pbo": 0.27000777000777,
+      "prob_oos_loss": 7.77000777000777e-05,
+      "oos_is_sharpe": 0.3133868772024211,
+      "walk_forward_windows": 38,
+      "capacity_half_sharpe": 177827941.00389227,
+      "n_trials": 6,
+      "grid_size": 6,
+      "criteria": {
+        "psr": "green",
+        "dsr": "green",
+        "oos_is_sharpe": "yellow",
+        "breakeven_ratio": "green",
+        "pbo": "yellow",
+        "mdd_vs_benchmark": "green"
+      },
+      "decision": "watch"
+    },
+    "time_travel": {
+      "full": "strat-sentiment-01fde32f",
+      "as_of_run": "strat-sentiment-a0114150",
+      "rows_compared": 1416
+    },
+    "factor_attribution": {
+      "coef": {
+        "alpha": 0.00048766078158634865,
+        "MKT_RF": 0.0020918852947093415,
+        "SMB": -0.0038189941519760277,
+        "HML": -0.03213817281375044,
+        "RMW": 0.048543777426089146,
+        "CMA": 0.01844063718353683,
+        "MOM": -0.02721266595900399
+      },
+      "t_nw": {
+        "alpha": 4.889260615434745,
+        "MKT_RF": 0.17593332633739311,
+        "SMB": -0.17776001806334524,
+        "HML": -1.4780011740333787,
+        "RMW": 1.8662945413928578,
+        "CMA": 0.5629394913550189,
+        "MOM": -1.0182981619019762
+      },
+      "r2": 0.0031368370251444455,
+      "alpha_ann": 0.12289051695975986,
+      "significant": [],
+      "answer": "no \u2013 no factor loads significantly, the alpha remains"
+    },
+    "slider_roundtrip_ms": {
+      "p50": 143.7,
+      "p95": 187.6,
+      "n": 40
+    },
+    "evaluation S2_ms": {
+      "p50": 1043.8,
+      "p95": 1161.6,
+      "n": 6
+    },
+    "tearsheet S2_ms": {
+      "p50": 1027.7,
+      "p95": 1127.1,
+      "n": 6
+    }
+  },
+  "environment": "Docker Desktop | 6.6.87.2-microsoft-standard-WSL2 | 16 CPU | server 29.9.3"
+}

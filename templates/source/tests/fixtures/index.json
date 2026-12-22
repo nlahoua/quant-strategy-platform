@@ -1,0 +1,4 @@
+[
+ {"host": "home.treasury.gov", "path": "/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all", "file": "treasury_2025.csv"},
+ {"host": "home.treasury.gov", "path": "/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all", "file": "treasury_2026.csv"}
+]

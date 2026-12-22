@@ -1,0 +1,18 @@
+[
+ {
+  "host": "mba.tuck.dartmouth.edu",
+  "path": "/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",
+  "file": "ff5.zip",
+  "headers": {
+   "Last-Modified": "Tue, 20 Jan 2026 21:24:11 GMT"
+  }
+ },
+ {
+  "host": "mba.tuck.dartmouth.edu",
+  "path": "/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_daily_CSV.zip",
+  "file": "mom.zip",
+  "headers": {
+   "Last-Modified": "Tue, 20 Jan 2026 21:24:12 GMT"
+  }
+ }
+]

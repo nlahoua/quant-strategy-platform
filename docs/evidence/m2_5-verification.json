@@ -1,0 +1,268 @@
+{
+  "verified_at": "2026-12-20T23:21:14.038917+00:00",
+  "duration_s": 122.4,
+  "passed": true,
+  "gates": {
+    "M": true,
+    "L": true,
+    "A": true
+  },
+  "skipped": [],
+  "checks": [
+    {
+      "gate": "M",
+      "check": "five online sources hot-plugged (registration \u2264 10 s after compose up)",
+      "passed": true,
+      "detail": {
+        "binance": 5.3,
+        "yahoo": 4.3,
+        "kenneth-french": 4.5,
+        "fred": 4.4,
+        "wikipedia": 4.7
+      }
+    },
+    {
+      "gate": "L",
+      "check": "binance (qsp_ingest): only the lease lifecycle is routed",
+      "passed": true,
+      "detail": {
+        "health": 200,
+        "register": 422,
+        "GET /v1/topology": 404,
+        "GET /v1/modules": 404,
+        "GET /v1/capabilities": 404,
+        "GET /v1/prometheus/targets": 404,
+        "GET /v1/gateway/authorize": 404,
+        "POST /v1/leases/resolve": 404,
+        "POST /v1/pipeline/run": 404,
+        "GET /metrics": 404,
+        "GET /openapi.json": 404,
+        "GET /docs": 404
+      }
+    },
+    {
+      "gate": "L",
+      "check": "simulator (qsp_ingest): only the lease lifecycle is routed",
+      "passed": true,
+      "detail": {
+        "health": 200,
+        "register": 422,
+        "GET /v1/topology": 404,
+        "GET /v1/modules": 404,
+        "GET /v1/capabilities": 404,
+        "GET /v1/prometheus/targets": 404,
+        "GET /v1/gateway/authorize": 404,
+        "POST /v1/leases/resolve": 404,
+        "POST /v1/pipeline/run": 404,
+        "GET /metrics": 404,
+        "GET /openapi.json": 404,
+        "GET /docs": 404
+      }
+    },
+    {
+      "gate": "L",
+      "check": "strategy (qsp_compute): the full API answers",
+      "passed": true,
+      "detail": {
+        "GET /health": 200,
+        "GET /v1/topology": 200
+      }
+    },
+    {
+      "gate": "L",
+      "check": "ingest modules keep heartbeating through the lease listener (\u2265 1 beat in 11 s, observed from qsp_ingest)",
+      "passed": true,
+      "detail": {
+        "binance": [
+          "qsp_ingest",
+          2
+        ],
+        "fred": [
+          "qsp_ingest",
+          2
+        ],
+        "kenneth-french": [
+          "qsp_ingest",
+          3
+        ],
+        "simulator": [
+          "qsp_ingest",
+          2
+        ],
+        "wikipedia": [
+          "qsp_ingest",
+          2
+        ],
+        "yahoo": [
+          "qsp_ingest",
+          2
+        ]
+      }
+    },
+    {
+      "gate": "A",
+      "check": "every module on qsp_egress declares egress.allow, shown as an SDK control",
+      "passed": true,
+      "detail": {
+        "binance": [
+          "data-api.binance.vision",
+          "api.binance.com",
+          "fapi.binance.com"
+        ],
+        "fred": [
+          "api.stlouisfed.org",
+          "home.treasury.gov"
+        ],
+        "kenneth-french": [
+          "mba.tuck.dartmouth.edu"
+        ],
+        "wikipedia": [
+          "en.wikipedia.org",
+          "wikimedia.org"
+        ],
+        "yahoo": [
+          "query1.finance.yahoo.com"
+        ]
+      }
+    },
+    {
+      "gate": "A",
+      "check": "inside qsp-binance the SDK reaches an allowlisted host and refuses a foreign one",
+      "passed": true,
+      "detail": {
+        "allow": [
+          "data-api.binance.vision",
+          "api.binance.com",
+          "fapi.binance.com"
+        ],
+        "allowed": 200,
+        "foreign": "denied"
+      }
+    },
+    {
+      "gate": "M",
+      "check": "live topology: ELK layout without a rule violation, deterministic, every module placed",
+      "passed": true,
+      "detail": {
+        "modules": 16,
+        "physical_ms": 335,
+        "straddling": [
+          "binance",
+          "fred",
+          "kenneth-french",
+          "qsp-control-plane",
+          "qsp-data-hub",
+          "qsp-gateway",
+          "wikipedia",
+          "yahoo"
+        ],
+        "size": [
+          2408,
+          1106
+        ],
+        "logical_ms": 210
+      }
+    },
+    {
+      "gate": "M",
+      "check": "boundary nodes are exactly the dual-homed ones (adjacent networks)",
+      "passed": true,
+      "detail": {
+        "straddling": [
+          "binance",
+          "fred",
+          "kenneth-french",
+          "qsp-control-plane",
+          "qsp-data-hub",
+          "qsp-gateway",
+          "wikipedia",
+          "yahoo"
+        ],
+        "expected": [
+          "binance",
+          "fred",
+          "kenneth-french",
+          "qsp-control-plane",
+          "qsp-data-hub",
+          "qsp-gateway",
+          "wikipedia",
+          "yahoo"
+        ]
+      }
+    },
+    {
+      "gate": "M",
+      "check": "browser: the map renders against the live platform",
+      "passed": true,
+      "detail": "ELK layout 581 ms in a worker \u00b7 \u2713 all layout rules hold"
+    },
+    {
+      "gate": "M",
+      "check": "browser: a hot-plugged module appears on the map \u2264 5 s after registration, layout rules hold",
+      "passed": true,
+      "detail": {
+        "registration_s_after_compose_up": 8.6,
+        "visible_s_after_registration": 0.2,
+        "footer": "ELK layout 89 ms in a worker \u00b7 \u2713 all layout rules hold"
+      }
+    }
+  ],
+  "evidence": {
+    "lease_listener": {
+      "ingest_heartbeats_11s": {
+        "binance": 2,
+        "fred": 2,
+        "kenneth-french": 3,
+        "simulator": 2,
+        "wikipedia": 2,
+        "yahoo": 2
+      }
+    },
+    "egress_allowlists": {
+      "binance": [
+        "data-api.binance.vision",
+        "api.binance.com",
+        "fapi.binance.com"
+      ],
+      "fred": [
+        "api.stlouisfed.org",
+        "home.treasury.gov"
+      ],
+      "kenneth-french": [
+        "mba.tuck.dartmouth.edu"
+      ],
+      "wikipedia": [
+        "en.wikipedia.org",
+        "wikimedia.org"
+      ],
+      "yahoo": [
+        "query1.finance.yahoo.com"
+      ]
+    },
+    "live_layout": {
+      "modules": 16,
+      "physical_ms": 335,
+      "straddling": [
+        "binance",
+        "fred",
+        "kenneth-french",
+        "qsp-control-plane",
+        "qsp-data-hub",
+        "qsp-gateway",
+        "wikipedia",
+        "yahoo"
+      ],
+      "size": [
+        2408,
+        1106
+      ],
+      "logical_ms": 210
+    },
+    "map_hot_plug": {
+      "module": "yahoo",
+      "visible_s_after_registration": 0.2,
+      "screenshot": "m2_5-map-live.png"
+    }
+  },
+  "environment": "Docker Desktop | 6.6.87.2-microsoft-standard-WSL2 | 16 CPU | server 29.9.3"
+}

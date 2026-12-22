@@ -1,0 +1,50 @@
+# Online source module: qsp_ingest (writes to data-hub) + qsp_egress (internet, enable_icc=false).
+# Privacy Invariant 13: zero access to any portfolio file; public benchmark feeds only.
+name: qsp-mod-news-flow
+
+services:
+  news-flow:
+    build:
+      context: ../../..
+      dockerfile: modules/sources/news-flow/Dockerfile
+      args: { QSP_BASE: "qsp-base:${QSP_BASE_TAG:-local}" }
+    image: qsp/news-flow:0.1.0
+    container_name: qsp-news-flow
+    hostname: news-flow
+    user: "10001:10001"
+    environment:
+      QSP_CONTROL_URL: http://control-plane:8000
+      QSP_DATAHUB_URL: http://data-hub:8001
+      QSP_HTTP_CONTACT: ${QSP_HTTP_CONTACT:-}
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    networks: [qsp_ingest, qsp_egress]
+    expose: ["8080"]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.5
+    mem_limit: 256m
+    pids_limit: 64
+    stop_grace_period: 15s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels: { io.qsp.role: module, io.qsp.module_id: news-flow, io.qsp.kind: source }
+
+networks:
+  qsp_ingest:
+    external: true
+    name: qsp_ingest
+  qsp_egress:
+    external: true
+    name: qsp_egress

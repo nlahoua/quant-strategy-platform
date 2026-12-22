@@ -1,0 +1,167 @@
+{
+  "milestone": "M11",
+  "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c",
+  "summary": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0
+  },
+  "bundles_live_gzip_bytes": {
+    "main": 216389,
+    "layout_worker": 450160,
+    "stage3d": 5632,
+    "reported_all_ok": true
+  },
+  "checks": [
+    {
+      "group": "BENCH",
+      "name": "docs/evidence/system_benchmarks.json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "BENCH",
+      "name": "all 5 benchmark tiers populated",
+      "ok": true,
+      "detail": [
+        "tier1_ingest_snapshot",
+        "tier2_data_hub_compare",
+        "tier3_quant_kernels",
+        "tier4_control_plane_zero_trust",
+        "tier5_resources_bundles"
+      ]
+    },
+    {
+      "group": "CAL",
+      "name": "full-size DSR null calibration n=2000 passed",
+      "ok": true,
+      "detail": "n=2000 green=0.053 power=0.9955"
+    },
+    {
+      "group": "PERF",
+      "name": "stack peak RAM < 5.0 GiB budget",
+      "ok": true,
+      "detail": "idle=4.42GiB peak=4.56GiB"
+    },
+    {
+      "group": "BUNDLE",
+      "name": "gzip budgets met (main<260KiB, worker<600KiB, stage3d<15KiB)",
+      "ok": true,
+      "detail": "main=216389B worker=450160B stage3d=5632B"
+    },
+    {
+      "group": "ASSET",
+      "name": "docs/assets/eval_systems_overview.png present and non-empty",
+      "ok": true,
+      "detail": "341188 B"
+    },
+    {
+      "group": "ASSET",
+      "name": "docs/assets/eval_compare_scaling.png present and non-empty",
+      "ok": true,
+      "detail": "325927 B"
+    },
+    {
+      "group": "ASSET",
+      "name": "docs/assets/eval_quant_kernels.png present and non-empty",
+      "ok": true,
+      "detail": "452070 B"
+    },
+    {
+      "group": "ASSET",
+      "name": "docs/media/qsp-walkthrough.gif present and non-empty",
+      "ok": true,
+      "detail": "665190 B"
+    },
+    {
+      "group": "DOCS",
+      "name": "all 27 ADRs (0001-0027) present",
+      "ok": true,
+      "detail": "count=27"
+    },
+    {
+      "group": "DOCS",
+      "name": "docs/evaluation.md present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "DOCS",
+      "name": "docs/data-sources.md present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "DOCS",
+      "name": "docs/ACCEPTANCE.md present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "DOCS",
+      "name": "docs/architecture/adr/README.md present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "DOCS",
+      "name": "LICENSE present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "DOCS",
+      "name": "CHANGELOG.md present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "DOCS",
+      "name": "CONTRIBUTING.md present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "DOCS",
+      "name": "README.md present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "API",
+      "name": "GET /api/data/v1/benchmarks/system (viewer via gateway) -> 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "group": "AUTH",
+      "name": "POST /api/data/v1/benchmarks/system rejects viewer -> 401/403",
+      "ok": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "group": "PRIV",
+      "name": "POST /api/data/v1/benchmarks/system rejects private refs -> 422",
+      "ok": true,
+      "detail": "HTTP 422"
+    },
+    {
+      "group": "PRIV",
+      "name": "docs/evidence & README.md free of private portfolio IDs",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "PRIV",
+      "name": "system_benchmarks.json free of private portfolio identifiers",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "SEC",
+      "name": "zero docker.sock mounts across running QSP containers",
+      "ok": true,
+      "detail": "checked=19"
+    }
+  ]
+}

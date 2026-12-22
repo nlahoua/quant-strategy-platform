@@ -1,0 +1,321 @@
+# QSP continuous integration.
+#
+# Deterministic by construction: data mode `simulated`, the mock LLM, no online APIs, no rate limits.
+# GitHub's Windows runners cannot run Linux containers, so the Docker Desktop (WSL2) verification also runs
+# locally via scripts/verify_m0_demo.py and scripts/verify_m1.py; the evidence lives in docs/evidence/.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.8.x"
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+
+jobs:
+  lint-type:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked
+      - name: ruff
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: mypy
+        run: >
+          uv run mypy tools/qsp_cli/src/qsp_cli libs/qsp_core/src/qsp_core libs/qsp_sdk/src/qsp_sdk
+          services/control-plane/control_plane services/data-hub/data_hub
+      - name: evidence and privacy invariant gate
+        run: |
+          uv run python - <<'PY'
+          import json, pathlib, subprocess, sys
+          def scan(obj, path, key=""):
+              hits = []
+              if isinstance(obj, dict):
+                  for k, v in obj.items():
+                      hits.extend(scan(v, path, k))
+              elif isinstance(obj, list):
+                  for v in obj:
+                      hits.extend(scan(v, path, key))
+              elif isinstance(obj, str):
+                  for needle in ("C:\\Users\\", "c:/Users/", "C:/Users/", "/Users/", "user_real_portfolio.toml"):
+                      if needle in obj:
+                          hits.append(f"{path} ({key}): forbidden substring {needle!r}")
+                  if "user_real_portfolio" in obj and key != "check":
+                      hits.append(f"{path} ({key}): unexpected user_real_portfolio reference")
+              return hits
+          bad = []
+          for p in sorted(pathlib.Path("docs/evidence").glob("*.json")):
+              raw = p.read_bytes()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  bad.append(f"{p}: UTF-8 BOM detected")
+                  continue
+              try:
+                  doc = json.loads(raw.decode("utf-8"))
+              except Exception as exc:
+                  bad.append(f"{p}: invalid JSON ({exc})")
+                  continue
+              bad.extend(scan(doc, p))
+          bin_exts = {".png", ".gif", ".jpg", ".jpeg", ".woff", ".woff2", ".ttf", ".parquet", ".ico"}
+          text_needles = ("C:\\Users\\", "c:/Users/", "C:/Users/", "/Users/", "file:///c:", "file:///C:", "LahouagueNizar")
+          for rel in subprocess.check_output(["git", "ls-files"], text=True).splitlines():
+              if rel == ".github/workflows/ci.yml":
+                  continue
+              p = pathlib.Path(rel)
+              if not p.is_file() or p.suffix.lower() in bin_exts:
+                  continue
+              try:
+                  txt = p.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for needle in text_needles:
+                  if needle in txt:
+                      bad.append(f"{rel}: forbidden local path/name {needle!r}")
+          if bad:
+              print("\n".join(bad), file=sys.stderr)
+              sys.exit(1)
+          print("evidence and privacy gate: PASS")
+          PY
+
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      # the parity group pins quantstats, the independent reference for the scorecard metrics (<= 1e-9)
+      - run: uv sync --locked --group parity
+      - name: unit · property · parity · look-ahead · bitemporal · conformance
+        run: >
+          uv run pytest --cov=qsp_core --cov=qsp_sdk --cov=control_plane --cov=data_hub
+          --cov-report=term --cov-report=xml
+      # qsp_core meets the PLAN target of 90 % since M3 (measured 94 % in M5). The services floor is today's measured
+      # coverage (76 % in M5), ratcheted towards the target of 80 %; the CLI is covered by the live suites.
+      - name: coverage gate
+        run: |
+          uv run coverage report --include="libs/qsp_core/*" --fail-under=90
+          uv run coverage report --include="services/*" --fail-under=75
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml
+
+  module-matrix:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "matrix=$(python3 scripts/ci_modules.py)" >> "$GITHUB_OUTPUT"
+
+  modules:
+    needs: module-matrix
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.module-matrix.outputs.matrix) }}
+    name: module ${{ matrix.id }}
+    env:
+      # placeholders: compose refuses to interpolate without them; nothing is started in this job
+      QSP_ADMIN_TOKEN: ci-placeholder
+      QSP_VIEWER_TOKEN: ci-placeholder
+      QSP_GRAFANA_ADMIN_PASSWORD: ci-placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked
+      - name: contract 1.1 conformance (manifest, topology, hardening)
+        run: uv run pytest tests/conformance -k "${{ matrix.name }}"
+      - name: module unit tests
+        if: matrix.has_tests
+        run: PYTHONPATH=${{ matrix.dir }}/src uv run pytest ${{ matrix.dir }}/tests
+      - name: build images
+        run: |
+          docker build -q -t qsp-base:local -f docker/base.Dockerfile .
+          docker compose -f ${{ matrix.dir }}/docker-compose.yml build
+
+  template:
+    runs-on: ubuntu-24.04
+    env:
+      QSP_ADMIN_TOKEN: ci-placeholder
+      QSP_VIEWER_TOKEN: ci-placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked
+      - name: scaffold a fresh module exactly as a user would
+        run: uv run qsp module init strat-ci-probe
+      - name: its own tests pass
+        run: PYTHONPATH=modules/strategies/strat-ci-probe/src uv run pytest modules/strategies/strat-ci-probe/tests
+      - name: it conforms to contract 1.1 without edits
+        run: |
+          uv run python - <<'EOF'
+          from pathlib import Path
+          from qsp_cli.conformance import module_issues
+          issues = module_issues(Path("modules/strategies/strat-ci-probe"), Path("."))
+          assert issues == [], issues
+          print("fresh template module: conformant")
+          EOF
+      - name: it builds
+        run: |
+          docker build -q -t qsp-base:local -f docker/base.Dockerfile .
+          docker compose -f modules/strategies/strat-ci-probe/docker-compose.yml build
+
+  workbench:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: services/ui-workbench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: services/ui-workbench/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # network map v2 layout contract (PLAN 3.17): 500 random topologies with ELK, coordinate snapshots
+      - run: npm test
+      - run: npm run build
+      - name: bundle budget (gzip)
+        run: |
+          main=$(gzip -9c dist/assets/index-*.js | wc -c)
+          worker=$(gzip -9c dist/assets/layout.worker-*.js | wc -c)
+          stage3d=$(gzip -9c dist/assets/stage3d-*.js | wc -c)
+          echo "main bundle ${main} B gzip, layout worker ${worker} B gzip, stage3d ${stage3d} B gzip"
+          test "$main" -lt 266240 && test "$worker" -lt 614400 && test "$stage3d" -lt 15360
+
+  docker:
+    needs: [lint-type, test, modules, template]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        adapter: [projects, include]
+    name: stack (${{ matrix.adapter }} adapter)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked
+      - name: doctor (pre-flight)
+        run: uv run qsp doctor
+      - name: qsp up (simulated data, ${{ matrix.adapter }})
+        run: uv run qsp up ${{ matrix.adapter == 'include' && '--fallback-include' || '' }}
+      - name: doctor (runtime topology, isolation, shadow containers)
+        run: uv run qsp doctor
+      - name: Go/No-Go G1–G5 (network proof, vertical slice)
+        run: uv run pytest -m live tests/m0 -v
+      - name: Go/No-Go H · G7 · G8 (hardening, topology map, observability hot-plug)
+        run: uv run pytest -m live tests/m1 -v
+      - name: no secret in any image layer or container log
+        run: |
+          for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '^qsp-'); do
+            docker history --no-trunc "$img" | grep -Ei 'sk-[a-z0-9]{20,}|api[_-]?key=' && exit 1 || true
+          done
+          for c in $(docker ps --format '{{.Names}}' | grep -E '^qsp-'); do
+            docker logs "$c" 2>&1 | grep -Ei 'sk-[a-z0-9]{20,}|authorization: bearer [a-z0-9]' && exit 1 || true
+          done
+          echo "clean"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-${{ matrix.adapter }}
+          path: docs/evidence/*.json
+      - name: logs on failure
+        if: failure()
+        run: for c in $(docker ps -a --format '{{.Names}}' | grep -E '^qsp-'); do echo "== $c"; docker logs --tail 80 "$c" 2>&1; done
+      - name: qsp down
+        if: always()
+        run: uv run qsp down --volumes
+
+  security:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (whole history; also catches an LLM key in qsp.toml)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: pip-audit (locked dependency set)
+        run: |
+          uv export --locked --no-hashes --no-emit-workspace --format requirements-txt > /tmp/requirements.txt
+          uvx pip-audit --strict -r /tmp/requirements.txt
+          uvx pip-audit --strict -r docker/requirements-base.txt -r docker/requirements-data-hub.txt
+      - name: build images for scanning
+        env:
+          QSP_ADMIN_TOKEN: ci-placeholder
+          QSP_VIEWER_TOKEN: ci-placeholder
+          QSP_GRAFANA_ADMIN_PASSWORD: ci-placeholder
+        run: |
+          docker build -q -t qsp-base:local -f docker/base.Dockerfile .
+          docker compose -f deploy/core/docker-compose.yml build
+          for d in $(python3 scripts/ci_modules.py | python3 -c 'import json,sys;[print(r["dir"]) for r in json.load(sys.stdin)["include"]]'); do
+            docker compose -f "$d/docker-compose.yml" build
+          done
+      - name: Trivy (fail on CRITICAL)
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin v0.77.0
+          for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '^qsp-'); do
+            echo "== $img"
+            trivy image --quiet --ignore-unfixed --severity CRITICAL --exit-code 1 "$img"
+          done
+          # IaC misconfiguration report (informational; the hardening invariants are enforced by tests/conformance)
+          for dir in deploy modules templates; do
+            trivy config --severity HIGH,CRITICAL --exit-code 0 "$dir"
+          done
+      - name: SBOM (syft, SPDX JSON per image)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sudo sh -s -- -b /usr/local/bin v1.58.0
+          mkdir -p sbom
+          for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '^qsp-'); do
+            syft "$img" -o spdx-json > "sbom/$(echo "$img" | tr ':/' '__').spdx.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom/

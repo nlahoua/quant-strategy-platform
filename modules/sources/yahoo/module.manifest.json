@@ -1,0 +1,59 @@
+{
+  "module_id": "yahoo",
+  "kind": "source",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Yahoo Finance chart API: daily bars of US equities and ETFs with split/dividend-adjusted close; retroactive adjustments become revisions.",
+  "capabilities_required": [],
+  "capabilities_provided": [
+    "equities.us.ohlcv",
+    "equities.global.ohlcv",
+    "market.intraday.ohlcv",
+    "market.flow.aggregates"
+  ],
+  "partitions_provided": {
+    "market.intraday.ohlcv": ["equity", "etf"],
+    "market.flow.aggregates": ["equity", "etf"]
+  },
+  "data_modes": [
+    "online"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "refresh": "/v1/refresh"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "512m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-yahoo",
+    "networks": [
+      "qsp_ingest",
+      "qsp_egress"
+    ],
+    "containers": [
+      {
+        "name": "qsp-yahoo",
+        "role": "main",
+        "networks": [
+          "qsp_ingest",
+          "qsp_egress"
+        ]
+      }
+    ]
+  },
+  "egress": {
+    "allow": [
+      "query1.finance.yahoo.com"
+    ]
+  },
+  "ui": {
+    "label": "Yahoo Finance",
+    "color": "#7b61ff",
+    "panels": []
+  }
+}

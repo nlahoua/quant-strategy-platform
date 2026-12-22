@@ -1,0 +1,4 @@
+[project]
+name = "rnd_alpha_lab"
+version = "0.1.0"
+requires-python = ">=3.12"

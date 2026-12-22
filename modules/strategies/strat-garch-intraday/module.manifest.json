@@ -1,0 +1,57 @@
+{
+  "module_id": "strat-garch-intraday",
+  "kind": "strategy",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Course strategy S3: daily GARCH(1,1) volatility-regime prediction premium combined with 5-minute RSI and Bollinger Band intraday entries, flattened at UTC session end.",
+  "capabilities_required": [
+    "crypto.spot.ohlcv",
+    "macro.us.rates"
+  ],
+  "capabilities_provided": [
+    "strategy.returns",
+    "strategy.signals"
+  ],
+  "data_modes": [
+    "simulated",
+    "online",
+    "hybrid",
+    "replay"
+  ],
+  "trials": 9,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run"
+  },
+  "resources": {
+    "cpus": 1.0,
+    "memory": "1g"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-strat-garch-intraday",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-strat-garch-intraday",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "GARCH Intraday (S3)",
+    "color": "#0ea5e9",
+    "panels": [
+      "equity",
+      "drawdown",
+      "turnover"
+    ]
+  }
+}

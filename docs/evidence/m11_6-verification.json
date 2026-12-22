@@ -1,0 +1,152 @@
+{
+  "milestone": "M11.6",
+  "gate": "G16",
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0
+  },
+  "bundles_gzip_bytes": {
+    "main": 217675,
+    "layout_worker": 450160,
+    "stage3d": 5729,
+    "concept_anim": 7611,
+    "research_diag": 5032
+  },
+  "checks": [
+    {
+      "group": "YAHOO",
+      "name": "yahoo_ticker preserves suffixes + BRK.B/EWG2.DE aliases",
+      "ok": true,
+      "detail": {
+        "SAP.DE": "SAP.DE",
+        "ASML.AS": "ASML.AS",
+        "MC.PA": "MC.PA",
+        "NESN.SW": "NESN.SW",
+        "AZN.L": "AZN.L",
+        "7203.T": "7203.T",
+        "NOVO-B.CO": "NOVO-B.CO",
+        "BRK.B": "BRK-B",
+        "EWG2.DE": "EWG2.SG"
+      }
+    },
+    {
+      "group": "YAHOO",
+      "name": "GBp minor-unit currency normalized to GBP / 100",
+      "ok": true,
+      "detail": "GBP scale=0.01"
+    },
+    {
+      "group": "BUNDLE",
+      "name": "gzip-9 budgets met (main<260KiB, worker<600KiB, stage3d<15KiB)",
+      "ok": true,
+      "detail": "main=217675B worker=450160B stage3d=5729B anim=7611B diag=5032B"
+    },
+    {
+      "group": "CONCEPT_ANIM",
+      "name": "concept-anim is lazy-split (0 B badge/scene in main bundle)",
+      "ok": true,
+      "detail": "anim_chunk=concept-anim-CbJrWSOh.js"
+    },
+    {
+      "group": "CONCEPT_ANIM",
+      "name": "concept-anim chunk has zero fetch()/API calls & contains badge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "DIAG_PARITY",
+      "name": "local JKM analytical parity <= 1e-10",
+      "ok": true,
+      "detail": "max_err=0.00e+00"
+    },
+    {
+      "group": "ONLINE_UI",
+      "name": "GET /api/data/v1/state -> 200",
+      "ok": true,
+      "detail": "online"
+    },
+    {
+      "group": "ONLINE_UI",
+      "name": "control-plane /v1/context causal as_of >= max_event_time",
+      "ok": true,
+      "detail": "as_of=2026-12-21T23:00:46Z max_event_time=2026-12-21T20:29:00Z"
+    },
+    {
+      "group": "ONLINE_UI",
+      "name": "control-plane reports 21 registered modules",
+      "ok": true,
+      "detail": "count=23"
+    },
+    {
+      "group": "ONLINE_UI",
+      "name": "universe-selector /screen priced with AZN.L GBP fix & EWG2.DE alias",
+      "ok": true,
+      "detail": "n=22 AZN.L=163.21 EUR EWG2.DE=112.51 EUR as_of=2026-12-21T23:00:46Z"
+    },
+    {
+      "group": "ONLINE_UI",
+      "name": "compare/summary?calendar_policy=union_ffill -> 200 with gross_sharpe",
+      "ok": true,
+      "detail": "HTTP 200 strategies=9"
+    },
+    {
+      "group": "DIAG_PARITY",
+      "name": "live /v1/evaluation/allocator includes fold_stability & causal regime_decomposition",
+      "ok": true,
+      "detail": {
+        "n_folds": 47,
+        "vol_labeled_obs": 3087,
+        "spectral_labeled_obs": 3087,
+        "ref": "benchmark"
+      }
+    },
+    {
+      "group": "DIAG_PARITY",
+      "name": "live /v1/compare/diff (allocator vs portfolio-optimizer) JKM parity <= 1e-10",
+      "ok": true,
+      "detail": "max_err=0.00e+00 lw_p=0.2306797824604414"
+    },
+    {
+      "group": "DIAG_PARITY",
+      "name": "live /v1/compare/diff antisymmetry & identical-series zero test",
+      "ok": true,
+      "detail": "delta_ab=-1.2791 delta_ba=1.2791"
+    },
+    {
+      "group": "DIAG_PARITY",
+      "name": "multi-strategy regime correlation matrices carry causal/ex-post flags",
+      "ok": true,
+      "detail": {
+        "full": 372,
+        "calm_normal": 236,
+        "stressed": 76,
+        "left_tail_10pct": 38
+      }
+    },
+    {
+      "group": "SECURITY_PRIVACY",
+      "name": "unknown champion on /compare/diff -> 404",
+      "ok": true,
+      "detail": 404
+    },
+    {
+      "group": "SECURITY_PRIVACY",
+      "name": "zero private portfolio identifiers in live public/demo responses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "SECURITY_PRIVACY",
+      "name": "qsp doctor --mode online exits 0 with 0 shadow containers & 0 docker.sock",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "group": "SECURITY_PRIVACY",
+      "name": "zero private portfolio identifiers in docs/evidence/*.json",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "module_id": "__MODULE_ID__",
+  "kind": "strategy",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Scaffolded by `qsp module init`: daily time-series momentum on all crypto spot symbols.",
+  "capabilities_required": [
+    "crypto.spot.ohlcv"
+  ],
+  "capabilities_provided": [
+    "strategy.returns",
+    "strategy.signals"
+  ],
+  "trials": 1,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "768m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-__MODULE_ID__",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-__MODULE_ID__",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "__LABEL__",
+    "color": "#00b894",
+    "panels": [
+      "equity",
+      "drawdown"
+    ]
+  }
+}

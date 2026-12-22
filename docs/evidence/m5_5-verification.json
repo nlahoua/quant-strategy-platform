@@ -1,0 +1,588 @@
+{
+  "milestone": "M5.5",
+  "verified_at": "2026-12-20T19:36:30.548659+00:00",
+  "passed": true,
+  "snapshot_hash": "de12ee77d1695ac6191f6d30196778fc89aab9e2a11e7b55bdef89712fb4e8fd",
+  "pipeline_id": "82f00b4b1d68",
+  "data_mode": "simulated",
+  "critic_fixes": {
+    "trend_carry_pnl_identity": {
+      "file": "modules/strategies/strat-trend-carry/src/trend_carry/logic.py",
+      "fix": "w_held = weights[valid].shift(1).fillna(0.0)",
+      "test": "tests/unit/test_m5_5_foundation.py::test_trend_carry_diagnostics (abs diff < 1e-12)",
+      "passed": true,
+      "live_diagnostics": {
+        "price_trend_pnl": 0.14491336667537777,
+        "funding_pnl": 0.0038537893449924407,
+        "carry_pnl_share": 0.025904839805264233,
+        "funding_basis_capture_bps_yr": 23.05955919544657
+      }
+    },
+    "post_publication_sharpe_parity": {
+      "file": "libs/qsp_core/src/qsp_core/math_spec.py",
+      "source_path": "post_publication.sharpe",
+      "strat_cluster_momentum_live_10bps_1m_aum": {
+        "post_publication_sharpe_net_excess": 0.8409460157753689,
+        "math_spec_post_publication_sharpe": 0.8409460157753689,
+        "exact_match": true
+      },
+      "strat_cluster_momentum_browser_10bps_no_impact": {
+        "overview_display": "0.85",
+        "archetype_kpi_display": "0.847"
+      },
+      "passed": true
+    },
+    "committee_criteria_thresholds": {
+      "file": "services/ui-workbench/src/drawer.tsx",
+      "source_of_truth": "qsp_core.metrics.THRESHOLDS",
+      "verified_ui_strings": {
+        "psr": "green >= 0.95 \u00b7 red < 0.80",
+        "dsr": "green >= 0.95 \u00b7 red < 0.50",
+        "oos_is_sharpe": "green >= 0.50 \u00b7 red < 0.20",
+        "breakeven_ratio": "green >= 3.0x \u00b7 red < 1.5x",
+        "pbo": "green <= 0.20 \u00b7 red > 0.50",
+        "mdd_vs_benchmark": "green <= 1.0x \u00b7 red > 1.5x"
+      },
+      "passed": true
+    },
+    "capacity_bar_baseline_key": {
+      "files": [
+        "services/ui-workbench/src/api.ts",
+        "services/ui-workbench/src/drawer.tsx"
+      ],
+      "key": "sharpe_no_impact",
+      "api_check": {
+        "strat-cluster-momentum": {
+          "has_sharpe_no_impact": true,
+          "sharpe_no_impact": 1.1742602645601812,
+          "has_base_sharpe": false
+        },
+        "strat-sentiment": {
+          "has_sharpe_no_impact": true,
+          "sharpe_no_impact": 1.5108839273047785,
+          "has_base_sharpe": false
+        },
+        "strat-garch-breakout": {
+          "has_sharpe_no_impact": true,
+          "sharpe_no_impact": 2.116737991164075,
+          "has_base_sharpe": false
+        },
+        "strat-trend-carry": {
+          "has_sharpe_no_impact": true,
+          "sharpe_no_impact": 0.45761442644401296,
+          "has_base_sharpe": false
+        }
+      },
+      "passed": true
+    },
+    "epistemic_tags_and_m2_evidence_parity": {
+      "source_of_truth": "docs/evidence/m2-verification.json",
+      "s1_s2_hybrid_retagged_to": "SIM",
+      "strat_garch_breakout_live_m2": {
+        "sharpe": -1.4928391335681168,
+        "cagr": -0.3633826779856697,
+        "max_drawdown": -0.5747647528631878,
+        "psr": 0.03294799311644781,
+        "dsr": 6.071015702371603e-05,
+        "n_trials": 12
+      },
+      "strat_trend_carry_live_m2": {
+        "sharpe": -0.3832472594981581,
+        "cagr": -0.006163985258895721,
+        "max_drawdown": -0.11942385876814177,
+        "psr": 0.3123909648229456,
+        "dsr": 0.18523460461742763,
+        "n_trials": 6
+      },
+      "updated_files": [
+        "docs/strategies-math-and-kpis.md",
+        "modules/strategies/strat-cluster-momentum/MEMO.md",
+        "modules/strategies/strat-sentiment/MEMO.md",
+        "modules/strategies/strat-garch-breakout/MEMO.md",
+        "modules/strategies/strat-trend-carry/MEMO.md",
+        "README.md"
+      ],
+      "passed": true
+    }
+  },
+  "automated_checks": {
+    "ruff_check": "All checks passed!",
+    "ruff_format_check": "163 files already formatted",
+    "mypy": "Success: no issues found in 38 source files",
+    "pytest_m5_5_foundation": "10 passed",
+    "pytest_m3_m5_5_online_secrets": "29 passed",
+    "ui_vitest": "24 passed, 1 skipped",
+    "ui_build": "passed (vite v6.4.6)",
+    "qsp_doctor": "passed (zero docker.sock mounts, zero-trust network separation, conformance & runtime probes green)"
+  },
+  "bundle_budgets": {
+    "main": {
+      "file": "index-BE7XriuL.js",
+      "raw_bytes": 621804,
+      "gzip_bytes": 213402,
+      "budget_bytes": 266240,
+      "passed": true
+    },
+    "layout_worker": {
+      "file": "layout.worker-Cnt49xGQ.js",
+      "raw_bytes": 1485092,
+      "gzip_bytes": 452692,
+      "budget_bytes": 614400,
+      "passed": true
+    },
+    "lazy_chunks": {
+      "drawer": {
+        "file": "drawer-CSIWZCRy.js",
+        "raw_bytes": 16251,
+        "gzip_bytes": 5264
+      },
+      "katex": {
+        "file": "katex-IejJBL89.js",
+        "raw_bytes": 262066,
+        "gzip_bytes": 77661
+      },
+      "data_health": {
+        "file": "data-health-C-_S1o-a.js",
+        "raw_bytes": 8061,
+        "gzip_bytes": 2421
+      }
+    }
+  },
+  "live_api": {
+    "whoami": {
+      "principal": "viewer",
+      "kind": "viewer"
+    },
+    "math_specs_count": 4,
+    "active_snapshot": "de12ee77d1695ac6191f6d30196778fc89aab9e2a11e7b55bdef89712fb4e8fd",
+    "quarantine_distinct_rows": 3,
+    "quarantine_reasons": {
+      "high_below_body": 1,
+      "null_value": 1,
+      "knowledge_before_event": 1
+    },
+    "trial_ledgers": {
+      "strat-cluster-momentum": {
+        "intact": true,
+        "n_trials": 6,
+        "lines": 138
+      },
+      "strat-garch-breakout": {
+        "intact": true,
+        "n_trials": 12,
+        "lines": 324
+      },
+      "strat-sentiment": {
+        "intact": true,
+        "n_trials": 6,
+        "lines": 78
+      },
+      "strat-trend-carry": {
+        "intact": true,
+        "n_trials": 6,
+        "lines": 144
+      }
+    }
+  },
+  "browser_verification": {
+    "url": "http://localhost:8088",
+    "visited_origins": [
+      "http://localhost:8088"
+    ],
+    "blocked_origins": [],
+    "console_errors": 0,
+    "http_failures_ge_400": 0,
+    "duplicated_words_or_units": 0,
+    "katex_error_nodes": 0,
+    "raw_double_dollar_strings": 0,
+    "viewports": {
+      "desktop_1440x900_dark": {
+        "overflow": false,
+        "katex_nodes_cluster_momentum_math": 16,
+        "katex_nodes_cluster_momentum_kpis": 8
+      },
+      "desktop_1440x900_light": {
+        "overflow": false,
+        "katex_nodes_trend_carry_math": 14,
+        "katex_nodes_trend_carry_kpis": 10
+      },
+      "tablet_768x1024_dark": {
+        "overflow": false,
+        "body_width_px": 753
+      },
+      "mobile_375x812_dark": {
+        "overflow": false,
+        "body_width_px": 360
+      },
+      "mobile_375x812_light": {
+        "overflow": false,
+        "body_width_px": 360,
+        "katex_nodes_trend_carry_math": 14
+      }
+    },
+    "auth_ui_check": {
+      "default_mode": "Viewer (read-only)",
+      "operator_unlock_input_type": "password",
+      "ram_only_notice_visible": true
+    },
+    "minor_notes": [
+      "Inline markdown tokens (backticks/asterisks such as `resolve_index_id`) render literally inside Math Derivation prose descriptions.",
+      "Browser sandbox disables JS eval so localStorage/sessionStorage/cookie inspection was verified via static source inspection (services/ui-workbench/src/api.ts holds adminTokenRam solely in module RAM)."
+    ],
+    "screenshots": [
+      "docs/evidence/m5_5-portfolio-dark-1440.png",
+      "docs/evidence/m5_5-drawer-katex-dark-1440.png",
+      "docs/evidence/m5_5-drawer-katex-light-1440.png",
+      "docs/evidence/m5_5-data-health-dark-1440.png",
+      "docs/evidence/m5_5-data-health-unlock-light-1440.png",
+      "docs/evidence/m5_5-mobile-research-dark-375.png"
+    ]
+  },
+  "gate_g12": {
+    "passed": true,
+    "math": {
+      "strat-garch-breakout": {
+        "kpis": {
+          "qlike": -8.982947050411113,
+          "mz_r2": 0.07881983992128927,
+          "dm_t_vs_ewma": -3.5545161157687963,
+          "convergence_rate": 0.9930555555555556
+        },
+        "post_publication_n": 670,
+        "post_publication_sharpe": 2.1347159535498066
+      },
+      "strat-trend-carry": {
+        "kpis": {
+          "price_trend_pnl": 0.14491336667537777,
+          "funding_pnl": 0.0038537893449924407,
+          "band_turnover_saved_pct": 0.39163300842426907
+        },
+        "post_publication_n": 610,
+        "post_publication_sharpe": 0.45761442644401473
+      },
+      "strat-cluster-momentum": {
+        "kpis": {
+          "silhouette": 0.14309065460892817,
+          "cluster_stability_ari": 0.08674322230549442,
+          "effective_n": 40.67613636363637,
+          "post_publication_sharpe": 0.8468533908944674
+        },
+        "post_publication_n": 804,
+        "post_publication_sharpe": 0.8468533908944674
+      },
+      "strat-sentiment": {
+        "kpis": {
+          "ic_mean": 0.0357337370935223,
+          "ic_ir": 0.5287692895740974,
+          "quintile_spread_annual": 0.12335246320126615,
+          "post_publication_ic_mean": 0.07097541577868811
+        },
+        "post_publication_n": 804,
+        "post_publication_sharpe": 2.162179928960189
+      }
+    },
+    "auth": {
+      "viewer": {
+        "principal": "viewer",
+        "kind": "viewer"
+      },
+      "admin": {
+        "principal": "admin",
+        "kind": "admin"
+      },
+      "mode": "simulated"
+    },
+    "health_summary": {
+      "capabilities": 12,
+      "quarantine_total": 3
+    },
+    "sp500": {
+      "s1_index": "SP500",
+      "s1_pp_sharpe": 0.3945152321679675,
+      "s2_index": "SP500",
+      "s2_pp_sharpe": 1.968674117322944
+    },
+    "ui_privacy": {
+      "main_gz": 212599,
+      "worker_gz": 450160,
+      "leaks": []
+    },
+    "checks": [
+      {
+        "gate": "G12_MATH",
+        "check": "/v1/math-specs returns 200",
+        "passed": true,
+        "detail": 200
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "all 4 strategy math specs served",
+        "passed": true,
+        "detail": [
+          "allocator",
+          "portfolio-optimizer",
+          "strat-cluster-momentum",
+          "strat-garch-breakout",
+          "strat-garch-intraday",
+          "strat-sentiment",
+          "strat-trend-carry"
+        ]
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-garch-breakout: 5 derivation sections with LaTeX blocks",
+        "passed": true,
+        "detail": [
+          "filtration",
+          "estimators",
+          "optimization",
+          "execution_costs",
+          "bias_decomposition"
+        ]
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-garch-breakout: required archetype KPIs finite",
+        "passed": true,
+        "detail": {
+          "qlike": -8.982947050411113,
+          "mz_r2": 0.07881983992128927,
+          "dm_t_vs_ewma": -3.5545161157687963,
+          "convergence_rate": 0.9930555555555556
+        }
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-garch-breakout: post_publication (2023-11+) block populated",
+        "passed": true,
+        "detail": {
+          "n": 670,
+          "sharpe": 2.1347159535498066
+        }
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-trend-carry: 5 derivation sections with LaTeX blocks",
+        "passed": true,
+        "detail": [
+          "filtration",
+          "estimators",
+          "optimization",
+          "execution_costs",
+          "bias_decomposition"
+        ]
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-trend-carry: required archetype KPIs finite",
+        "passed": true,
+        "detail": {
+          "price_trend_pnl": 0.14491336667537777,
+          "funding_pnl": 0.0038537893449924407,
+          "band_turnover_saved_pct": 0.39163300842426907
+        }
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-trend-carry: post_publication (2023-11+) block populated",
+        "passed": true,
+        "detail": {
+          "n": 610,
+          "sharpe": 0.45761442644401473
+        }
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-cluster-momentum: 5 derivation sections with LaTeX blocks",
+        "passed": true,
+        "detail": [
+          "filtration",
+          "estimators",
+          "optimization",
+          "execution_costs",
+          "bias_decomposition"
+        ]
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-cluster-momentum: required archetype KPIs finite",
+        "passed": true,
+        "detail": {
+          "silhouette": 0.14309065460892817,
+          "cluster_stability_ari": 0.08674322230549442,
+          "effective_n": 40.67613636363637,
+          "post_publication_sharpe": 0.8468533908944674
+        }
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-cluster-momentum: post_publication (2023-11+) block populated",
+        "passed": true,
+        "detail": {
+          "n": 804,
+          "sharpe": 0.8468533908944674
+        }
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-sentiment: 5 derivation sections with LaTeX blocks",
+        "passed": true,
+        "detail": [
+          "filtration",
+          "estimators",
+          "optimization",
+          "execution_costs",
+          "bias_decomposition"
+        ]
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-sentiment: required archetype KPIs finite",
+        "passed": true,
+        "detail": {
+          "ic_mean": 0.0357337370935223,
+          "ic_ir": 0.5287692895740974,
+          "quintile_spread_annual": 0.12335246320126615,
+          "post_publication_ic_mean": 0.07097541577868811
+        }
+      },
+      {
+        "gate": "G12_MATH",
+        "check": "strat-sentiment: post_publication (2023-11+) block populated",
+        "passed": true,
+        "detail": {
+          "n": 804,
+          "sharpe": 2.162179928960189
+        }
+      },
+      {
+        "gate": "G12_AUTH",
+        "check": "default gateway request identifies as viewer",
+        "passed": true,
+        "detail": {
+          "principal": "viewer",
+          "kind": "viewer"
+        }
+      },
+      {
+        "gate": "G12_AUTH",
+        "check": "admin bearer token identifies as admin",
+        "passed": true,
+        "detail": {
+          "principal": "admin",
+          "kind": "admin"
+        }
+      },
+      {
+        "gate": "G12_AUTH",
+        "check": "PUT /v1/state/mode without admin token -> 401",
+        "passed": true,
+        "detail": 401
+      },
+      {
+        "gate": "G12_AUTH",
+        "check": "PUT /v1/state/mode no-op with admin token -> 200",
+        "passed": true,
+        "detail": 200
+      },
+      {
+        "gate": "G12_HEALTH",
+        "check": "/v1/health/data returns 200",
+        "passed": true,
+        "detail": 200
+      },
+      {
+        "gate": "G12_HEALTH",
+        "check": "active snapshot exposes >= 7 capabilities",
+        "passed": true,
+        "detail": 12
+      },
+      {
+        "gate": "G12_HEALTH",
+        "check": "quarantine payload present",
+        "passed": true,
+        "detail": 3
+      },
+      {
+        "gate": "G12_HEALTH",
+        "check": "all 4 strategy trial ledgers intact",
+        "passed": true,
+        "detail": {
+          "strat-garch-breakout": {
+            "intact": true,
+            "n": 12
+          },
+          "strat-trend-carry": {
+            "intact": true,
+            "n": 6
+          },
+          "strat-cluster-momentum": {
+            "intact": true,
+            "n": 6
+          },
+          "strat-sentiment": {
+            "intact": true,
+            "n": 6
+          }
+        }
+      },
+      {
+        "gate": "G12_SP500",
+        "check": "yahoo_ticker maps BRK.B -> BRK-B",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "gate": "G12_SP500",
+        "check": "SP100/SP500 presets resolve cleanly",
+        "passed": true,
+        "detail": {
+          "sp100": 100,
+          "sp500": 503
+        }
+      },
+      {
+        "gate": "G12_SP500",
+        "check": "S1 resolves SP500 and emits finite post_publication_sharpe",
+        "passed": true,
+        "detail": {
+          "index": "SP500",
+          "pp_sharpe": 0.3945152321679675
+        }
+      },
+      {
+        "gate": "G12_SP500",
+        "check": "S2 resolves SP500 and emits finite post_publication_sharpe",
+        "passed": true,
+        "detail": {
+          "index": "SP500",
+          "pp_sharpe": 1.968674117322944
+        }
+      },
+      {
+        "gate": "G12_UI_PRIVACY",
+        "check": "gateway serves workbench HTML (200)",
+        "passed": true,
+        "detail": 200
+      },
+      {
+        "gate": "G12_UI_PRIVACY",
+        "check": "main gzip 212599 B < 266240 B",
+        "passed": true,
+        "detail": 212599
+      },
+      {
+        "gate": "G12_UI_PRIVACY",
+        "check": "layout.worker gzip 450160 B < 614400 B",
+        "passed": true,
+        "detail": 450160
+      },
+      {
+        "gate": "G12_UI_PRIVACY",
+        "check": "zero user_real_portfolio leaks in core logs/metrics",
+        "passed": true,
+        "detail": []
+      }
+    ]
+  }
+}

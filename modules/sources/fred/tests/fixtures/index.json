@@ -1,0 +1,26 @@
+[
+ {
+  "host": "home.treasury.gov",
+  "path": "/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all",
+  "file": "treasury_2025.csv"
+ },
+ {
+  "host": "home.treasury.gov",
+  "path": "/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all",
+  "file": "treasury_2026.csv"
+ },
+ {
+  "host": "api.stlouisfed.org",
+  "path": "/fred/series/observations",
+  "params": {
+   "series_id": "DTB3",
+   "api_key": "test-key"
+  },
+  "file": "fred_dtb3.json"
+ },
+ {
+  "host": "api.stlouisfed.org",
+  "path": "/fred/series/observations",
+  "status": 400
+ }
+]

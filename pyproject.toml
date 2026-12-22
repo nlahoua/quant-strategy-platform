@@ -1,0 +1,58 @@
+[project]
+name = "quant-strategy-platform"
+version = "0.1.0"
+description = "Hot-pluggable, causality-enforcing quant research platform: strategies as isolated containers, bitemporal data, deflated-Sharpe scorecards."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["qsp-core", "qsp-cli"]
+
+[dependency-groups]
+dev = [
+    # service runtimes, so their code can be unit-tested on the host
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "duckdb>=1.1",
+    "prometheus-client>=0.21",
+    # test tooling
+    "pytest>=8.3",
+    "hypothesis>=6.120",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pytest-cov>=7.1.0",
+]
+parity = [
+    "quantstats==0.0.86",
+    "scikit-learn==1.10.0",  # reference for k-means, silhouette, ARI and Ledoit-Wolf (M4)
+]
+
+[tool.uv.workspace]
+members = ["libs/qsp_core", "libs/qsp_sdk", "tools/qsp_cli"]
+
+[tool.uv.sources]
+qsp-core = { workspace = true }
+qsp-sdk = { workspace = true }
+qsp-cli = { workspace = true }
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["services/control-plane", "services/data-hub", "libs/qsp_sdk/src", "modules/sources/simulator/src", "modules/sources/ecb/src", "modules/sources/etf-holdings/src", "modules/sources/reference-data/src", "modules/sources/binance/src", "modules/sources/yahoo/src", "modules/sources/news-flow/src", "modules/strategies/strat-garch-breakout/src", "modules/strategies/strat-garch-intraday/src", "modules/strategies/strat-trend-carry/src", "modules/strategies/strat-cluster-momentum/src", "modules/strategies/strat-sentiment/src", "modules/strategies/strat-dsp-kalman/src", "modules/meta/allocator/src", "modules/meta/portfolio-optimizer/src", "modules/universe/selector/src", "modules/rnd/alpha-lab/src"]
+markers = ["live: requires the running Docker stack (qsp up)"]
+addopts = "-m 'not live' -q"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]  # third-party, not ours
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["modules/strategies/_staged"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "B008"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true   # pandas / pyarrow / arch ship without complete stubs

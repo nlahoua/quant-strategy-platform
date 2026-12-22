@@ -1,0 +1,532 @@
+{
+  "snapshot_hash": "76b1216f49c3c16853c6bdffa5779cac6f2e8ffdb7922e28849d21893f1e071a",
+  "data_mode": "online",
+  "app_llm_calls": 0,
+  "app_llm_tokens": 0,
+  "record_ledger": true,
+  "existing_strategies_loaded": [
+    "allocator",
+    "strat-cluster-momentum",
+    "strat-dsp-kalman",
+    "strat-garch-breakout",
+    "strat-garch-intraday",
+    "strat-sentiment",
+    "strat-stat-arb",
+    "strat-trend-carry"
+  ],
+  "candidates": [
+    {
+      "module_id": "strat-flow-event-drift",
+      "pre_cutoff": "2026-03-31T23:59:59+00:00",
+      "hypothesis": "H1: BVC order-flow imbalance + publication-delayed news/SEC-EDGAR event drift",
+      "data_sources": [
+        "news-flow (market.flow.aggregates, market.news.events)"
+      ],
+      "pre_cutoff_flow_days": 0,
+      "pre_cutoff_news_days": 0,
+      "total_available_flow_days": 6,
+      "total_available_news_days": 4,
+      "stage_verdict": "REJECTED",
+      "reject_reason": "insufficient_pre_cutoff_pit_history (flow_days=0, news_days=0 < min_active_obs=40)"
+    },
+    {
+      "module_id": "strat-residual-momentum",
+      "pre_cutoff": "2021-12-31T23:59:59+00:00",
+      "periods_per_year": 252.0,
+      "cost_bps": 10.0,
+      "trial_ledger": {
+        "n_trials": 8,
+        "var_sr_per_period": 0.000128,
+        "recorded": true
+      },
+      "perturbation_max_diff": 0.0,
+      "grid_results": [
+        {
+          "config_id": "ce6404a44157e882",
+          "params": {
+            "window_days": 189,
+            "beta_penalty": 0.25
+          },
+          "n_obs": 1763,
+          "active_obs": 1548,
+          "max_abs_w": 0.1,
+          "gross_sharpe": 0.8358,
+          "net_sharpe": 0.7776,
+          "after_tax_sharpe_est": 0.5477,
+          "cagr": 0.10179,
+          "after_tax_cagr_est": 0.07494,
+          "tax_drag_ann_est": 0.02685,
+          "max_drawdown": -0.26188,
+          "ann_vol": 0.13682,
+          "ann_turnover": 7.905
+        },
+        {
+          "config_id": "e1773b2545b1dd7f",
+          "params": {
+            "window_days": 189,
+            "beta_penalty": 0.5
+          },
+          "n_obs": 1763,
+          "active_obs": 1548,
+          "max_abs_w": 0.1,
+          "gross_sharpe": 0.8685,
+          "net_sharpe": 0.8093,
+          "after_tax_sharpe_est": 0.5737,
+          "cagr": 0.10605,
+          "after_tax_cagr_est": 0.07808,
+          "tax_drag_ann_est": 0.02797,
+          "max_drawdown": -0.25841,
+          "ann_vol": 0.1361,
+          "ann_turnover": 7.99
+        },
+        {
+          "config_id": "3c13bb4527da2ca5",
+          "params": {
+            "window_days": 252,
+            "beta_penalty": 0.25
+          },
+          "n_obs": 1763,
+          "active_obs": 1485,
+          "max_abs_w": 0.09962,
+          "gross_sharpe": 0.8642,
+          "net_sharpe": 0.81,
+          "after_tax_sharpe_est": 0.5758,
+          "cagr": 0.10091,
+          "after_tax_cagr_est": 0.07429,
+          "tax_drag_ann_est": 0.02661,
+          "max_drawdown": -0.21774,
+          "ann_vol": 0.12903,
+          "ann_turnover": 6.913
+        },
+        {
+          "config_id": "cca74ee6c081f7e9",
+          "params": {
+            "window_days": 252,
+            "beta_penalty": 0.5
+          },
+          "n_obs": 1763,
+          "active_obs": 1485,
+          "max_abs_w": 0.1,
+          "gross_sharpe": 0.8784,
+          "net_sharpe": 0.8233,
+          "after_tax_sharpe_est": 0.5868,
+          "cagr": 0.10186,
+          "after_tax_cagr_est": 0.075,
+          "tax_drag_ann_est": 0.02687,
+          "max_drawdown": -0.20143,
+          "ann_vol": 0.12781,
+          "ann_turnover": 6.972
+        }
+      ],
+      "best": {
+        "config_id": "cca74ee6c081f7e9",
+        "params": {
+          "window_days": 252,
+          "beta_penalty": 0.5
+        },
+        "n_obs": 1763,
+        "active_obs": 1485,
+        "max_abs_w": 0.1,
+        "gross_sharpe": 0.8784,
+        "net_sharpe": 0.8233,
+        "after_tax_sharpe_est": 0.5868,
+        "cagr": 0.10186,
+        "after_tax_cagr_est": 0.075,
+        "tax_drag_ann_est": 0.02687,
+        "max_drawdown": -0.20143,
+        "ann_vol": 0.12781,
+        "ann_turnover": 6.972,
+        "psr": 0.983,
+        "dsr": 0.9259,
+        "dsr_family_21": 0.891,
+        "skew": -0.872,
+        "kurtosis": 13.051,
+        "breakeven_bps": 160.92
+      },
+      "walk_forward_cscv": {
+        "pbo": 0.9571,
+        "prob_oos_loss": 0.0,
+        "wf_mean_oos_sr": 0.8341,
+        "wf_pos_folds": 6,
+        "wf_folds": 8
+      },
+      "ff5_mom_hac": {
+        "ok": true,
+        "n_obs": 1763,
+        "alpha_ann": 0.01543,
+        "alpha_t_hac": 0.556,
+        "r2": 0.6551,
+        "mkt_beta": 0.5299,
+        "mkt_t": 18.689
+      },
+      "correlations_vs_existing": {
+        "strat-cluster-momentum": null,
+        "strat-sentiment": null,
+        "strat-garch-intraday": null,
+        "strat-garch-breakout": null,
+        "strat-trend-carry": null,
+        "strat-dsp-kalman": 0.5595,
+        "strat-stat-arb": -0.2213
+      },
+      "max_abs_corr": 0.5595,
+      "marginal_allocator_blend": {
+        "available": true,
+        "n_overlap": 1763,
+        "blend_weight_cand": 0.3482,
+        "alloc_sr": 0.0969,
+        "blend_sr": 0.5273,
+        "delta_sr": 0.4304,
+        "alloc_mdd": -0.25862,
+        "blend_mdd": -0.18627,
+        "lw_hac_z": -2.409,
+        "lw_hac_p": 0.016,
+        "jkm_p": 0.0243
+      },
+      "estimator_version": "v2_zero_intercept_capm_causal_kt",
+      "hypothesis": "H2 (v2 fixed): Zero-intercept CAPM residual momentum (skip-21d, per-bar knowledge_time<=t) with low-beta penalty and inverse downside-vol sizing on PIT S&P 500",
+      "data_sources": [
+        "yahoo (equities.us.ohlcv)",
+        "wikipedia (equities.us.universe)",
+        "kenneth-french (equities.us.factors)",
+        "fred (macro.us.rates)"
+      ],
+      "stage_verdict": "PROMOTE",
+      "reject_reasons": []
+    },
+    {
+      "module_id": "strat-macro-etf-rotator",
+      "pre_cutoff": "2024-12-31T23:59:59+00:00",
+      "periods_per_year": 252.0,
+      "cost_bps": 10.0,
+      "trial_ledger": {
+        "n_trials": 8,
+        "var_sr_per_period": 0.00015666,
+        "recorded": true
+      },
+      "perturbation_max_diff": 0.0,
+      "grid_results": [
+        {
+          "config_id": "22f44996a9e00691",
+          "params": {
+            "lookback_days": 63,
+            "deadband": 0.04
+          },
+          "n_obs": 1026,
+          "active_obs": 895,
+          "max_abs_w": 0.25,
+          "gross_sharpe": 0.7648,
+          "net_sharpe": 0.7087,
+          "after_tax_sharpe_est": 0.5618,
+          "cagr": 0.04983,
+          "after_tax_cagr_est": 0.04063,
+          "tax_drag_ann_est": 0.0092,
+          "max_drawdown": -0.08991,
+          "ann_vol": 0.07232,
+          "ann_turnover": 4.068
+        },
+        {
+          "config_id": "5a00abe5e93e0404",
+          "params": {
+            "lookback_days": 63,
+            "deadband": 0.08
+          },
+          "n_obs": 1026,
+          "active_obs": 895,
+          "max_abs_w": 0.25,
+          "gross_sharpe": 0.7899,
+          "net_sharpe": 0.7355,
+          "after_tax_sharpe_est": 0.5853,
+          "cagr": 0.05026,
+          "after_tax_cagr_est": 0.04098,
+          "tax_drag_ann_est": 0.00928,
+          "max_drawdown": -0.08099,
+          "ann_vol": 0.07002,
+          "ann_turnover": 3.812
+        },
+        {
+          "config_id": "04d94913876a270b",
+          "params": {
+            "lookback_days": 126,
+            "deadband": 0.04
+          },
+          "n_obs": 1026,
+          "active_obs": 895,
+          "max_abs_w": 0.25,
+          "gross_sharpe": 1.1024,
+          "net_sharpe": 1.0614,
+          "after_tax_sharpe_est": 0.8676,
+          "cagr": 0.07399,
+          "after_tax_cagr_est": 0.06033,
+          "tax_drag_ann_est": 0.01366,
+          "max_drawdown": -0.08831,
+          "ann_vol": 0.06954,
+          "ann_turnover": 2.879
+        },
+        {
+          "config_id": "66acabee82a0f3b3",
+          "params": {
+            "lookback_days": 126,
+            "deadband": 0.08
+          },
+          "n_obs": 1026,
+          "active_obs": 895,
+          "max_abs_w": 0.25,
+          "gross_sharpe": 1.1051,
+          "net_sharpe": 1.0699,
+          "after_tax_sharpe_est": 0.8751,
+          "cagr": 0.07512,
+          "after_tax_cagr_est": 0.06125,
+          "tax_drag_ann_est": 0.01387,
+          "max_drawdown": -0.08926,
+          "ann_vol": 0.06999,
+          "ann_turnover": 2.481
+        }
+      ],
+      "best": {
+        "config_id": "66acabee82a0f3b3",
+        "params": {
+          "lookback_days": 126,
+          "deadband": 0.08
+        },
+        "n_obs": 1026,
+        "active_obs": 895,
+        "max_abs_w": 0.25,
+        "gross_sharpe": 1.1051,
+        "net_sharpe": 1.0699,
+        "after_tax_sharpe_est": 0.8751,
+        "cagr": 0.07512,
+        "after_tax_cagr_est": 0.06125,
+        "tax_drag_ann_est": 0.01387,
+        "max_drawdown": -0.08926,
+        "ann_vol": 0.06999,
+        "ann_turnover": 2.481,
+        "psr": 0.9835,
+        "dsr": 0.94,
+        "dsr_family_21": 0.9148,
+        "skew": -0.258,
+        "kurtosis": 6.996,
+        "breakeven_bps": 311.91
+      },
+      "walk_forward_cscv": {
+        "pbo": 0.0857,
+        "prob_oos_loss": 0.0143,
+        "wf_mean_oos_sr": 1.1778,
+        "wf_pos_folds": 5,
+        "wf_folds": 8
+      },
+      "ff5_mom_hac": {
+        "ok": true,
+        "n_obs": 997,
+        "alpha_ann": 0.02609,
+        "alpha_t_hac": 0.9063,
+        "r2": 0.1566,
+        "mkt_beta": 0.1461,
+        "mkt_t": 6.38
+      },
+      "correlations_vs_existing": {
+        "strat-cluster-momentum": 0.4055,
+        "strat-sentiment": 0.3413,
+        "strat-garch-intraday": null,
+        "strat-garch-breakout": null,
+        "strat-trend-carry": null,
+        "strat-dsp-kalman": 0.2879,
+        "strat-stat-arb": -0.0654
+      },
+      "max_abs_corr": 0.4055,
+      "marginal_allocator_blend": {
+        "available": true,
+        "n_overlap": 1026,
+        "blend_weight_cand": 0.4869,
+        "alloc_sr": 0.2405,
+        "blend_sr": 0.7559,
+        "delta_sr": 0.5154,
+        "alloc_mdd": -0.18133,
+        "blend_mdd": -0.11589,
+        "lw_hac_z": -2.2689,
+        "lw_hac_p": 0.0233,
+        "jkm_p": 0.0442
+      },
+      "estimator_version": "v2_causal_asof_fx_estr",
+      "etf_universe": [
+        "EWG2.DE",
+        "EXV6.DE",
+        "IS3N.DE",
+        "IWDA.AS",
+        "VWCE.DE",
+        "XEON.DE",
+        "ZPRV.DE"
+      ],
+      "hypothesis": "H3 (v2 fixed): Dynamic EUR-converted ETF macro-regime rotator (causal merge_asof FX/ESTR, fixed decimal units, vol/rate-shock gate, TER deducted, L1 tax deadband)",
+      "data_sources": [
+        "yahoo (equities.global.ohlcv)",
+        "reference-data (instruments.reference)",
+        "ecb (fx.eur.reference, macro.eu.rates)"
+      ],
+      "stage_verdict": "PROMOTE",
+      "reject_reasons": []
+    },
+    {
+      "module_id": "strat-crypto-funding-basis",
+      "pre_cutoff": "2026-03-31T23:59:59+00:00",
+      "periods_per_year": 365.0,
+      "cost_bps": 10.0,
+      "trial_ledger": {
+        "n_trials": 4,
+        "var_sr_per_period": 0.0003327,
+        "recorded": true
+      },
+      "perturbation_max_diff": 0.0,
+      "grid_results": [
+        {
+          "config_id": "ef4e66ee570cc738",
+          "params": {
+            "z_entry": 1.5,
+            "hold_days": 2
+          },
+          "n_obs": 455,
+          "active_obs": 211,
+          "max_abs_w": 0.25,
+          "gross_sharpe": -0.6106,
+          "net_sharpe": -0.8559,
+          "after_tax_sharpe_est": -0.8688,
+          "cagr": -0.11445,
+          "after_tax_cagr_est": -0.11445,
+          "tax_drag_ann_est": 0.0,
+          "max_drawdown": -0.22308,
+          "ann_vol": 0.13174,
+          "ann_turnover": 32.489
+        },
+        {
+          "config_id": "670ed8fbea8e7de6",
+          "params": {
+            "z_entry": 1.5,
+            "hold_days": 5
+          },
+          "n_obs": 455,
+          "active_obs": 315,
+          "max_abs_w": 0.25,
+          "gross_sharpe": 0.0977,
+          "net_sharpe": -0.0501,
+          "after_tax_sharpe_est": -0.1366,
+          "cagr": -0.02411,
+          "after_tax_cagr_est": -0.02411,
+          "tax_drag_ann_est": 0.0,
+          "max_drawdown": -0.17684,
+          "ann_vol": 0.17653,
+          "ann_turnover": 26.071
+        },
+        {
+          "config_id": "e9c79e68734cf7ae",
+          "params": {
+            "z_entry": 2.0,
+            "hold_days": 2
+          },
+          "n_obs": 455,
+          "active_obs": 110,
+          "max_abs_w": 0.25,
+          "gross_sharpe": 0.0152,
+          "net_sharpe": -0.2095,
+          "after_tax_sharpe_est": -0.2529,
+          "cagr": -0.02348,
+          "after_tax_cagr_est": -0.02348,
+          "tax_drag_ann_est": 0.0,
+          "max_drawdown": -0.10308,
+          "ann_vol": 0.09283,
+          "ann_turnover": 20.857
+        },
+        {
+          "config_id": "592ad51034dbbe39",
+          "params": {
+            "z_entry": 2.0,
+            "hold_days": 5
+          },
+          "n_obs": 455,
+          "active_obs": 211,
+          "max_abs_w": 0.25,
+          "gross_sharpe": -0.2823,
+          "net_sharpe": -0.3871,
+          "after_tax_sharpe_est": -0.4456,
+          "cagr": -0.06566,
+          "after_tax_cagr_est": -0.06566,
+          "tax_drag_ann_est": 0.0,
+          "max_drawdown": -0.2206,
+          "ann_vol": 0.14735,
+          "ann_turnover": 15.442
+        }
+      ],
+      "best": {
+        "config_id": "670ed8fbea8e7de6",
+        "params": {
+          "z_entry": 1.5,
+          "hold_days": 5
+        },
+        "n_obs": 455,
+        "active_obs": 315,
+        "max_abs_w": 0.25,
+        "gross_sharpe": 0.0977,
+        "net_sharpe": -0.0501,
+        "after_tax_sharpe_est": -0.1366,
+        "cagr": -0.02411,
+        "after_tax_cagr_est": -0.02411,
+        "tax_drag_ann_est": 0.0,
+        "max_drawdown": -0.17684,
+        "ann_vol": 0.17653,
+        "ann_turnover": 26.071,
+        "psr": 0.4777,
+        "dsr": 0.321,
+        "dsr_family_21": 0.211,
+        "skew": 0.025,
+        "kurtosis": 19.644,
+        "breakeven_bps": 6.61
+      },
+      "walk_forward_cscv": {
+        "pbo": 0.7143,
+        "prob_oos_loss": 0.8,
+        "wf_mean_oos_sr": -0.9766,
+        "wf_pos_folds": 3,
+        "wf_folds": 8
+      },
+      "ff5_mom_hac": {
+        "ok": true,
+        "n_obs": 311,
+        "alpha_ann": 0.03517,
+        "alpha_t_hac": 0.2736,
+        "r2": 0.0654,
+        "mkt_beta": 0.1251,
+        "mkt_t": 1.852
+      },
+      "correlations_vs_existing": {
+        "strat-cluster-momentum": 0.1848,
+        "strat-sentiment": 0.1754,
+        "strat-garch-intraday": 0.1987,
+        "strat-garch-breakout": 0.2465,
+        "strat-trend-carry": 0.1134,
+        "strat-dsp-kalman": 0.1497,
+        "strat-stat-arb": 0.0536
+      },
+      "max_abs_corr": 0.2465,
+      "marginal_allocator_blend": {
+        "available": true,
+        "n_overlap": 436,
+        "blend_weight_cand": 0.3427,
+        "alloc_sr": -1.4156,
+        "blend_sr": -1.0936,
+        "delta_sr": 0.322,
+        "alloc_mdd": -0.21375,
+        "blend_mdd": -0.16681,
+        "lw_hac_z": -0.6218,
+        "lw_hac_p": 0.534,
+        "jkm_p": 0.5796
+      },
+      "hypothesis": "H4: Contrarian extreme 8h/daily perp funding dislocation reversion collecting funding carry (Binance BTC/ETH)",
+      "data_sources": [
+        "binance (crypto.spot.ohlcv, crypto.perp.funding)"
+      ],
+      "stage_verdict": "REJECTED",
+      "reject_reasons": [
+        "net_sharpe=-0.0501 <= 0",
+        "dsr=0.321 <= 0.50"
+      ]
+    }
+  ]
+}

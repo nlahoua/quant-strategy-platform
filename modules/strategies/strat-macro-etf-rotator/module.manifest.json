@@ -1,0 +1,58 @@
+{
+  "module_id": "strat-macro-etf-rotator",
+  "kind": "strategy",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "German tax- and fee-efficient cross-asset macro-regime ETF rotator with causal ECB FX conversion, daily TER deduction, ESTR excess trend scoring, volatility/rate-shock gating, and L1 deadband.",
+  "capabilities_required": [
+    "equities.global.ohlcv",
+    "instruments.reference",
+    "fx.eur.reference",
+    "macro.eu.rates"
+  ],
+  "capabilities_provided": [
+    "strategy.returns",
+    "strategy.signals"
+  ],
+  "data_modes": [
+    "simulated",
+    "online",
+    "hybrid",
+    "replay"
+  ],
+  "trials": 4,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "320m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-strat-macro-etf-rotator",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-strat-macro-etf-rotator",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Macro ETF Rotator",
+    "color": "#10b981",
+    "panels": [
+      "returns",
+      "signals"
+    ]
+  }
+}

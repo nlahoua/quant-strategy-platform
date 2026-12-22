@@ -1,0 +1,51 @@
+{
+  "module_id": "strat-trend-carry",
+  "kind": "strategy",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Daily EMA trend with a funding-carry tilt on perpetuals, volatility-targeted, no-trade band. Low turnover.",
+  "capabilities_required": [
+    "crypto.spot.ohlcv",
+    "crypto.perp.funding"
+  ],
+  "capabilities_provided": [
+    "strategy.returns",
+    "strategy.signals"
+  ],
+  "trials": 6,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "768m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-strat-trend-carry",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-strat-trend-carry",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Trend + Carry",
+    "color": "#f47230",
+    "panels": [
+      "equity",
+      "drawdown",
+      "turnover"
+    ]
+  }
+}

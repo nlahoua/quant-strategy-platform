@@ -1,0 +1,448 @@
+{
+  "verified_at": "2026-12-20T19:39:38.203379+00:00",
+  "duration_s": 102.5,
+  "passed": false,
+  "gates": {
+    "EQ": true,
+    "S1": true,
+    "TT": true,
+    "FA": true,
+    "CAL": true,
+    "TS1": true,
+    "LAT": false
+  },
+  "checks": [
+    {
+      "gate": "EQ",
+      "check": "snapshot carries the three equity capabilities",
+      "passed": true,
+      "detail": [
+        "alt.attention.pageviews",
+        "crypto.perp.funding",
+        "crypto.spot.ohlcv",
+        "equities.global.ohlcv",
+        "equities.us.factors",
+        "equities.us.ohlcv",
+        "equities.us.universe",
+        "etf.holdings",
+        "fx.eur.reference",
+        "instruments.reference",
+        "macro.eu.rates",
+        "macro.us.rates"
+      ]
+    },
+    {
+      "gate": "EQ",
+      "check": "crypto partitions bit-identical to the M3 snapshot (own seed stream)",
+      "passed": true,
+      "detail": {
+        "crypto.perp.funding": true,
+        "crypto.spot.ohlcv": true
+      }
+    },
+    {
+      "gate": "EQ",
+      "check": "index has 200 members after each of 64 membership dates",
+      "passed": true,
+      "detail": "{200}"
+    },
+    {
+      "gate": "EQ",
+      "check": "membership changes are known 0\u20133 days after they happen (max 3 days 00:00:00)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "EQ",
+      "check": "an earlier as_of hides later membership events (barrier 1)",
+      "passed": true,
+      "detail": "232 of 326 events"
+    },
+    {
+      "gate": "EQ",
+      "check": "33 delisted names stopped trading and are missing from today's list (survivorship)",
+      "passed": true,
+      "detail": [
+        "EQ008",
+        "EQ011",
+        "EQ026",
+        "EQ041",
+        "EQ045"
+      ]
+    },
+    {
+      "gate": "EQ",
+      "check": "factor library as of 2020-06-30 ends 2020-05-01 (publication lag \u2265 60 days)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "EQ",
+      "check": "factors FF5 + MOM + RF",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S1",
+      "check": "ledger: N = 6 == 6 configurations, chain intact",
+      "passed": true,
+      "detail": "80661b20a793"
+    },
+    {
+      "gate": "S1",
+      "check": "tutorial \u2192 hardened waterfall with 5 steps on the course window",
+      "passed": true,
+      "detail": [
+        1.112,
+        0.996,
+        1.074,
+        1.111,
+        1.126
+      ]
+    },
+    {
+      "gate": "S1",
+      "check": "survivorship bias visible: course setup Sharpe 1.112 > point-in-time 0.996",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S1",
+      "check": "configuration k=3, equal chosen on the research window only",
+      "passed": true,
+      "detail": "best gross Sharpe on the research window (up to 2021-12-31) among the grid"
+    },
+    {
+      "gate": "S1",
+      "check": "hold-out from 2022-01-03 reported apart (Sharpe 1.36)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S1",
+      "check": "model KPIs in range: silhouette, ARI, fallback rate, effective N \u2265 5",
+      "passed": true,
+      "detail": {
+        "silhouette": 0.143,
+        "cluster_stability_ari": 0.087,
+        "optimizer_fallback_rate": 0.0,
+        "effective_n": 40.676
+      }
+    },
+    {
+      "gate": "S1",
+      "check": "176 monthly decisions, today's index has 200 members",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "S1",
+      "check": "data modes: S1 scheduled in simulated, not in online (no keyless universe source)",
+      "passed": true,
+      "detail": {
+        "online_consumers": [
+          "allocator",
+          "portfolio-optimizer",
+          "strat-garch-breakout",
+          "strat-garch-intraday",
+          "strat-trend-carry",
+          "universe-selector"
+        ]
+      }
+    },
+    {
+      "gate": "TT",
+      "check": "S1 run as of 2021-12-31 succeeded (21 s)",
+      "passed": true,
+      "detail": {
+        "strat-cluster-momentum": {
+          "run_id": "strat-cluster-momentum-c88b7b19",
+          "status": "succeeded",
+          "error": null
+        }
+      }
+    },
+    {
+      "gate": "TT",
+      "check": "book up to the research end identical bit for bit (2525 days)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "gate": "TT",
+      "check": "deterministic full re-run restores the scorecard",
+      "passed": true,
+      "detail": "strat-cluster-momentum-dfd7a226"
+    },
+    {
+      "gate": "FA",
+      "check": "FF5 + MOM regression with Newey-West t-values",
+      "passed": true,
+      "detail": "FF5 + MOM, daily, Newey-West HAC"
+    },
+    {
+      "gate": "FA",
+      "check": "n = 3764 daily observations from the run's snapshot",
+      "passed": true,
+      "detail": "2012-04-30 \u2192 2026-10-01"
+    },
+    {
+      "gate": "FA",
+      "check": "MOM loading 0.220 (t 13.9), alpha 8.52% p.a. (t 5.6), R\u00b2 0.85: partly \u2013 significant momentum loading, alpha remains",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "FA",
+      "check": "long-only equity book carries market beta (1.05, t 88.3)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "CAL",
+      "check": "crypto-only selection: 365 periods a year, Sharpe and DSR equal to the M3 evidence (\u2264 1e-12)",
+      "passed": true,
+      "detail": {
+        "strat-garch-breakout": 4.440892098500626e-16,
+        "strat-trend-carry": 0.0
+      }
+    },
+    {
+      "gate": "CAL",
+      "check": "mixed selection on the equity sessions: 436 rows, 252 periods a year",
+      "passed": true,
+      "detail": {
+        "start": "2025-03-31 00:00:00",
+        "end": "2026-11-30 00:00:00",
+        "n": 436,
+        "periods_per_year": 252.0
+      }
+    },
+    {
+      "gate": "CAL",
+      "check": "crypto growth over the common period preserved (weekends compounded into Monday)",
+      "passed": true,
+      "detail": "8.9e-16"
+    },
+    {
+      "gate": "CAL",
+      "check": "scorecard DSR == decision DSR on the mixed calendar",
+      "passed": true,
+      "detail": {
+        "strat-garch-breakout": 0.0,
+        "strat-trend-carry": 0.0,
+        "strat-cluster-momentum": 0.0
+      }
+    },
+    {
+      "gate": "TS1",
+      "check": "S1 tearsheet as viewer through the gateway: 200, strict CSP, no script",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "TS1",
+      "check": "tearsheet contains 'Factor attribution'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS1",
+      "check": "tearsheet contains 'MOM'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS1",
+      "check": "tearsheet contains 'Model diagnostics'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS1",
+      "check": "tearsheet contains 'waterfall'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS1",
+      "check": "tearsheet contains 'course setup'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS1",
+      "check": "tearsheet contains 'holdout sharpe'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "LAT",
+      "check": "slider round trip with three strategies p95 < 200 ms",
+      "passed": false,
+      "detail": {
+        "p50": 156.6,
+        "p95": 225.4,
+        "n": 40
+      }
+    },
+    {
+      "gate": "LAT",
+      "check": "validation timed (p50 750.2 ms, p95 1050.0 ms; budget 5 s)",
+      "passed": true,
+      "detail": {
+        "p50": 750.2,
+        "p95": 1050.0,
+        "n": 6
+      }
+    },
+    {
+      "gate": "LAT",
+      "check": "evaluation S1 timed (p50 1933.1 ms, p95 2409.1 ms; budget 5 s)",
+      "passed": true,
+      "detail": {
+        "p50": 1933.1,
+        "p95": 2409.1,
+        "n": 6
+      }
+    },
+    {
+      "gate": "LAT",
+      "check": "tearsheet S1 timed (p50 1876.5 ms, p95 2377.9 ms; budget 5 s)",
+      "passed": true,
+      "detail": {
+        "p50": 1876.5,
+        "p95": 2377.9,
+        "n": 6
+      }
+    }
+  ],
+  "evidence": {
+    "universe": {
+      "events": 326,
+      "membership_dates": 64,
+      "removed": 62,
+      "delisted": 33,
+      "members_today": 200
+    },
+    "s1_run": {
+      "run_id": "strat-cluster-momentum-5f72a73c",
+      "diagnostics": {
+        "avg_cluster_size": 40.67613636363637,
+        "cluster_stability_ari": 0.08674322230549442,
+        "delisted_names": 33,
+        "effective_n": 40.67613636363637,
+        "holdout_cagr": 0.2062928974319358,
+        "holdout_sharpe": 1.3574277534028425,
+        "holdout_start": "2022-01-03 21:00:00+00:00",
+        "index_id_resolved": "SIM200",
+        "months": 176,
+        "optimizer_fallback_rate": 0.0,
+        "post_publication_cagr": 0.19066273795924182,
+        "post_publication_n": 804,
+        "post_publication_sharpe": 1.1980898919605492,
+        "research_sharpe": 1.3731951694312847,
+        "selected_k": 3,
+        "selected_weighting": "equal",
+        "selection": "best gross Sharpe on the research window (up to 2021-12-31) among the grid",
+        "silhouette": 0.14309065460892817,
+        "universe_today": 200,
+        "waterfall": [
+          {
+            "cagr": 0.19252744194633364,
+            "sharpe": 1.1120324735894123,
+            "step": "course setup: today's index list, full-sample statistics, cluster k-1, sample covariance"
+          },
+          {
+            "cagr": 0.16827021362583583,
+            "sharpe": 0.9958983615333397,
+            "step": "+ point-in-time index membership"
+          },
+          {
+            "cagr": 0.18246108588956944,
+            "sharpe": 1.0738390702025347,
+            "step": "+ causal features and factor publication lag"
+          },
+          {
+            "cagr": 0.19920795108571943,
+            "sharpe": 1.1112728864287873,
+            "step": "+ standardised features, cluster chosen by its RSI centroid"
+          },
+          {
+            "cagr": 0.20231164760953035,
+            "sharpe": 1.1256657171005937,
+            "step": "+ Ledoit-Wolf covariance (the hardened method)"
+          }
+        ]
+      }
+    },
+    "time_travel": {
+      "full": "strat-cluster-momentum-5f72a73c",
+      "as_of_run": "strat-cluster-momentum-c88b7b19",
+      "rows_compared": 2525
+    },
+    "factor_attribution": {
+      "coef": {
+        "alpha": 0.0003382382438905227,
+        "MKT_RF": 1.054616356467112,
+        "SMB": -0.05861855096593135,
+        "HML": 0.09188212392309583,
+        "RMW": 0.21380131323251483,
+        "CMA": 0.05891481637324428,
+        "MOM": 0.22027156149261495
+      },
+      "t_nw": {
+        "alpha": 5.603789356436591,
+        "MKT_RF": 88.3049551150038,
+        "SMB": -4.317377150391186,
+        "HML": 6.506547396797254,
+        "RMW": 13.60032512943905,
+        "CMA": 2.8566045074525346,
+        "MOM": 13.909753190200444
+      },
+      "r2": 0.8526368239704182,
+      "alpha_ann": 0.08523603746041172,
+      "significant": [
+        "MKT_RF",
+        "SMB",
+        "HML",
+        "RMW",
+        "CMA",
+        "MOM"
+      ],
+      "answer": "partly \u2013 significant momentum loading, alpha remains"
+    },
+    "crypto_vs_m3": {
+      "strat-garch-breakout": 4.440892098500626e-16,
+      "strat-trend-carry": 0.0
+    },
+    "mixed_period": {
+      "start": "2025-03-31 00:00:00",
+      "end": "2026-11-30 00:00:00",
+      "n": 436,
+      "periods_per_year": 252.0
+    },
+    "weekend_compounding_max_rel_dev": 8.881784197001252e-16,
+    "slider_roundtrip_ms": {
+      "p50": 156.6,
+      "p95": 225.4,
+      "n": 40
+    },
+    "validation_ms": {
+      "p50": 750.2,
+      "p95": 1050.0,
+      "n": 6
+    },
+    "evaluation S1_ms": {
+      "p50": 1933.1,
+      "p95": 2409.1,
+      "n": 6
+    },
+    "tearsheet S1_ms": {
+      "p50": 1876.5,
+      "p95": 2377.9,
+      "n": 6
+    }
+  },
+  "environment": "Docker Desktop | 6.6.87.2-microsoft-standard-WSL2 | 16 CPU | server 29.9.3"
+}

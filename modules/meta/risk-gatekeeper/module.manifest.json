@@ -1,0 +1,55 @@
+{
+  "module_id": "risk-gatekeeper",
+  "kind": "risk_gatekeeper",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "Independent causal pre-trade & portfolio risk gatekeeper enforcing CVaR-99, Max-Drawdown circuit breaker, % ADV liquidity, tail correlation, and sector/ETF overlap limits.",
+  "capabilities_required": [
+    "portfolio.holdings",
+    "equities.global.ohlcv",
+    "etf.holdings"
+  ],
+  "capabilities_provided": [
+    "portfolio.approved_orders"
+  ],
+  "data_modes": [
+    "simulated",
+    "online",
+    "hybrid",
+    "replay"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "check": "/v1/check"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "256m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-risk-gatekeeper",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-risk-gatekeeper",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Risk Gatekeeper",
+    "color": "#ef4444",
+    "panels": [
+      "checks",
+      "vetoes"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "module_id": "binance",
+  "kind": "source",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Binance public market data: 5-minute spot bars and perpetual funding rates, incremental, no API key.",
+  "capabilities_required": [],
+  "capabilities_provided": [
+    "crypto.spot.ohlcv",
+    "crypto.perp.funding",
+    "market.intraday.ohlcv",
+    "market.flow.aggregates"
+  ],
+  "partitions_provided": {
+    "market.intraday.ohlcv": ["crypto"],
+    "market.flow.aggregates": ["crypto"]
+  },
+  "data_modes": [
+    "online"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "refresh": "/v1/refresh"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "768m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-binance",
+    "networks": [
+      "qsp_ingest",
+      "qsp_egress"
+    ],
+    "containers": [
+      {
+        "name": "qsp-binance",
+        "role": "main",
+        "networks": [
+          "qsp_ingest",
+          "qsp_egress"
+        ]
+      }
+    ]
+  },
+  "egress": {
+    "allow": [
+      "data-api.binance.vision",
+      "api.binance.com",
+      "fapi.binance.com"
+    ]
+  },
+  "ui": {
+    "label": "Binance",
+    "color": "#f0b90b",
+    "panels": []
+  }
+}

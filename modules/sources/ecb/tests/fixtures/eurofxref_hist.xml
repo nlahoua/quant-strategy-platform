@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gesmes:Envelope xmlns:gesmes="http://www.gesmes.org/xml/2002-08-01" xmlns="http://www.ecb.int/vocabulary/2002-08-01/eurofxref">
+  <Cube>
+    <Cube time="2026-01-05">
+      <Cube currency="USD" rate="1.1050"/>
+      <Cube currency="GBP" rate="0.8520"/>
+      <Cube currency="CHF" rate="0.9610"/>
+      <Cube currency="JPY" rate="162.40"/>
+      <Cube currency="DKK" rate="7.4600"/>
+    </Cube>
+    <Cube time="2026-01-06">
+      <Cube currency="USD" rate="1.1080"/>
+      <Cube currency="GBP" rate="0.8540"/>
+      <Cube currency="CHF" rate="0.9630"/>
+      <Cube currency="JPY" rate="163.10"/>
+      <Cube currency="DKK" rate="7.4610"/>
+    </Cube>
+  </Cube>
+</gesmes:Envelope>

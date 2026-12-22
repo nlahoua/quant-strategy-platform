@@ -1,0 +1,12 @@
+[
+ {
+  "host": "query1.finance.yahoo.com",
+  "path": "/v8/finance/chart/TEST",
+  "file": "chart_test.json"
+ },
+ {
+  "host": "query1.finance.yahoo.com",
+  "path": "/v8/finance/chart/GONE",
+  "file": "chart_missing.json"
+ }
+]

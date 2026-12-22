@@ -1,0 +1,45 @@
+# Orthogonal offspring M09 (OP_DSP_FILTER_SWAP from strat-trend-carry): qsp_compute ONLY.
+name: qsp-mod-strat-dsp-supersmoother
+
+services:
+  strat-dsp-supersmoother:
+    build:
+      context: ../../..
+      dockerfile: modules/strategies/strat-dsp-supersmoother/Dockerfile
+      args: { QSP_BASE: "qsp-base:${QSP_BASE_TAG:-local}" }
+    image: qsp/strat-dsp-supersmoother:0.1.0
+    container_name: qsp-strat-dsp-supersmoother
+    hostname: strat-dsp-supersmoother
+    user: "10001:10001"
+    environment:
+      QSP_CONTROL_URL: http://control-plane:8000
+      QSP_DATAHUB_URL: http://data-hub:8000
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    networks: [qsp_compute]
+    expose: ["8080"]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.50
+    mem_limit: 512m
+    pids_limit: 128
+    stop_grace_period: 15s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels: { io.qsp.role: module, io.qsp.module_id: strat-dsp-supersmoother, io.qsp.kind: strategy }
+
+networks:
+  qsp_compute:
+    external: true
+    name: qsp_compute

@@ -1,0 +1,52 @@
+{
+  "module_id": "kenneth-french",
+  "kind": "source",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Kenneth R. French Data Library: daily Fama-French five factors and momentum; vintages via Last-Modified, CRSP revisions become revisions.",
+  "capabilities_required": [],
+  "capabilities_provided": [
+    "equities.us.factors"
+  ],
+  "data_modes": [
+    "online"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "refresh": "/v1/refresh"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "512m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-kenneth-french",
+    "networks": [
+      "qsp_ingest",
+      "qsp_egress"
+    ],
+    "containers": [
+      {
+        "name": "qsp-kenneth-french",
+        "role": "main",
+        "networks": [
+          "qsp_ingest",
+          "qsp_egress"
+        ]
+      }
+    ]
+  },
+  "egress": {
+    "allow": [
+      "mba.tuck.dartmouth.edu"
+    ]
+  },
+  "ui": {
+    "label": "Kenneth French",
+    "color": "#00a3a3",
+    "panels": []
+  }
+}

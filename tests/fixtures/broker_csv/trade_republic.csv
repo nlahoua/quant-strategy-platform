@@ -1,0 +1,5 @@
+name;isin;symbol;value_eur;unrealized_return_pct;currency;sector;region
+All-World Equity IMI ETF;IE00BK5BQT80;VWCE.DE;2.600,00;14,5;USD;Multi-Sector;Global
+Apple Inc.;US0378331005;AAPL;650,00;28,0;USD;Information Technology;North America
+SAP SE;DE0007164600;SAP.DE;420,00;31,0;EUR;Information Technology;Europe
+Suspended Equity Alpha;XX0000000101;LOCKED_ALPHA;0,00;-100,0;EUR;Other;Europe

@@ -1,0 +1,237 @@
+{
+  "milestone": "M8.5",
+  "gate": "G13",
+  "checks": [
+    {
+      "check": "bundle main gzip 215282 B < 266240 B",
+      "ok": true,
+      "detail": 215282
+    },
+    {
+      "check": "bundle layout.worker gzip 450160 B < 614400 B",
+      "ok": true,
+      "detail": 450160
+    },
+    {
+      "check": "bundle stage3d gzip 2714 B < 15360 B",
+      "ok": true,
+      "detail": 2714
+    },
+    {
+      "check": "bundle overview chunk emitted (code-split)",
+      "ok": true,
+      "detail": 7013
+    },
+    {
+      "check": "static honesty: zero Math.random/mock/lorem in overview.tsx & stage3d.ts",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "Privacy Invariant 13: zero user_real_portfolio in dist/",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "GET / returns 200 HTML",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "viewer GET /compare/summary 200 with >= 5 strategies",
+      "ok": true,
+      "detail": 8
+    },
+    {
+      "check": "viewer GET /compare/validation 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "viewer GET /health/data 200 with all ledgers intact",
+      "ok": true,
+      "detail": {
+        "allocator": true,
+        "portfolio-optimizer": true,
+        "rnd-alpha-lab": true,
+        "strat-cluster-momentum": true,
+        "strat-dsp-kalman": true,
+        "strat-garch-breakout": true,
+        "strat-garch-intraday": true,
+        "strat-rnd-72920b": true,
+        "strat-sentiment": true,
+        "strat-trend-carry": true
+      }
+    },
+    {
+      "check": "allocator evaluation has non-empty last_weights & last_risk_contributions (sum ~ 1)",
+      "ok": true,
+      "detail": {
+        "rc_sum": 1.0,
+        "n": 6
+      }
+    },
+    {
+      "check": "topology 200 with 0 probe violations & 0 shadow containers",
+      "ok": true,
+      "detail": {
+        "modules": 11,
+        "zone_mismatches": 0,
+        "probe_violations": 0,
+        "conformance_failures": 0,
+        "shadow_containers": 0
+      }
+    },
+    {
+      "check": "universe-selector /v1/analyze 200 on demo_main",
+      "ok": true,
+      "detail": "demo_main"
+    },
+    {
+      "check": "GET /overview/regime without as_of -> 400",
+      "ok": true,
+      "detail": 400
+    },
+    {
+      "check": "GET /overview/regime?as_of=now 200 with finite us_rf & vol regime",
+      "ok": true,
+      "detail": {
+        "us_rf": {
+          "series": "DTB3",
+          "value": 0.03561293974417843,
+          "event_time": "2026-11-30T00:00:00+00:00"
+        },
+        "eu_rf": {
+          "series": "ESTR",
+          "value": 0.023890862057073775,
+          "event_time": "2026-11-30T00:00:00+00:00"
+        },
+        "vol": {
+          "symbol": "SIMBTC",
+          "vol_20d_ann": 1.3552326161997004,
+          "vol_252d_ann": 0.9411228643037344,
+          "ratio": 1.4400166732771225,
+          "regime": "stressed",
+          "calendar": 365
+        },
+        "funding": {
+          "window_days": 21,
+          "mean_rate": -5.874514231307506e-06,
+          "annualized": -0.0064325930832817195,
+          "crowding": "neutral",
+          "n": 8
+        }
+      }
+    },
+    {
+      "check": "viewer /portfolio/meta defaults to demo_main with zero user_* IDs",
+      "ok": true,
+      "detail": {
+        "portfolio_id": "demo_main",
+        "available": [
+          "demo_main"
+        ]
+      }
+    },
+    {
+      "check": "viewer /portfolio/meta?portfolio_id=user_private_probe -> 403",
+      "ok": true,
+      "detail": 403
+    },
+    {
+      "check": "compare/summary idle p95 161.4 ms < 200 ms",
+      "ok": true,
+      "detail": "p50=123.4ms p95=161.4ms"
+    },
+    {
+      "check": "viewer POST /pipeline/run -> 401",
+      "ok": true,
+      "detail": 401
+    },
+    {
+      "check": "admin POST /pipeline/run allocator -> 202 -> succeeded",
+      "ok": true,
+      "detail": {
+        "pipe_id": "2addb377c42c",
+        "status": "succeeded"
+      }
+    }
+  ],
+  "bundles_gzip_bytes": {
+    "index": 215282,
+    "layout_worker": 450160,
+    "stage3d": 2714,
+    "overview": 7013
+  },
+  "allocator": {
+    "sharpe": 0.8224051762569474,
+    "dsr": 0.9943957846673656,
+    "sharpe_delta_vs_1n": -0.526665019563344,
+    "last_weights": {
+      "strat-cluster-momentum": 0.15490608805126554,
+      "strat-dsp-kalman": 0.2309162596598506,
+      "strat-garch-breakout": 0.07704860807594498,
+      "strat-garch-intraday": 0.0,
+      "strat-sentiment": 0.3237153246254406,
+      "strat-trend-carry": 0.2134137195874982
+    },
+    "last_risk_contributions": {
+      "strat-cluster-momentum": 0.19999999998177798,
+      "strat-dsp-kalman": 0.20000000004896765,
+      "strat-garch-breakout": 0.1999999999239772,
+      "strat-garch-intraday": 0.0,
+      "strat-sentiment": 0.19999999992474246,
+      "strat-trend-carry": 0.20000000012053462
+    },
+    "rc_sum": 0.9999999999999999
+  },
+  "regime_pulse": {
+    "as_of": "2026-12-20T23:14:11.066258Z",
+    "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c",
+    "us_rf": {
+      "series": "DTB3",
+      "value": 0.03561293974417843,
+      "event_time": "2026-11-30T00:00:00+00:00"
+    },
+    "eu_rf": {
+      "series": "ESTR",
+      "value": 0.023890862057073775,
+      "event_time": "2026-11-30T00:00:00+00:00"
+    },
+    "funding": {
+      "window_days": 21,
+      "mean_rate": -5.874514231307506e-06,
+      "annualized": -0.0064325930832817195,
+      "crowding": "neutral",
+      "n": 8
+    },
+    "vol": {
+      "symbol": "SIMBTC",
+      "vol_20d_ann": 1.3552326161997004,
+      "vol_252d_ann": 0.9411228643037344,
+      "ratio": 1.4400166732771225,
+      "regime": "stressed",
+      "calendar": 365
+    },
+    "dsp": {
+      "symbol": "SIMBTC",
+      "spectral_entropy": 0.9380429448580857,
+      "spectral_snr_db": -3.604986063879979,
+      "spectrum_regime": "noisy",
+      "cusum_pos": 0.0,
+      "cusum_neg": 0.0,
+      "cusum_recent_alarms_20d": 2,
+      "kalman_velocity_z": -0.3513147326538052
+    }
+  },
+  "compare_summary_latency_ms": {
+    "p50": 123.4,
+    "p95": 161.4,
+    "n": 20
+  },
+  "summary": {
+    "passed": 20,
+    "total": 20,
+    "all_passed": true
+  }
+}

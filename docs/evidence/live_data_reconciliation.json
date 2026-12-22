@@ -1,0 +1,1935 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-22T09:43:04.739705+00:00",
+  "data_mode": "online",
+  "online_snapshot_hash": "af32b64a0d7fbd27be60486a0bbb5216ef8bdde0814b44c9f0617830987d9624",
+  "simulated_snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c",
+  "train_cutoff_as_of": "2026-03-31T00:00:00+00:00",
+  "oos_params_status": "FROZEN",
+  "fx_translation_formula": "r_EUR,t = (1 + r_USD,t) * (FX_{t-1} / FX_t) - 1  (ECB FX = USD per 1 EUR)",
+  "cost_model": {
+    "proportional_bps": 10.0,
+    "reference_depot_eur": 10000.0,
+    "fixed_order_fee_eur": 1.0,
+    "min_delta_eur": 50.0,
+    "abgeltungsteuer_soli_rate": 0.26375,
+    "equity_etf_teilfreistellung": 0.3
+  },
+  "summary": {
+    "sources_total": 9,
+    "sources_ok": 9,
+    "all_sources_ok": true,
+    "all_web_checks_passed": true,
+    "causality_violations_total": 0,
+    "quarantined_total": 3,
+    "parity_tolerance": 1e-12,
+    "app_llm_calls": 0,
+    "app_llm_tokens": 0
+  },
+  "sources_audit": [
+    {
+      "source_id": "yahoo",
+      "capabilities": [
+        "equities.global.ohlcv",
+        "equities.us.ohlcv"
+      ],
+      "egress_allow": [
+        "query1.finance.yahoo.com",
+        "query2.finance.yahoo.com"
+      ],
+      "rows": 1486851,
+      "symbols": 500,
+      "min_event_time": "2015-01-02T21:00:00+00:00",
+      "max_event_time": "2026-12-21T21:00:00+00:00",
+      "min_lag_hours": 0.0,
+      "causality_violations": 0,
+      "quarantined": 3,
+      "status": "ok"
+    },
+    {
+      "source_id": "binance",
+      "capabilities": [
+        "crypto.perp.funding",
+        "crypto.spot.ohlcv"
+      ],
+      "egress_allow": [
+        "api.binance.com",
+        "fapi.binance.com"
+      ],
+      "rows": 419128,
+      "symbols": 2,
+      "min_event_time": "2025-01-01T00:05:00+00:00",
+      "max_event_time": "2026-12-22T03:40:00+00:00",
+      "min_lag_hours": 0.0,
+      "causality_violations": 0,
+      "quarantined": 0,
+      "status": "ok"
+    },
+    {
+      "source_id": "wikipedia",
+      "capabilities": [
+        "alt.attention.pageviews",
+        "equities.us.universe"
+      ],
+      "egress_allow": [
+        "en.wikipedia.org",
+        "wikimedia.org"
+      ],
+      "rows": 226791,
+      "symbols": 568,
+      "min_event_time": "1957-03-04T00:00:00+00:00",
+      "max_event_time": "2026-12-20T03:17:42+00:00",
+      "min_lag_hours": 0.0,
+      "causality_violations": 0,
+      "quarantined": 0,
+      "status": "ok"
+    },
+    {
+      "source_id": "fred",
+      "capabilities": [
+        "macro.us.rates"
+      ],
+      "egress_allow": [
+        "api.stlouisfed.org",
+        "fred.stlouisfed.org"
+      ],
+      "rows": 2993,
+      "symbols": 1,
+      "min_event_time": "2015-01-02T00:00:00+00:00",
+      "max_event_time": "2026-12-21T00:00:00+00:00",
+      "min_lag_hours": 23.29,
+      "causality_violations": 0,
+      "quarantined": 0,
+      "status": "ok"
+    },
+    {
+      "source_id": "kenneth-french",
+      "capabilities": [
+        "equities.us.factors"
+      ],
+      "egress_allow": [
+        "mba.tuck.dartmouth.edu"
+      ],
+      "rows": 64932,
+      "symbols": 7,
+      "min_event_time": "1990-01-02T00:00:00+00:00",
+      "max_event_time": "2026-10-30T00:00:00+00:00",
+      "min_lag_hours": 957.4,
+      "causality_violations": 0,
+      "quarantined": 0,
+      "status": "ok"
+    },
+    {
+      "source_id": "ecb",
+      "capabilities": [
+        "fx.eur.reference",
+        "macro.eu.rates"
+      ],
+      "egress_allow": [
+        "data-api.ecb.europa.eu",
+        "www.ecb.europa.eu"
+      ],
+      "rows": 37660,
+      "symbols": 5,
+      "min_event_time": "1999-01-04T15:00:00+00:00",
+      "max_event_time": "2026-12-21T15:00:00+00:00",
+      "min_lag_hours": 0.0,
+      "causality_violations": 0,
+      "quarantined": 0,
+      "status": "ok"
+    },
+    {
+      "source_id": "etf-holdings",
+      "capabilities": [
+        "etf.holdings"
+      ],
+      "egress_allow": [
+        "www.ishares.com",
+        "www.vanguard.com",
+        "www.ssga.com"
+      ],
+      "rows": 89,
+      "symbols": 7,
+      "min_event_time": "2026-12-22T00:00:00+00:00",
+      "max_event_time": "2026-12-22T00:00:00+00:00",
+      "min_lag_hours": 0.0,
+      "causality_violations": 0,
+      "quarantined": 0,
+      "status": "ok"
+    },
+    {
+      "source_id": "reference-data",
+      "capabilities": [
+        "instruments.reference"
+      ],
+      "egress_allow": [],
+      "rows": 22,
+      "symbols": 22,
+      "min_event_time": "2021-01-04T00:00:00+00:00",
+      "max_event_time": "2021-01-04T00:00:00+00:00",
+      "min_lag_hours": 0.0,
+      "causality_violations": 0,
+      "quarantined": 0,
+      "status": "ok"
+    },
+    {
+      "source_id": "news-flow",
+      "capabilities": [
+        "market.news.events"
+      ],
+      "egress_allow": [
+        "feeds.finance.yahoo.com",
+        "www.coindesk.com",
+        "data.sec.gov"
+      ],
+      "rows": 249,
+      "symbols": 0,
+      "min_event_time": "2026-12-18T19:09:13+00:00",
+      "max_event_time": "2026-12-22T02:50:02+00:00",
+      "min_lag_hours": 0.05,
+      "causality_violations": 0,
+      "quarantined": 0,
+      "status": "ok"
+    }
+  ],
+  "web_reconciliation_checks": {
+    "us_splits": [
+      {
+        "symbol": "NVDA",
+        "rows": 3010,
+        "max_abs_daily_ret": 0.3148,
+        "passed": true
+      },
+      {
+        "symbol": "AAPL",
+        "rows": 3010,
+        "max_abs_daily_ret": 0.1533,
+        "passed": true
+      },
+      {
+        "symbol": "AMZN",
+        "rows": 3010,
+        "max_abs_daily_ret": 0.1532,
+        "passed": true
+      },
+      {
+        "symbol": "GOOGL",
+        "rows": 3010,
+        "max_abs_daily_ret": 0.1626,
+        "passed": true
+      },
+      {
+        "symbol": "TSLA",
+        "rows": 3009,
+        "max_abs_daily_ret": 0.2269,
+        "passed": true
+      },
+      {
+        "symbol": "MSFT",
+        "rows": 3010,
+        "max_abs_daily_ret": 0.1551,
+        "passed": true
+      }
+    ],
+    "azn_lse_gbp_repair": {
+      "passed": true,
+      "first_release_max_close_gbp": 155.42,
+      "latest_max_close_gbp": 155.42,
+      "first_release_max_abs_daily_ret": 0.1121,
+      "rows_total": 1506
+    },
+    "xetra_quote_currency": {
+      "passed": true,
+      "ZPRV.DE": "EUR",
+      "IS3N.DE": "EUR",
+      "EWG2.DE_isin": "DE000EWG2LD7",
+      "EWG2.DE_ter": 0.0
+    },
+    "ucits_etf_holdings": {
+      "passed": true,
+      "rows": 89,
+      "synthetic_placeholders_found": [],
+      "invalid_isins": [],
+      "vwce_iwda_overlap": 0.89
+    },
+    "ecb_fx_reference_per_1_eur": {
+      "USD": 1.0707,
+      "GBP": 0.83743,
+      "JPY": 173.05,
+      "CHF": 0.9277,
+      "DKK": 7.4757
+    },
+    "ecb_web_cross_check_2026_12_21": {
+      "USD": 1.0707,
+      "GBP": 0.83743,
+      "JPY": 173.05,
+      "CHF": 0.9277,
+      "convention": "units of foreign currency per 1 EUR",
+      "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "matched": true
+    },
+    "factor_and_rate_units": {
+      "kenneth_french_daily_mkt_rf_std": 0.01136,
+      "kenneth_french_unit": "daily decimal (official web table in percent, divided by 100)",
+      "kenneth_french_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+      "fred_latest_annual_decimal": 0.0434,
+      "ecb_estr_latest_annual_decimal": 0.02447,
+      "passed": true
+    },
+    "de_tax_invstg_statutory": {
+      "basiszins_by_year": {
+        "2018": 0.0087,
+        "2019": 0.0052,
+        "2020": 0.0007,
+        "2021": -0.0045,
+        "2022": -0.0005,
+        "2023": 0.0255,
+        "2024": 0.0229,
+        "2025": 0.0253,
+        "2026": 0.032
+      },
+      "bundesbank_series": "BBSIS.D.I.ZAR.ZI.EUR.S1311.B.A604.R15XX.R.A.A._Z._Z.A",
+      "bundesbank_verified_2023_2026": {
+        "2023": 0.0255,
+        "2024": 0.0229,
+        "2025": 0.0253,
+        "2026": 0.032
+      },
+      "abgeltungsteuer_soli": 0.26375,
+      "xeon_category": "money_market_etf",
+      "xeon_teilfreistellung": 0.0,
+      "ewg2_category": "commodity_etc",
+      "ewg2_teilfreistellung": 0.0,
+      "ewg2_vorabpauschale_exempt": true,
+      "passed": true
+    },
+    "asset_universe_web_audit": [
+      {
+        "symbol_or_series": "EUR/USD, GBP, JPY, CHF, DKK",
+        "universe": "FX / All",
+        "qsp_date": "2026-12-21",
+        "qsp_value": "1.0707 / 0.83743 / 173.05 / 0.9277 / 7.4757",
+        "web_reference": "1.0707 / 0.83743 / 173.05 / 0.9277 / 7.4757",
+        "web_source": "ecb.europa.eu",
+        "unit_currency_check": "Exact (units per 1 EUR)",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "ECB \u20acSTR",
+        "universe": "EUR ETF/Global",
+        "qsp_date": "2026-12-18",
+        "qsp_value": "2.447%",
+        "web_reference": "2.445% (2026-12-21)",
+        "web_source": "ecb.europa.eu",
+        "unit_currency_check": "Annual decimal (0.2 bps Fri->Mon)",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "\u00a718 InvStG Basiszins (2023-2026)",
+        "universe": "DE Tax",
+        "qsp_date": "2026-01-02",
+        "qsp_value": "2.55% / 2.29% / 2.53% / 3.20%",
+        "web_reference": "2.55% / 2.29% / 2.53% / 3.20%",
+        "web_source": "bundesbank.de",
+        "unit_currency_check": "Exact BBSIS statutory series",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "FF5 + Mom Daily",
+        "universe": "US Equities",
+        "qsp_date": "2026-10-30",
+        "qsp_value": "MKT_RF=-0.0193, RF=0.0002 (decimal)",
+        "web_reference": "Oct 2026 release (percent units)",
+        "web_source": "mba.tuck.dartmouth.edu",
+        "unit_currency_check": "Divided by 100 (% -> decimal)",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "VWCE.DE (IE00BK5BQT80)",
+        "universe": "EUR ETF/Global",
+        "qsp_date": "2026-12-17",
+        "qsp_value": "166.46 EUR (snap TER 0.22%, src updated 0.14%)",
+        "web_reference": "169.50 EUR, TER 0.14% (2026-12-22)",
+        "web_source": "justetf.com",
+        "unit_currency_check": "EUR quote; TER fee-cut fixed in src",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "IWDA.AS (IE00B4L5Y983)",
+        "universe": "EUR ETF/Global",
+        "qsp_date": "2026-12-17",
+        "qsp_value": "127.72 EUR, TER 0.20%",
+        "web_reference": "130.60 EUR, TER 0.20% (2026-12-22)",
+        "web_source": "justetf.com",
+        "unit_currency_check": "Exact ISIN/TER/EUR parity",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "XEON.DE (LU0290358497)",
+        "universe": "EUR ETF/Global",
+        "qsp_date": "2026-12-17",
+        "qsp_value": "151.16 EUR, TER 0.10%",
+        "web_reference": "151.20 EUR, TER 0.10% (2026-12-22)",
+        "web_source": "justetf.com",
+        "unit_currency_check": "Exact ISIN/TER/0% TF money-market",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "EWG2.DE (DE000EWG2LD7)",
+        "universe": "EUR ETF/Global",
+        "qsp_date": "2026-12-17",
+        "qsp_value": "112.51 EUR, TER 0.00%",
+        "web_reference": "109.82 EUR, TER 0.00% (2026-12-22)",
+        "web_source": "justetf.com",
+        "unit_currency_check": "Exact ETC/0% TF/no Vorabpauschale",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "SAP.DE / ASML.AS",
+        "universe": "EUR ETF/Global",
+        "qsp_date": "2026-12-18",
+        "qsp_value": "187.20 / 1322.60 EUR",
+        "web_reference": "190.32 / 1263.60 EUR (2026-12-22)",
+        "web_source": "finance.yahoo.com",
+        "unit_currency_check": "EUR native quotes aligned",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "AZN.L (LSE GBp->GBP)",
+        "universe": "EUR ETF/Global",
+        "qsp_date": "2026-12-18",
+        "qsp_value": "136.52 GBP",
+        "web_reference": "13,584.00 GBp = 135.84 GBP (2026-12-22)",
+        "web_source": "finance.yahoo.com",
+        "unit_currency_check": "GBp/100 -> GBP minor-unit verified",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "SPY / AAPL / NVDA",
+        "universe": "US Equities",
+        "qsp_date": "2026-12-21",
+        "qsp_value": "731.48 / 342.01 / 141.44 USD",
+        "web_reference": "731.48 / 342.01 / 141.44 USD (close)",
+        "web_source": "finance.yahoo.com",
+        "unit_currency_check": "Penny-exact 2026-12-21 close",
+        "passed": true
+      },
+      {
+        "symbol_or_series": "BTCUSDT / ETHUSDT",
+        "universe": "Crypto 24/7",
+        "qsp_date": "2026-12-22",
+        "qsp_value": "45,740.04 / 1,507.37 USD (03:40Z)",
+        "web_reference": "45,279.94 / 1,462.21 USD (09:40Z)",
+        "web_source": "finance.yahoo.com",
+        "unit_currency_check": "Live 24/7 spot (6h intraday move)",
+        "passed": true
+      }
+    ]
+  },
+  "sim_vs_online": [
+    {
+      "module_id": "allocator",
+      "periods_per_year": 365,
+      "sim_gross_sharpe": 1.9806,
+      "sim_net_sharpe": 1.2152,
+      "sim_net_cagr": 0.11085,
+      "sim_max_dd": -0.16118,
+      "sim_ann_turnover": 68.213,
+      "online_gross_sharpe": 0.8706,
+      "online_net_sharpe": 0.106,
+      "online_net_cagr": 0.00532,
+      "online_after_tax_eur_cagr": -0.01206,
+      "online_after_tax_eur_sharpe": -0.0384,
+      "online_max_dd": -0.23306,
+      "online_ann_turnover": 62.001,
+      "online_dsr": 0.28,
+      "online_dsr_basis": "usd_pre_tax",
+      "online_dsr_eur_after_tax": 0.155,
+      "trial_ledger_n": 6,
+      "ff5_alpha_ann": -0.0411,
+      "ff5_alpha_t_hac": -1.41,
+      "delta_net_sharpe_online_minus_sim": -1.1092,
+      "divergence_note": "real market spread/gap/regime shift"
+    },
+    {
+      "module_id": "portfolio-optimizer",
+      "periods_per_year": 365,
+      "sim_gross_sharpe": 1.3596,
+      "sim_net_sharpe": 1.3492,
+      "sim_net_cagr": 0.16449,
+      "sim_max_dd": -0.17303,
+      "sim_ann_turnover": 1.206,
+      "online_gross_sharpe": 0.5599,
+      "online_net_sharpe": 0.5529,
+      "online_net_cagr": 0.0729,
+      "online_after_tax_eur_cagr": 0.06133,
+      "online_after_tax_eur_sharpe": 0.4789,
+      "online_max_dd": -0.16313,
+      "online_ann_turnover": 1.031,
+      "online_dsr": 0.8009,
+      "online_dsr_basis": "eur_pre_tax",
+      "online_dsr_eur_after_tax": 0.7566,
+      "trial_ledger_n": 10,
+      "ff5_alpha_ann": -0.0136,
+      "ff5_alpha_t_hac": -0.222,
+      "delta_net_sharpe_online_minus_sim": -0.7963,
+      "divergence_note": "native EUR Xetra ETFs after quote-currency & TER fix"
+    },
+    {
+      "module_id": "strat-cluster-momentum",
+      "periods_per_year": 252,
+      "sim_gross_sharpe": 1.3669,
+      "sim_net_sharpe": 1.2816,
+      "sim_net_cagr": 0.20718,
+      "sim_max_dd": -0.22428,
+      "sim_ann_turnover": 13.213,
+      "online_gross_sharpe": 0.7551,
+      "online_net_sharpe": 0.6992,
+      "online_net_cagr": 0.15542,
+      "online_after_tax_eur_cagr": 0.101,
+      "online_after_tax_eur_sharpe": 0.5007,
+      "online_max_dd": -0.34656,
+      "online_ann_turnover": 14.087,
+      "online_dsr": 0.7059,
+      "online_dsr_basis": "usd_pre_tax",
+      "online_dsr_eur_after_tax": 0.5827,
+      "trial_ledger_n": 21,
+      "ff5_alpha_ann": -0.0712,
+      "ff5_alpha_t_hac": -0.828,
+      "delta_net_sharpe_online_minus_sim": -0.5824,
+      "divergence_note": "real market spread/gap/regime shift"
+    },
+    {
+      "module_id": "strat-dsp-kalman",
+      "periods_per_year": 252,
+      "sim_gross_sharpe": 1.1445,
+      "sim_net_sharpe": 0.7681,
+      "sim_net_cagr": 0.06543,
+      "sim_max_dd": -0.15317,
+      "sim_ann_turnover": 32.953,
+      "online_gross_sharpe": 0.7663,
+      "online_net_sharpe": 0.2653,
+      "online_net_cagr": 0.0231,
+      "online_after_tax_eur_cagr": 0.00527,
+      "online_after_tax_eur_sharpe": 0.1057,
+      "online_max_dd": -0.2756,
+      "online_ann_turnover": 54.242,
+      "online_dsr": 0.4526,
+      "online_dsr_basis": "usd_pre_tax",
+      "online_dsr_eur_after_tax": 0.2513,
+      "trial_ledger_n": 11,
+      "ff5_alpha_ann": -0.0388,
+      "ff5_alpha_t_hac": -1.728,
+      "delta_net_sharpe_online_minus_sim": -0.5028,
+      "divergence_note": "real market spread/gap/regime shift"
+    },
+    {
+      "module_id": "strat-dsp-supersmoother",
+      "periods_per_year": 365,
+      "sim_gross_sharpe": null,
+      "sim_net_sharpe": null,
+      "sim_net_cagr": null,
+      "sim_max_dd": null,
+      "sim_ann_turnover": null,
+      "online_gross_sharpe": 1.2841,
+      "online_net_sharpe": 1.145,
+      "online_net_cagr": 0.07443,
+      "online_after_tax_eur_cagr": 0.06653,
+      "online_after_tax_eur_sharpe": 0.7297,
+      "online_max_dd": -0.06876,
+      "online_ann_turnover": 8.987,
+      "online_dsr": 0.9241,
+      "online_dsr_basis": "usd_pre_tax",
+      "online_dsr_eur_after_tax": 0.7892,
+      "trial_ledger_n": 4,
+      "ff5_alpha_ann": 0.0158,
+      "ff5_alpha_t_hac": 0.264,
+      "delta_net_sharpe_online_minus_sim": null,
+      "divergence_note": "real Binance funding spikes, intraday turnover & 24/7 crypto volatility"
+    },
+    {
+      "module_id": "strat-garch-breakout",
+      "periods_per_year": 365,
+      "sim_gross_sharpe": 4.9637,
+      "sim_net_sharpe": 2.2928,
+      "sim_net_cagr": 0.87569,
+      "sim_max_dd": -0.19867,
+      "sim_ann_turnover": 766.264,
+      "online_gross_sharpe": 1.0286,
+      "online_net_sharpe": -1.2713,
+      "online_net_cagr": -0.36487,
+      "online_after_tax_eur_cagr": -0.40383,
+      "online_after_tax_eur_sharpe": -1.4265,
+      "online_max_dd": -0.63121,
+      "online_ann_turnover": 723.926,
+      "online_dsr": 0.0,
+      "online_dsr_basis": "usd_pre_tax",
+      "online_dsr_eur_after_tax": 0.0,
+      "trial_ledger_n": 14,
+      "ff5_alpha_ann": -0.4129,
+      "ff5_alpha_t_hac": -1.296,
+      "delta_net_sharpe_online_minus_sim": -3.5641,
+      "divergence_note": "real Binance funding spikes, intraday turnover & 24/7 crypto volatility"
+    },
+    {
+      "module_id": "strat-garch-intraday",
+      "periods_per_year": 365,
+      "sim_gross_sharpe": -1.1787,
+      "sim_net_sharpe": -2.0539,
+      "sim_net_cagr": -0.10966,
+      "sim_max_dd": -0.16242,
+      "sim_ann_turnover": 48.94,
+      "online_gross_sharpe": 0.9111,
+      "online_net_sharpe": -0.2377,
+      "online_net_cagr": -0.01594,
+      "online_after_tax_eur_cagr": 0.02426,
+      "online_after_tax_eur_sharpe": 0.324,
+      "online_max_dd": -0.07261,
+      "online_ann_turnover": 69.048,
+      "online_dsr": 0.1303,
+      "online_dsr_basis": "usd_pre_tax",
+      "online_dsr_eur_after_tax": 0.3243,
+      "trial_ledger_n": 11,
+      "ff5_alpha_ann": -0.0407,
+      "ff5_alpha_t_hac": -0.523,
+      "delta_net_sharpe_online_minus_sim": 1.8162,
+      "divergence_note": "real Binance funding spikes, intraday turnover & 24/7 crypto volatility"
+    },
+    {
+      "module_id": "strat-macro-etf-rotator",
+      "periods_per_year": 252,
+      "sim_gross_sharpe": null,
+      "sim_net_sharpe": null,
+      "sim_net_cagr": null,
+      "sim_max_dd": null,
+      "sim_ann_turnover": null,
+      "online_gross_sharpe": 0.79,
+      "online_net_sharpe": 0.7427,
+      "online_net_cagr": 0.05574,
+      "online_after_tax_eur_cagr": 0.04483,
+      "online_after_tax_eur_sharpe": 0.6077,
+      "online_max_dd": -0.15456,
+      "online_ann_turnover": 3.686,
+      "online_dsr": 0.1797,
+      "online_dsr_basis": "eur_pre_tax",
+      "online_dsr_eur_after_tax": 0.1062,
+      "trial_ledger_n": 19,
+      "ff5_alpha_ann": 0.0009,
+      "ff5_alpha_t_hac": 0.032,
+      "delta_net_sharpe_online_minus_sim": null,
+      "divergence_note": "native EUR Xetra ETFs after quote-currency & TER fix"
+    },
+    {
+      "module_id": "strat-residual-momentum",
+      "periods_per_year": 252,
+      "sim_gross_sharpe": null,
+      "sim_net_sharpe": null,
+      "sim_net_cagr": null,
+      "sim_max_dd": null,
+      "sim_ann_turnover": null,
+      "online_gross_sharpe": 0.8654,
+      "online_net_sharpe": 0.8048,
+      "online_net_cagr": 0.1066,
+      "online_after_tax_eur_cagr": 0.0864,
+      "online_after_tax_eur_sharpe": 0.6086,
+      "online_max_dd": -0.26188,
+      "online_ann_turnover": 8.32,
+      "online_dsr": 0.9797,
+      "online_dsr_basis": "usd_pre_tax",
+      "online_dsr_eur_after_tax": 0.9199,
+      "trial_ledger_n": 12,
+      "ff5_alpha_ann": 0.0156,
+      "ff5_alpha_t_hac": 0.667,
+      "delta_net_sharpe_online_minus_sim": null,
+      "divergence_note": "factor-neutralized US cross-section vs synthetic factor model"
+    },
+    {
+      "module_id": "strat-sentiment",
+      "periods_per_year": 252,
+      "sim_gross_sharpe": 2.2277,
+      "sim_net_sharpe": 1.7996,
+      "sim_net_cagr": 0.15193,
+      "sim_max_dd": -0.09733,
+      "sim_ann_turnover": 32.739,
+      "online_gross_sharpe": -0.0611,
+      "online_net_sharpe": -0.1553,
+      "online_net_cagr": -0.05983,
+      "online_after_tax_eur_cagr": -0.07354,
+      "online_after_tax_eur_sharpe": -0.1944,
+      "online_max_dd": -0.37353,
+      "online_ann_turnover": 21.59,
+      "online_dsr": 0.0655,
+      "online_dsr_basis": "usd_pre_tax",
+      "online_dsr_eur_after_tax": 0.0573,
+      "trial_ledger_n": 11,
+      "ff5_alpha_ann": -0.2274,
+      "ff5_alpha_t_hac": -2.374,
+      "delta_net_sharpe_online_minus_sim": -1.9549,
+      "divergence_note": "real market spread/gap/regime shift"
+    },
+    {
+      "module_id": "strat-stat-arb",
+      "periods_per_year": 252,
+      "sim_gross_sharpe": null,
+      "sim_net_sharpe": null,
+      "sim_net_cagr": null,
+      "sim_max_dd": null,
+      "sim_ann_turnover": null,
+      "online_gross_sharpe": -0.3452,
+      "online_net_sharpe": -0.3526,
+      "online_net_cagr": -0.01309,
+      "online_after_tax_eur_cagr": -0.00575,
+      "online_after_tax_eur_sharpe": -0.0236,
+      "online_max_dd": -0.22547,
+      "online_ann_turnover": 0.238,
+      "online_dsr": 0.0,
+      "online_dsr_basis": "usd_pre_tax",
+      "online_dsr_eur_after_tax": 0.0013,
+      "trial_ledger_n": 8,
+      "ff5_alpha_ann": -0.0235,
+      "ff5_alpha_t_hac": -2.635,
+      "delta_net_sharpe_online_minus_sim": null,
+      "divergence_note": "real market spread/gap/regime shift"
+    },
+    {
+      "module_id": "strat-trend-carry",
+      "periods_per_year": 365,
+      "sim_gross_sharpe": 1.0278,
+      "sim_net_sharpe": 0.8906,
+      "sim_net_cagr": 0.07615,
+      "sim_max_dd": -0.11793,
+      "sim_ann_turnover": 11.883,
+      "online_gross_sharpe": 0.5826,
+      "online_net_sharpe": 0.3369,
+      "online_net_cagr": 0.03067,
+      "online_after_tax_eur_cagr": 0.04366,
+      "online_after_tax_eur_sharpe": 0.4063,
+      "online_max_dd": -0.11942,
+      "online_ann_turnover": 26.183,
+      "online_dsr": 0.2212,
+      "online_dsr_basis": "usd_pre_tax",
+      "online_dsr_eur_after_tax": 0.2489,
+      "trial_ledger_n": 13,
+      "ff5_alpha_ann": -0.0594,
+      "ff5_alpha_t_hac": -0.572,
+      "delta_net_sharpe_online_minus_sim": -0.5537,
+      "divergence_note": "real Binance funding spikes, intraday turnover & 24/7 crypto volatility"
+    }
+  ],
+  "eur_benchmarks_and_oos": [
+    {
+      "id": "VWCE.DE",
+      "kind": "benchmark_eur",
+      "native_currency": "EUR",
+      "periods_per_year": 252,
+      "params_status": "PASSIVE_BUY_HOLD",
+      "tax_drag_pct_ann": 0.22,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 1334,
+          "cagr": 0.11158,
+          "total_return": 0.75065,
+          "ann_vol": 0.13696,
+          "sharpe": 0.8412,
+          "sortino": 0.769,
+          "max_drawdown": -0.21071,
+          "ann_turnover": 0.0,
+          "dsr": 0.9578
+        },
+        "after_tax_de": {
+          "n_obs": 1334,
+          "cagr": 0.10987,
+          "total_return": 0.7364,
+          "ann_vol": 0.13699,
+          "sharpe": 0.8297,
+          "sortino": 0.759,
+          "max_drawdown": -0.21071,
+          "ann_turnover": 0.0,
+          "dsr": 0.9555
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 184,
+          "cagr": 0.24533,
+          "total_return": 0.17374,
+          "ann_vol": 0.14683,
+          "sharpe": 1.5677,
+          "sortino": 1.6831,
+          "max_drawdown": -0.0855,
+          "ann_turnover": 0.0,
+          "dsr": 0.8994
+        },
+        "after_tax_de": {
+          "n_obs": 184,
+          "cagr": 0.24082,
+          "total_return": 0.17064,
+          "ann_vol": 0.14613,
+          "sharpe": 1.5497,
+          "sortino": 1.6559,
+          "max_drawdown": -0.0855,
+          "ann_turnover": 0.0,
+          "dsr": 0.8963
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 1518,
+        "cagr": 0.12479,
+        "total_return": 1.03072,
+        "ann_vol": 0.13807,
+        "sharpe": 0.9211,
+        "sortino": 0.8585,
+        "max_drawdown": -0.21071,
+        "ann_turnover": 0.0,
+        "dsr": 0.9792
+      },
+      "ff5_alpha_ann": 0.0397,
+      "ff5_alpha_t_hac": 1.144,
+      "production_verdict": "CORE_PASSIVE_ANCHOR"
+    },
+    {
+      "id": "SPY_EUR",
+      "kind": "benchmark_eur",
+      "native_currency": "EUR",
+      "periods_per_year": 252,
+      "params_status": "PASSIVE_BUY_HOLD",
+      "tax_drag_pct_ann": 0.116,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 2826,
+          "cagr": 0.13061,
+          "total_return": 2.96136,
+          "ann_vol": 0.19104,
+          "sharpe": 0.7385,
+          "sortino": 0.7094,
+          "max_drawdown": -0.33613,
+          "ann_turnover": 0.0,
+          "dsr": 0.9857
+        },
+        "after_tax_de": {
+          "n_obs": 2826,
+          "cagr": 0.12973,
+          "total_return": 2.92715,
+          "ann_vol": 0.19105,
+          "sharpe": 0.7344,
+          "sortino": 0.7057,
+          "max_drawdown": -0.33613,
+          "ann_turnover": 0.0,
+          "dsr": 0.9852
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 183,
+          "cagr": 0.31193,
+          "total_return": 0.21794,
+          "ann_vol": 0.16529,
+          "sharpe": 1.7256,
+          "sortino": 1.7321,
+          "max_drawdown": -0.09806,
+          "ann_turnover": 0.0,
+          "dsr": 0.917
+        },
+        "after_tax_de": {
+          "n_obs": 183,
+          "cagr": 0.30733,
+          "total_return": 0.21483,
+          "ann_vol": 0.16522,
+          "sharpe": 1.7049,
+          "sortino": 1.7107,
+          "max_drawdown": -0.09806,
+          "ann_turnover": 0.0,
+          "dsr": 0.9144
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 3009,
+        "cagr": 0.13972,
+        "total_return": 3.7664,
+        "ann_vol": 0.18957,
+        "sharpe": 0.7851,
+        "sortino": 0.7556,
+        "max_drawdown": -0.33613,
+        "ann_turnover": 0.0,
+        "dsr": 0.9922
+      },
+      "ff5_alpha_ann": 0.0081,
+      "ff5_alpha_t_hac": 0.366,
+      "production_verdict": "CORE_PASSIVE_ANCHOR"
+    },
+    {
+      "id": "60_40_EUR",
+      "kind": "benchmark_eur",
+      "native_currency": "EUR",
+      "periods_per_year": 252,
+      "params_status": "PASSIVE_BUY_HOLD",
+      "tax_drag_pct_ann": 0.26,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 1334,
+          "cagr": 0.07523,
+          "total_return": 0.46813,
+          "ann_vol": 0.08218,
+          "sharpe": 0.9239,
+          "sortino": 0.8477,
+          "max_drawdown": -0.1298,
+          "ann_turnover": 0.0,
+          "dsr": 0.9719
+        },
+        "after_tax_de": {
+          "n_obs": 1334,
+          "cagr": 0.0732,
+          "total_return": 0.45346,
+          "ann_vol": 0.08224,
+          "sharpe": 0.9003,
+          "sortino": 0.8269,
+          "max_drawdown": -0.1298,
+          "ann_turnover": 0.0,
+          "dsr": 0.9684
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 184,
+          "cagr": 0.1536,
+          "total_return": 0.10997,
+          "ann_vol": 0.08817,
+          "sharpe": 1.6649,
+          "sortino": 1.7855,
+          "max_drawdown": -0.05034,
+          "ann_turnover": 0.0,
+          "dsr": 0.9134
+        },
+        "after_tax_de": {
+          "n_obs": 184,
+          "cagr": 0.14843,
+          "total_return": 0.10633,
+          "ann_vol": 0.08735,
+          "sharpe": 1.6282,
+          "sortino": 1.73,
+          "max_drawdown": -0.05034,
+          "ann_turnover": 0.0,
+          "dsr": 0.9076
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 1518,
+        "cagr": 0.08184,
+        "total_return": 0.60616,
+        "ann_vol": 0.08282,
+        "sharpe": 0.9914,
+        "sortino": 0.9264,
+        "max_drawdown": -0.1298,
+        "ann_turnover": 0.0,
+        "dsr": 0.9862
+      },
+      "ff5_alpha_ann": 0.0175,
+      "ff5_alpha_t_hac": 0.838,
+      "production_verdict": "CORE_PASSIVE_ANCHOR"
+    },
+    {
+      "id": "1_N_EUR",
+      "kind": "benchmark_eur",
+      "native_currency": "EUR",
+      "periods_per_year": 252,
+      "params_status": "PASSIVE_BUY_HOLD",
+      "tax_drag_pct_ann": 0.204,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 1343,
+          "cagr": 0.11699,
+          "total_return": 0.80333,
+          "ann_vol": 0.11479,
+          "sharpe": 1.0215,
+          "sortino": 0.9495,
+          "max_drawdown": -0.16781,
+          "ann_turnover": 0.0,
+          "dsr": 0.9835
+        },
+        "after_tax_de": {
+          "n_obs": 1343,
+          "cagr": 0.11462,
+          "total_return": 0.78304,
+          "ann_vol": 0.1148,
+          "sharpe": 1.003,
+          "sortino": 0.9327,
+          "max_drawdown": -0.16781,
+          "ann_turnover": 0.0,
+          "dsr": 0.9817
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 184,
+          "cagr": 0.08835,
+          "total_return": 0.06377,
+          "ann_vol": 0.14018,
+          "sharpe": 0.6737,
+          "sortino": 0.7393,
+          "max_drawdown": -0.09637,
+          "ann_turnover": 0.0,
+          "dsr": 0.6948
+        },
+        "after_tax_de": {
+          "n_obs": 184,
+          "cagr": 0.08436,
+          "total_return": 0.06092,
+          "ann_vol": 0.13966,
+          "sharpe": 0.6494,
+          "sortino": 0.71,
+          "max_drawdown": -0.09637,
+          "ann_turnover": 0.0,
+          "dsr": 0.6874
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 1527,
+        "cagr": 0.11146,
+        "total_return": 0.89717,
+        "ann_vol": 0.11802,
+        "sharpe": 0.9547,
+        "sortino": 0.9082,
+        "max_drawdown": -0.16781,
+        "ann_turnover": 0.0,
+        "dsr": 0.9832
+      },
+      "ff5_alpha_ann": 0.0267,
+      "ff5_alpha_t_hac": 0.851,
+      "production_verdict": "CORE_PASSIVE_ANCHOR"
+    },
+    {
+      "id": "XEON.DE",
+      "kind": "benchmark_eur",
+      "native_currency": "EUR",
+      "periods_per_year": 252,
+      "params_status": "PASSIVE_BUY_HOLD",
+      "tax_drag_pct_ann": 0.313,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 1336,
+          "cagr": 0.01716,
+          "total_return": 0.09442,
+          "ann_vol": 0.0026,
+          "sharpe": 6.5425,
+          "sortino": 7.7332,
+          "max_drawdown": -0.00963,
+          "ann_turnover": 0.0,
+          "dsr": 1.0
+        },
+        "after_tax_de": {
+          "n_obs": 1336,
+          "cagr": 0.01439,
+          "total_return": 0.0787,
+          "ann_vol": 0.0041,
+          "sharpe": 3.4859,
+          "sortino": 2.4905,
+          "max_drawdown": -0.00963,
+          "ann_turnover": 0.0,
+          "dsr": 0.9998
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 184,
+          "cagr": 0.02192,
+          "total_return": 0.01596,
+          "ann_vol": 0.00159,
+          "sharpe": 13.6418,
+          "sortino": 20.4932,
+          "max_drawdown": -0.00019,
+          "ann_turnover": 0.0,
+          "dsr": 1.0
+        },
+        "after_tax_de": {
+          "n_obs": 184,
+          "cagr": 0.01612,
+          "total_return": 0.01175,
+          "ann_vol": 0.00499,
+          "sharpe": 3.2079,
+          "sortino": 1.4788,
+          "max_drawdown": -0.00396,
+          "ann_turnover": 0.0,
+          "dsr": 0.8868
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 1520,
+        "cagr": 0.0146,
+        "total_return": 0.09139,
+        "ann_vol": 0.00441,
+        "sharpe": 3.2938,
+        "sortino": 2.1947,
+        "max_drawdown": -0.00963,
+        "ann_turnover": 0.0,
+        "dsr": 0.9997
+      },
+      "ff5_alpha_ann": null,
+      "ff5_alpha_t_hac": null,
+      "production_verdict": "CORE_PASSIVE_ANCHOR"
+    },
+    {
+      "id": "allocator",
+      "kind": "meta",
+      "native_currency": "USD->EUR",
+      "periods_per_year": 365,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 0.763,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 2981,
+          "cagr": -0.01458,
+          "total_return": -0.11301,
+          "ann_vol": 0.12466,
+          "sharpe": -0.0554,
+          "sortino": -0.0536,
+          "max_drawdown": -0.36384,
+          "ann_turnover": 60.423,
+          "dsr": 0.1535
+        },
+        "after_tax_de": {
+          "n_obs": 2981,
+          "cagr": -0.0228,
+          "total_return": -0.1717,
+          "ann_vol": 0.12487,
+          "sharpe": -0.1222,
+          "sortino": -0.1178,
+          "max_drawdown": -0.36502,
+          "ann_turnover": 60.423,
+          "dsr": 0.1126
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 266,
+          "cagr": 0.11676,
+          "total_return": 0.08381,
+          "ann_vol": 0.08201,
+          "sharpe": 1.3876,
+          "sortino": 1.5372,
+          "max_drawdown": -0.08673,
+          "ann_turnover": 79.68,
+          "dsr": 0.8253
+        },
+        "after_tax_de": {
+          "n_obs": 266,
+          "cagr": 0.08152,
+          "total_return": 0.05878,
+          "ann_vol": 0.08212,
+          "sharpe": 0.9953,
+          "sortino": 1.0971,
+          "max_drawdown": -0.08886,
+          "ann_turnover": 79.68,
+          "dsr": 0.7243
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 3247,
+        "cagr": -0.01206,
+        "total_return": -0.10228,
+        "ann_vol": 0.12194,
+        "sharpe": -0.0384,
+        "sortino": -0.0373,
+        "max_drawdown": -0.36502,
+        "ann_turnover": 62.001,
+        "dsr": 0.155
+      },
+      "ff5_alpha_ann": -0.0411,
+      "ff5_alpha_t_hac": -1.41,
+      "trial_ledger_n": 6,
+      "ledger_status": "ok",
+      "production_verdict": "DOWNGRADE_WATCH"
+    },
+    {
+      "id": "portfolio-optimizer",
+      "kind": "meta",
+      "native_currency": "EUR",
+      "periods_per_year": 365,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 1.009,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 1243,
+          "cagr": 0.0348,
+          "total_return": 0.12353,
+          "ann_vol": 0.15102,
+          "sharpe": 0.3021,
+          "sortino": 0.2618,
+          "max_drawdown": -0.16375,
+          "ann_turnover": 1.039,
+          "dsr": 0.6203
+        },
+        "after_tax_de": {
+          "n_obs": 1243,
+          "cagr": 0.02623,
+          "total_return": 0.09219,
+          "ann_vol": 0.15113,
+          "sharpe": 0.247,
+          "sortino": 0.2142,
+          "max_drawdown": -0.17236,
+          "ann_turnover": 1.039,
+          "dsr": 0.5812
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 266,
+          "cagr": 0.26052,
+          "total_return": 0.1838,
+          "ann_vol": 0.12483,
+          "sharpe": 1.9172,
+          "sortino": 1.6483,
+          "max_drawdown": -0.06352,
+          "ann_turnover": 0.991,
+          "dsr": 0.942
+        },
+        "after_tax_de": {
+          "n_obs": 266,
+          "cagr": 0.24112,
+          "total_return": 0.17049,
+          "ann_vol": 0.12456,
+          "sharpe": 1.7965,
+          "sortino": 1.5355,
+          "max_drawdown": -0.0652,
+          "ann_turnover": 0.991,
+          "dsr": 0.9282
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 1509,
+        "cagr": 0.06133,
+        "total_return": 0.279,
+        "ann_vol": 0.14681,
+        "sharpe": 0.4789,
+        "sortino": 0.4112,
+        "max_drawdown": -0.17236,
+        "ann_turnover": 1.031,
+        "dsr": 0.7566
+      },
+      "ff5_alpha_ann": -0.0136,
+      "ff5_alpha_t_hac": -0.222,
+      "trial_ledger_n": 10,
+      "ledger_status": "ok",
+      "production_verdict": "RECOMMENDED_SHADOW_SLEEVE"
+    },
+    {
+      "id": "strat-cluster-momentum",
+      "kind": "strategy",
+      "native_currency": "USD->EUR",
+      "periods_per_year": 252,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 5.786,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 543,
+          "cagr": 0.21518,
+          "total_return": 0.52188,
+          "ann_vol": 0.20207,
+          "sharpe": 1.066,
+          "sortino": 1.0134,
+          "max_drawdown": -0.2006,
+          "ann_turnover": 13.101,
+          "dsr": 0.8403
+        },
+        "after_tax_de": {
+          "n_obs": 543,
+          "cagr": 0.15527,
+          "total_return": 0.3648,
+          "ann_vol": 0.20237,
+          "sharpe": 0.8147,
+          "sortino": 0.7697,
+          "max_drawdown": -0.20111,
+          "ann_turnover": 13.101,
+          "dsr": 0.7374
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 183,
+          "cagr": 0.00665,
+          "total_return": 0.00483,
+          "ann_vol": 0.38314,
+          "sharpe": 0.2092,
+          "sortino": 0.1905,
+          "max_drawdown": -0.31919,
+          "ann_turnover": 17.013,
+          "dsr": 0.4436
+        },
+        "after_tax_de": {
+          "n_obs": 183,
+          "cagr": -0.05039,
+          "total_return": -0.03685,
+          "ann_vol": 0.38371,
+          "sharpe": 0.0575,
+          "sortino": 0.0523,
+          "max_drawdown": -0.32693,
+          "ann_turnover": 17.013,
+          "dsr": 0.3932
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 726,
+        "cagr": 0.101,
+        "total_return": 0.31944,
+        "ann_vol": 0.25998,
+        "sharpe": 0.5007,
+        "sortino": 0.46,
+        "max_drawdown": -0.32692,
+        "ann_turnover": 14.087,
+        "dsr": 0.5827
+      },
+      "ff5_alpha_ann": -0.0712,
+      "ff5_alpha_t_hac": -0.828,
+      "trial_ledger_n": 21,
+      "ledger_status": "ok",
+      "production_verdict": "TRAILS_PASSIVE_BENCHMARK"
+    },
+    {
+      "id": "strat-dsp-kalman",
+      "kind": "strategy",
+      "native_currency": "USD->EUR",
+      "periods_per_year": 252,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 0.445,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 2827,
+          "cagr": 0.00753,
+          "total_return": 0.08774,
+          "ann_vol": 0.13233,
+          "sharpe": 0.1229,
+          "sortino": 0.1173,
+          "max_drawdown": -0.2401,
+          "ann_turnover": 54.857,
+          "dsr": 0.277
+        },
+        "after_tax_de": {
+          "n_obs": 2827,
+          "cagr": 0.0028,
+          "total_return": 0.03183,
+          "ann_vol": 0.13248,
+          "sharpe": 0.0874,
+          "sortino": 0.0833,
+          "max_drawdown": -0.24594,
+          "ann_turnover": 54.857,
+          "dsr": 0.2386
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 183,
+          "cagr": 0.04417,
+          "total_return": 0.03188,
+          "ann_vol": 0.10352,
+          "sharpe": 0.4691,
+          "sortino": 0.4486,
+          "max_drawdown": -0.10064,
+          "ann_turnover": 44.735,
+          "dsr": 0.5569
+        },
+        "after_tax_de": {
+          "n_obs": 183,
+          "cagr": 0.01295,
+          "total_return": 0.00939,
+          "ann_vol": 0.10314,
+          "sharpe": 0.1761,
+          "sortino": 0.1671,
+          "max_drawdown": -0.10326,
+          "ann_turnover": 44.735,
+          "dsr": 0.4582
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 3010,
+        "cagr": 0.00527,
+        "total_return": 0.06473,
+        "ann_vol": 0.13089,
+        "sharpe": 0.1057,
+        "sortino": 0.1007,
+        "max_drawdown": -0.24594,
+        "ann_turnover": 54.242,
+        "dsr": 0.2513
+      },
+      "ff5_alpha_ann": -0.0388,
+      "ff5_alpha_t_hac": -1.728,
+      "trial_ledger_n": 11,
+      "ledger_status": "ok",
+      "production_verdict": "DOWNGRADE_WATCH"
+    },
+    {
+      "id": "strat-dsp-supersmoother",
+      "kind": "strategy",
+      "native_currency": "USD->EUR",
+      "periods_per_year": 365,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 0.159,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 390,
+          "cagr": -0.0667,
+          "total_return": -0.0711,
+          "ann_vol": 0.09105,
+          "sharpe": -0.7125,
+          "sortino": -0.674,
+          "max_drawdown": -0.14444,
+          "ann_turnover": 7.192,
+          "dsr": 0.1893
+        },
+        "after_tax_de": {
+          "n_obs": 390,
+          "cagr": -0.06675,
+          "total_return": -0.07116,
+          "ann_vol": 0.09105,
+          "sharpe": -0.7131,
+          "sortino": -0.6746,
+          "max_drawdown": -0.14446,
+          "ann_turnover": 7.192,
+          "dsr": 0.1891
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 266,
+          "cagr": 0.30176,
+          "total_return": 0.2119,
+          "ann_vol": 0.0983,
+          "sharpe": 2.7324,
+          "sortino": 3.1603,
+          "max_drawdown": -0.05724,
+          "ann_turnover": 11.618,
+          "dsr": 0.9916
+        },
+        "after_tax_de": {
+          "n_obs": 266,
+          "cagr": 0.26409,
+          "total_return": 0.18624,
+          "ann_vol": 0.09851,
+          "sharpe": 2.4284,
+          "sortino": 2.8069,
+          "max_drawdown": -0.06322,
+          "ann_turnover": 11.618,
+          "dsr": 0.982
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 656,
+        "cagr": 0.06653,
+        "total_return": 0.12272,
+        "ann_vol": 0.09436,
+        "sharpe": 0.7297,
+        "sortino": 0.7436,
+        "max_drawdown": -0.14446,
+        "ann_turnover": 8.987,
+        "dsr": 0.7892
+      },
+      "ff5_alpha_ann": 0.0158,
+      "ff5_alpha_t_hac": 0.264,
+      "trial_ledger_n": 4,
+      "ledger_status": "ok",
+      "production_verdict": "DOWNGRADE_WATCH"
+    },
+    {
+      "id": "strat-garch-breakout",
+      "kind": "strategy",
+      "native_currency": "USD->EUR",
+      "periods_per_year": 365,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 1.039,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 395,
+          "cagr": -0.282,
+          "total_return": -0.30129,
+          "ann_vol": 0.34541,
+          "sharpe": -0.7866,
+          "sortino": -0.7834,
+          "max_drawdown": -0.41769,
+          "ann_turnover": 727.69,
+          "dsr": 0.0011
+        },
+        "after_tax_de": {
+          "n_obs": 395,
+          "cagr": -0.30247,
+          "total_return": -0.32282,
+          "ann_vol": 0.34507,
+          "sharpe": -0.8714,
+          "sortino": -0.8644,
+          "max_drawdown": -0.4195,
+          "ann_turnover": 727.69,
+          "dsr": 0.0008
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 266,
+          "cagr": -0.52782,
+          "total_return": -0.42124,
+          "ann_vol": 0.29424,
+          "sharpe": -2.4038,
+          "sortino": -2.6741,
+          "max_drawdown": -0.45248,
+          "ann_turnover": 718.336,
+          "dsr": 0.0004
+        },
+        "after_tax_de": {
+          "n_obs": 266,
+          "cagr": -0.53586,
+          "total_return": -0.42843,
+          "ann_vol": 0.2946,
+          "sharpe": -2.4586,
+          "sortino": -2.7237,
+          "max_drawdown": -0.45491,
+          "ann_turnover": 718.336,
+          "dsr": 0.0003
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 661,
+        "cagr": -0.40383,
+        "total_return": -0.60807,
+        "ann_vol": 0.32551,
+        "sharpe": -1.4265,
+        "sortino": -1.4745,
+        "max_drawdown": -0.64531,
+        "ann_turnover": 723.926,
+        "dsr": 0.0
+      },
+      "ff5_alpha_ann": -0.4129,
+      "ff5_alpha_t_hac": -1.296,
+      "trial_ledger_n": 14,
+      "ledger_status": "ok",
+      "production_verdict": "TRAILS_PASSIVE_BENCHMARK"
+    },
+    {
+      "id": "strat-garch-intraday",
+      "kind": "strategy",
+      "native_currency": "USD->EUR",
+      "periods_per_year": 365,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 0.586,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 275,
+          "cagr": 0.02084,
+          "total_return": 0.01566,
+          "ann_vol": 0.09593,
+          "sharpe": 0.2626,
+          "sortino": 0.277,
+          "max_drawdown": -0.07275,
+          "ann_turnover": 77.461,
+          "dsr": 0.3522
+        },
+        "after_tax_de": {
+          "n_obs": 275,
+          "cagr": 0.01628,
+          "total_return": 0.01224,
+          "ann_vol": 0.09601,
+          "sharpe": 0.2158,
+          "sortino": 0.2281,
+          "max_drawdown": -0.073,
+          "ann_turnover": 77.461,
+          "dsr": 0.3374
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 266,
+          "cagr": 0.0398,
+          "total_return": 0.02885,
+          "ann_vol": 0.07242,
+          "sharpe": 0.5751,
+          "sortino": 0.4794,
+          "max_drawdown": -0.07728,
+          "ann_turnover": 60.35,
+          "dsr": 0.4594
+        },
+        "after_tax_de": {
+          "n_obs": 266,
+          "cagr": 0.03354,
+          "total_return": 0.02433,
+          "ann_vol": 0.07233,
+          "sharpe": 0.4922,
+          "sortino": 0.4113,
+          "max_drawdown": -0.07728,
+          "ann_turnover": 60.35,
+          "dsr": 0.4316
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 541,
+        "cagr": 0.02426,
+        "total_return": 0.03617,
+        "ann_vol": 0.08513,
+        "sharpe": 0.324,
+        "sortino": 0.3101,
+        "max_drawdown": -0.08948,
+        "ann_turnover": 69.048,
+        "dsr": 0.3243
+      },
+      "ff5_alpha_ann": -0.0407,
+      "ff5_alpha_t_hac": -0.523,
+      "trial_ledger_n": 11,
+      "ledger_status": "ok",
+      "production_verdict": "DOWNGRADE_WATCH"
+    },
+    {
+      "id": "strat-macro-etf-rotator",
+      "kind": "strategy",
+      "native_currency": "EUR",
+      "periods_per_year": 252,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 1.005,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 1344,
+          "cagr": 0.0511,
+          "total_return": 0.30449,
+          "ann_vol": 0.07386,
+          "sharpe": 0.7118,
+          "sortino": 0.6218,
+          "max_drawdown": -0.15464,
+          "ann_turnover": 3.805,
+          "dsr": 0.1774
+        },
+        "after_tax_de": {
+          "n_obs": 1344,
+          "cagr": 0.04134,
+          "total_return": 0.24117,
+          "ann_vol": 0.074,
+          "sharpe": 0.5845,
+          "sortino": 0.5101,
+          "max_drawdown": -0.15706,
+          "ann_turnover": 3.805,
+          "dsr": 0.1116
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 184,
+          "cagr": 0.08293,
+          "total_return": 0.0599,
+          "ann_vol": 0.09737,
+          "sharpe": 0.8667,
+          "sortino": 0.9205,
+          "max_drawdown": -0.05713,
+          "ann_turnover": 2.815,
+          "dsr": 0.4141
+        },
+        "after_tax_de": {
+          "n_obs": 184,
+          "cagr": 0.06689,
+          "total_return": 0.04841,
+          "ann_vol": 0.09703,
+          "sharpe": 0.7156,
+          "sortino": 0.7492,
+          "max_drawdown": -0.05852,
+          "ann_turnover": 2.815,
+          "dsr": 0.3648
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 1528,
+        "cagr": 0.04483,
+        "total_return": 0.30464,
+        "ann_vol": 0.07707,
+        "sharpe": 0.6077,
+        "sortino": 0.5444,
+        "max_drawdown": -0.15706,
+        "ann_turnover": 3.686,
+        "dsr": 0.1062
+      },
+      "ff5_alpha_ann": 0.0009,
+      "ff5_alpha_t_hac": 0.032,
+      "trial_ledger_n": 19,
+      "ledger_status": "ok",
+      "production_verdict": "RECOMMENDED_SHADOW_SLEEVE"
+    },
+    {
+      "id": "strat-residual-momentum",
+      "kind": "strategy",
+      "native_currency": "USD->EUR",
+      "periods_per_year": 252,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 2.989,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 2827,
+          "cagr": 0.11,
+          "total_return": 2.22429,
+          "ann_vol": 0.15618,
+          "sharpe": 0.7468,
+          "sortino": 0.6996,
+          "max_drawdown": -0.29077,
+          "ann_turnover": 8.312,
+          "dsr": 0.9647
+        },
+        "after_tax_de": {
+          "n_obs": 2827,
+          "cagr": 0.08231,
+          "total_return": 1.42867,
+          "ann_vol": 0.15684,
+          "sharpe": 0.5832,
+          "sortino": 0.5459,
+          "max_drawdown": -0.29077,
+          "ann_turnover": 8.312,
+          "dsr": 0.8993
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 183,
+          "cagr": 0.2182,
+          "total_return": 0.15411,
+          "ann_vol": 0.14728,
+          "sharpe": 1.414,
+          "sortino": 1.3339,
+          "max_drawdown": -0.06962,
+          "ann_turnover": 8.437,
+          "dsr": 0.8459
+        },
+        "after_tax_de": {
+          "n_obs": 183,
+          "cagr": 0.1675,
+          "total_return": 0.11903,
+          "ann_vol": 0.14878,
+          "sharpe": 1.1153,
+          "sortino": 1.0626,
+          "max_drawdown": -0.0755,
+          "ann_turnover": 8.437,
+          "dsr": 0.7802
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 3010,
+        "cagr": 0.0864,
+        "total_return": 1.6909,
+        "ann_vol": 0.15637,
+        "sharpe": 0.6086,
+        "sortino": 0.5699,
+        "max_drawdown": -0.29077,
+        "ann_turnover": 8.32,
+        "dsr": 0.9199
+      },
+      "ff5_alpha_ann": 0.0156,
+      "ff5_alpha_t_hac": 0.667,
+      "trial_ledger_n": 12,
+      "ledger_status": "ok",
+      "production_verdict": "RECOMMENDED_SHADOW_SLEEVE"
+    },
+    {
+      "id": "strat-sentiment",
+      "kind": "strategy",
+      "native_currency": "USD->EUR",
+      "periods_per_year": 252,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 1.651,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 543,
+          "cagr": -0.07435,
+          "total_return": -0.15335,
+          "ann_vol": 0.2219,
+          "sharpe": -0.2374,
+          "sortino": -0.2333,
+          "max_drawdown": -0.37554,
+          "ann_turnover": 21.627,
+          "dsr": 0.0769
+        },
+        "after_tax_de": {
+          "n_obs": 543,
+          "cagr": -0.09595,
+          "total_return": -0.19534,
+          "ann_vol": 0.2241,
+          "sharpe": -0.3381,
+          "sortino": -0.3294,
+          "max_drawdown": -0.39719,
+          "ann_turnover": 21.627,
+          "dsr": 0.0578
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 183,
+          "cagr": -0.00373,
+          "total_return": -0.00271,
+          "ann_vol": 0.28983,
+          "sharpe": 0.1313,
+          "sortino": 0.1263,
+          "max_drawdown": -0.22196,
+          "ann_turnover": 21.482,
+          "dsr": 0.3035
+        },
+        "after_tax_de": {
+          "n_obs": 183,
+          "cagr": -0.02461,
+          "total_return": -0.01794,
+          "ann_vol": 0.29171,
+          "sharpe": 0.0597,
+          "sortino": 0.0571,
+          "max_drawdown": -0.23384,
+          "ann_turnover": 21.482,
+          "dsr": 0.2826
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 726,
+        "cagr": -0.07354,
+        "total_return": -0.19752,
+        "ann_vol": 0.24216,
+        "sharpe": -0.1944,
+        "sortino": -0.1891,
+        "max_drawdown": -0.41745,
+        "ann_turnover": 21.59,
+        "dsr": 0.0573
+      },
+      "ff5_alpha_ann": -0.2274,
+      "ff5_alpha_t_hac": -2.374,
+      "trial_ledger_n": 11,
+      "ledger_status": "ok",
+      "production_verdict": "TRAILS_PASSIVE_BENCHMARK"
+    },
+    {
+      "id": "strat-stat-arb",
+      "kind": "strategy",
+      "native_currency": "USD->EUR",
+      "periods_per_year": 252,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 0.223,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 2827,
+          "cagr": -0.0109,
+          "total_return": -0.11571,
+          "ann_vol": 0.08811,
+          "sharpe": -0.0804,
+          "sortino": -0.0815,
+          "max_drawdown": -0.28048,
+          "ann_turnover": 0.253,
+          "dsr": 0.0009
+        },
+        "after_tax_de": {
+          "n_obs": 2827,
+          "cagr": -0.01326,
+          "total_return": -0.13905,
+          "ann_vol": 0.0877,
+          "sharpe": -0.1084,
+          "sortino": -0.1093,
+          "max_drawdown": -0.28731,
+          "ann_turnover": 0.253,
+          "dsr": 0.0007
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 183,
+          "cagr": 0.11772,
+          "total_return": 0.08417,
+          "ann_vol": 0.06184,
+          "sharpe": 1.8309,
+          "sortino": 1.8432,
+          "max_drawdown": -0.03504,
+          "ann_turnover": 0.0,
+          "dsr": 0.7942
+        },
+        "after_tax_de": {
+          "n_obs": 183,
+          "cagr": 0.11772,
+          "total_return": 0.08417,
+          "ann_vol": 0.06184,
+          "sharpe": 1.8309,
+          "sortino": 1.8432,
+          "max_drawdown": -0.03504,
+          "ann_turnover": 0.0,
+          "dsr": 0.7942
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 3010,
+        "cagr": -0.00575,
+        "total_return": -0.06658,
+        "ann_vol": 0.08636,
+        "sharpe": -0.0236,
+        "sortino": -0.0238,
+        "max_drawdown": -0.28731,
+        "ann_turnover": 0.238,
+        "dsr": 0.0013
+      },
+      "ff5_alpha_ann": -0.0235,
+      "ff5_alpha_t_hac": -2.635,
+      "trial_ledger_n": 8,
+      "ledger_status": "ok",
+      "production_verdict": "DOWNGRADE_WATCH"
+    },
+    {
+      "id": "strat-trend-carry",
+      "kind": "strategy",
+      "native_currency": "USD->EUR",
+      "periods_per_year": 365,
+      "params_status": "FROZEN",
+      "tax_drag_pct_ann": 0.002,
+      "pre_cutoff": {
+        "net_fees": {
+          "n_obs": 334,
+          "cagr": -0.06522,
+          "total_return": -0.05985,
+          "ann_vol": 0.11143,
+          "sharpe": -0.5495,
+          "sortino": -0.51,
+          "max_drawdown": -0.11475,
+          "ann_turnover": 23.485,
+          "dsr": 0.0768
+        },
+        "after_tax_de": {
+          "n_obs": 334,
+          "cagr": -0.06525,
+          "total_return": -0.05988,
+          "ann_vol": 0.11144,
+          "sharpe": -0.5498,
+          "sortino": -0.5103,
+          "max_drawdown": -0.11478,
+          "ann_turnover": 23.485,
+          "dsr": 0.0768
+        }
+      },
+      "frozen_oos": {
+        "net_fees": {
+          "n_obs": 266,
+          "cagr": 0.19855,
+          "total_return": 0.1411,
+          "ann_vol": 0.13812,
+          "sharpe": 1.3801,
+          "sortino": 1.4899,
+          "max_drawdown": -0.11451,
+          "ann_turnover": 29.571,
+          "dsr": 0.6527
+        },
+        "after_tax_de": {
+          "n_obs": 266,
+          "cagr": 0.175,
+          "total_return": 0.12471,
+          "ann_vol": 0.13858,
+          "sharpe": 1.2327,
+          "sortino": 1.3311,
+          "max_drawdown": -0.11946,
+          "ann_turnover": 29.571,
+          "dsr": 0.6034
+        }
+      },
+      "full_after_tax_de": {
+        "n_obs": 600,
+        "cagr": 0.04366,
+        "total_return": 0.07277,
+        "ann_vol": 0.12404,
+        "sharpe": 0.4063,
+        "sortino": 0.4081,
+        "max_drawdown": -0.11478,
+        "ann_turnover": 26.183,
+        "dsr": 0.2489
+      },
+      "ff5_alpha_ann": -0.0594,
+      "ff5_alpha_t_hac": -0.572,
+      "trial_ledger_n": 13,
+      "ledger_status": "ok",
+      "production_verdict": "DOWNGRADE_WATCH"
+    }
+  ]
+}

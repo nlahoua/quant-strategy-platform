@@ -1,0 +1,486 @@
+{
+  "generated_at": "2026-12-21T00:27:58.484793+00:00",
+  "passed": 30,
+  "total": 31,
+  "ok": false,
+  "math_parity": {
+    "diag_erc_vs_iv_err": 0.0,
+    "corr_rc_disp": 1.424543617191394e-10,
+    "lw_parity": {
+      "cov_err": 0.0,
+      "shrink_err": 0.0
+    }
+  },
+  "conformance": {
+    "main_gz": 215629,
+    "worker_gz": 450160
+  },
+  "sim": {
+    "sharpe": 0.8224051762569474,
+    "cagr": 0.07527559922883964,
+    "max_drawdown": -0.16117767494466195,
+    "psr": 0.9998394240720121,
+    "dsr": 0.9943957846673656,
+    "n_trials": 6,
+    "verdict": "reject",
+    "post_publication": {
+      "start": "2023-11-01 00:00:00",
+      "end": "2026-11-30 00:00:00",
+      "n": 996,
+      "sharpe": 1.326794769060305,
+      "cagr": 0.1315032939106333,
+      "max_drawdown": -0.09062605037745619
+    },
+    "archetype_kpis": {
+      "n_constituents": 6.0,
+      "effective_n": 2.380635101177789,
+      "avg_pairwise_corr": 0.03299950795646279,
+      "diversification_ratio": 1.4011300900915633,
+      "rc_dispersion": 0.009550881833139879,
+      "allocator_turnover_ann": 23.476975249253492,
+      "viability_gate_active_share": 0.7555017605633803,
+      "optimizer_fallback_rate": 0.006408389163996504,
+      "sharpe_delta_vs_1n": -0.526665019563344,
+      "sharpe_delta_vs_best": -0.4045877892969585
+    },
+    "constituents": [
+      "strat-cluster-momentum",
+      "strat-dsp-kalman",
+      "strat-garch-breakout",
+      "strat-garch-intraday",
+      "strat-sentiment",
+      "strat-trend-carry"
+    ],
+    "last_weights": {
+      "strat-cluster-momentum": 0.15490608805126554,
+      "strat-dsp-kalman": 0.2309162596598506,
+      "strat-garch-breakout": 0.07704860807594498,
+      "strat-garch-intraday": 0.0,
+      "strat-sentiment": 0.3237153246254406,
+      "strat-trend-carry": 0.2134137195874982
+    },
+    "waterfall": [
+      {
+        "cagr": 0.09600527818292681,
+        "cost_drag_bps": 0.9645489821208629,
+        "label": "Static 1/N Equal Weight",
+        "max_drawdown": -0.04725780356462583,
+        "n_obs": 4543,
+        "sharpe": 1.5704025279686271,
+        "step": "tutorial_static_1n",
+        "turnover_ann": 35.206037847411494
+      },
+      {
+        "cagr": 0.009266328479203167,
+        "cost_drag_bps": 0.2321836970791254,
+        "label": "Causal Inv-Vol (Unshrunk)",
+        "max_drawdown": -0.029384944312277894,
+        "n_obs": 4543,
+        "sharpe": -0.5048557664755564,
+        "step": "causal_inv_vol_unshrunk",
+        "turnover_ann": 8.474704943388078
+      },
+      {
+        "cagr": 0.02769544881816266,
+        "cost_drag_bps": 0.4256918694585026,
+        "label": "Causal Inv-Vol + Ledoit-Wolf",
+        "max_drawdown": -0.023142161865680633,
+        "n_obs": 4543,
+        "sharpe": 0.6072469389046647,
+        "step": "causal_inv_vol_lw",
+        "turnover_ann": 15.537753235235344
+      },
+      {
+        "cagr": 0.02473047880289503,
+        "cost_drag_bps": 0.4268733485104049,
+        "label": "Causal ERC + LW + Cap 65%",
+        "max_drawdown": -0.02194612240448557,
+        "n_obs": 4543,
+        "sharpe": 0.4921414643245927,
+        "step": "causal_erc_capped",
+        "turnover_ann": 15.58087722062978
+      },
+      {
+        "cagr": 0.11238882934427186,
+        "cost_drag_bps": 1.8935386324341896,
+        "label": "Hardened ERC + LW + Cap + Gate",
+        "max_drawdown": -0.16117767494466195,
+        "n_obs": 4543,
+        "sharpe": 1.0437375084052831,
+        "step": "hardened_erc_gated",
+        "turnover_ann": 69.11416008384792
+      }
+    ],
+    "sharpe_1n_net_base": 1.5704025279686271,
+    "sharpe_best_net_base": 1.4483252977022416,
+    "constituent_sharpes_net_base": {
+      "strat-cluster-momentum": 1.3167976070083995,
+      "strat-dsp-kalman": 0.754088906330464,
+      "strat-garch-breakout": 0.7163066888051923,
+      "strat-garch-intraday": -1.5365619595170636,
+      "strat-sentiment": 1.4483252977022416,
+      "strat-trend-carry": -0.18553557173799898
+    },
+    "data_mode": "simulated",
+    "data_origin": "simulated",
+    "compare_latency_ms": {
+      "p50": 139.9,
+      "p95": 218.7
+    }
+  },
+  "hotplug": {
+    "n_after_remove": 5,
+    "n_after_readd": 6
+  },
+  "live": {
+    "sharpe": 0.5593312138514814,
+    "cagr": 0.05399288737647434,
+    "max_drawdown": -0.16857232182342863,
+    "psr": 0.9925759949226951,
+    "dsr": 0.9244546737774416,
+    "n_trials": 6,
+    "verdict": "reject",
+    "post_publication": {
+      "start": "2023-11-01 00:00:00",
+      "end": "2026-12-20 00:00:00",
+      "n": 1007,
+      "sharpe": -0.003534286365508516,
+      "cagr": 0.03188957891509636,
+      "max_drawdown": -0.1685723218234294
+    },
+    "archetype_kpis": {
+      "n_constituents": 6.0,
+      "effective_n": 2.3387727167712544,
+      "avg_pairwise_corr": 0.05179608055381501,
+      "diversification_ratio": 1.3691031652641752,
+      "rc_dispersion": 0.007612175241390286,
+      "allocator_turnover_ann": 25.9936696461849,
+      "viability_gate_active_share": 0.7334796926454445,
+      "optimizer_fallback_rate": 0.005686920083807243,
+      "sharpe_delta_vs_1n": -0.30365045985699524,
+      "sharpe_delta_vs_best": -0.7192216300577626
+    },
+    "constituents": [
+      "strat-cluster-momentum",
+      "strat-dsp-kalman",
+      "strat-garch-breakout",
+      "strat-garch-intraday",
+      "strat-sentiment",
+      "strat-trend-carry"
+    ],
+    "last_weights": {
+      "strat-cluster-momentum": 0.19760047908202077,
+      "strat-dsp-kalman": 0.0,
+      "strat-garch-breakout": 0.0,
+      "strat-garch-intraday": 0.34359070289215105,
+      "strat-sentiment": 0.28772276486417764,
+      "strat-trend-carry": 0.1710860531616505
+    },
+    "waterfall": [
+      {
+        "cagr": 0.06868053840111021,
+        "cost_drag_bps": 0.9434565693581718,
+        "label": "Static 1/N Equal Weight",
+        "max_drawdown": -0.0736743489499575,
+        "n_obs": 4554,
+        "sharpe": 1.0300095983692787,
+        "step": "tutorial_static_1n",
+        "turnover_ann": 34.43616478157327
+      },
+      {
+        "cagr": 0.0069918046342611895,
+        "cost_drag_bps": 0.2654921193278579,
+        "label": "Causal Inv-Vol (Unshrunk)",
+        "max_drawdown": -0.03474827519206536,
+        "n_obs": 4554,
+        "sharpe": -0.5462985690558368,
+        "step": "causal_inv_vol_unshrunk",
+        "turnover_ann": 9.690462355466812
+      },
+      {
+        "cagr": 0.021624265056164882,
+        "cost_drag_bps": 0.4547758009753449,
+        "label": "Causal Inv-Vol + Ledoit-Wolf",
+        "max_drawdown": -0.04225693161154431,
+        "n_obs": 4554,
+        "sharpe": 0.24674885664076174,
+        "step": "causal_inv_vol_lw",
+        "turnover_ann": 16.599316735600087
+      },
+      {
+        "cagr": 0.019183630487839665,
+        "cost_drag_bps": 0.4563455577045119,
+        "label": "Causal ERC + LW + Cap 65%",
+        "max_drawdown": -0.0384351916180784,
+        "n_obs": 4554,
+        "sharpe": 0.14335625627230325,
+        "step": "causal_erc_capped",
+        "turnover_ann": 16.656612856214686
+      },
+      {
+        "cagr": 0.08022494332784658,
+        "cost_drag_bps": 1.5961455496992163,
+        "label": "Hardened ERC + LW + Cap + Gate",
+        "max_drawdown": -0.16857232182342863,
+        "n_obs": 4554,
+        "sharpe": 0.7263591385122837,
+        "step": "hardened_erc_gated",
+        "turnover_ann": 58.2593125640214
+      }
+    ],
+    "sharpe_1n_net_base": 1.030009598369279,
+    "sharpe_best_net_base": 1.4455807685700464,
+    "constituent_sharpes_net_base": {
+      "strat-cluster-momentum": 1.3147734104911502,
+      "strat-dsp-kalman": 0.7524711572936197,
+      "strat-garch-breakout": -0.6034918750854691,
+      "strat-garch-intraday": -0.8760681410969223,
+      "strat-sentiment": 1.4455807685700464,
+      "strat-trend-carry": -0.3204940070232668
+    },
+    "data_mode": "hybrid",
+    "data_origin": "hybrid"
+  },
+  "checks": [
+    {
+      "gate": "M7_MATH_PARITY",
+      "check": "ERC == Inv-Vol on diagonal cov (<= 1e-8)",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "gate": "M7_MATH_PARITY",
+      "check": "HRP weights non-negative & sum to 1",
+      "passed": true,
+      "detail": [
+        0.7529,
+        0.1882,
+        0.0471,
+        0.0118
+      ]
+    },
+    {
+      "gate": "M7_MATH_PARITY",
+      "check": "ERC equalizes risk contributions (disp <= 1e-6)",
+      "passed": true,
+      "detail": 1e-10
+    },
+    {
+      "gate": "M7_MATH_PARITY",
+      "check": "Ledoit-Wolf parity vs scikit-learn (<= 1e-10)",
+      "passed": true,
+      "detail": {
+        "cov_err": 0.0,
+        "shrink_err": 0.0
+      }
+    },
+    {
+      "gate": "M7_CONF",
+      "check": "static manifest & compose conformance",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "gate": "M7_CONF",
+      "check": "allocator registered with active lease",
+      "passed": true,
+      "detail": [
+        "allocator",
+        "grafana-observability",
+        "portfolio-optimizer",
+        "rnd-alpha-lab",
+        "simulator",
+        "strat-cluster-momentum",
+        "strat-dsp-kalman",
+        "strat-garch-breakout",
+        "strat-garch-intraday",
+        "strat-sentiment",
+        "strat-trend-carry",
+        "universe-selector"
+      ]
+    },
+    {
+      "gate": "M7_CONF",
+      "check": "registered from qsp_compute",
+      "passed": true,
+      "detail": "qsp_compute"
+    },
+    {
+      "gate": "M7_CONF",
+      "check": "runtime isolation probes green",
+      "passed": true,
+      "detail": "green"
+    },
+    {
+      "gate": "M7_CONF",
+      "check": "acyclic capability split (strategy.returns -> portfolio.target_weights)",
+      "passed": true,
+      "detail": {
+        "required": [
+          "strategy.returns",
+          "macro.us.rates"
+        ],
+        "provided": [
+          "portfolio.target_weights"
+        ]
+      }
+    },
+    {
+      "gate": "M7_CONF",
+      "check": "main gzip 215629 B < 266240 B",
+      "passed": true,
+      "detail": 215629
+    },
+    {
+      "gate": "M7_CONF",
+      "check": "layout.worker gzip 450160 B < 614400 B",
+      "passed": true,
+      "detail": 450160
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "set simulated mode -> 200",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "GET /v1/datasets/strategy.returns without as_of -> 400",
+      "passed": true,
+      "detail": 400
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "full simulated pipeline succeeded",
+      "passed": true,
+      "detail": "succeeded"
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "allocator ran in full pipeline",
+      "passed": true,
+      "detail": [
+        "allocator",
+        "portfolio-optimizer",
+        "strat-cluster-momentum",
+        "strat-dsp-kalman",
+        "strat-garch-breakout",
+        "strat-garch-intraday",
+        "strat-sentiment",
+        "strat-trend-carry"
+      ]
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "trial ledger intact with >= 6 distinct configs",
+      "passed": true,
+      "detail": {
+        "intact": true,
+        "n_trials": 6,
+        "lines": 306
+      }
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "/v1/evaluation/allocator -> 200",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "math_spec exposes all 5 sections",
+      "passed": true,
+      "detail": [
+        "filtration",
+        "estimators",
+        "optimization",
+        "execution_costs",
+        "bias_decomposition"
+      ]
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "all 10 core archetype KPIs finite in [SIM]",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "5-step waterfall present",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "allocator combined all 6 registered strategies (>= 5)",
+      "passed": true,
+      "detail": {
+        "n_const": 6,
+        "expected_n": 6
+      }
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "tearsheet CSP default-src 'none' & zero <script>",
+      "passed": true,
+      "detail": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    },
+    {
+      "gate": "M7_SIM",
+      "check": "/v1/compare/summary p95 218.7 ms < 200 ms",
+      "passed": false,
+      "detail": {
+        "p50_ms": 139.9,
+        "p95_ms": 218.7
+      }
+    },
+    {
+      "gate": "M7_HOTPLUG",
+      "check": "allocator re-run succeeded with 5 strategies",
+      "passed": true,
+      "detail": "succeeded"
+    },
+    {
+      "gate": "M7_HOTPLUG",
+      "check": "n_constituents adapted 6 -> 5",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "gate": "M7_HOTPLUG",
+      "check": "allocator re-run succeeded after re-add",
+      "passed": true,
+      "detail": "succeeded"
+    },
+    {
+      "gate": "M7_HOTPLUG",
+      "check": "n_constituents adapted 5 -> 6",
+      "passed": true,
+      "detail": 6
+    },
+    {
+      "gate": "M7_LIVE",
+      "check": "switch to hybrid mode -> 200",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "M7_LIVE",
+      "check": "hybrid pipeline succeeded",
+      "passed": true,
+      "detail": "succeeded"
+    },
+    {
+      "gate": "M7_LIVE",
+      "check": "/v1/evaluation/allocator in hybrid -> 200",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "gate": "M7_LIVE",
+      "check": "all 10 core archetype KPIs finite in [LIVE/hybrid]",
+      "passed": true,
+      "detail": []
+    }
+  ]
+}

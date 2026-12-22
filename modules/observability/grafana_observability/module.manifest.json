@@ -1,0 +1,53 @@
+{
+  "module_id": "grafana-observability",
+  "kind": "observability",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Prometheus (HTTP service discovery against the registry only) and pre-provisioned Grafana, registered by a lease-agent sidecar.",
+  "capabilities_required": [],
+  "capabilities_provided": [],
+  "port": 8080,
+  "endpoints": {
+    "health": "/api/health",
+    "manifest": null,
+    "metrics": "/metrics"
+  },
+  "resources": {
+    "cpus": 1.25,
+    "memory": "704m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-grafana-observability",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-grafana-observability",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      },
+      {
+        "name": "qsp-obs-prometheus",
+        "role": "sidecar",
+        "networks": [
+          "qsp_compute"
+        ]
+      },
+      {
+        "name": "qsp-obs-lease-agent",
+        "role": "sidecar",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "Observability",
+    "color": "#8a8f98",
+    "panels": []
+  }
+}

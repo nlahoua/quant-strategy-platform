@@ -1,0 +1,112 @@
+# R&D Alpha Lab (M9, Gate G6): 2 hardened containers.
+# - rnd-alpha-lab: qsp_compute + qsp_egress ONLY (NEVER qsp_ingest); never executes candidate code in-process.
+# - rnd-sandbox: network_mode: none; shares only qsp_rnd_spool volume; runs untrusted weights(view, params).
+name: qsp-mod-rnd-alpha-lab
+
+services:
+  rnd-alpha-lab:
+    build:
+      context: ../../..
+      dockerfile: modules/rnd/alpha-lab/Dockerfile
+      args: { QSP_BASE: "qsp-base:${QSP_BASE_TAG:-local}" }
+    image: qsp/rnd-alpha-lab:0.1.0
+    container_name: qsp-rnd-alpha-lab
+    hostname: rnd-alpha-lab
+    user: "10001:10001"
+    environment:
+      QSP_CONTROL_URL: http://control-plane:8000
+      QSP_DATAHUB_URL: http://data-hub:8000
+      QSP_SPOOL_DIR: /spool
+      QSP_STAGED_DIR: /staged
+      QSP_RND_TRAIN_CUTOFF_AS_OF: "${QSP_RND_TRAIN_CUTOFF_AS_OF:-2026-03-31T00:00:00Z}"
+      QSP_LLM_BASE_URL: "${QSP_LLM_BASE_URL:-mock://}"
+      QSP_LLM_MODEL: "${QSP_LLM_MODEL:-mock-catalog-v1}"
+      QSP_LLM_API_KEY: "${QSP_LLM_API_KEY:-}"
+      QSP_LLM_REASONING_EFFORT: "${QSP_LLM_REASONING_EFFORT:-low}"
+      QSP_LLM_TIMEOUT_S: "${QSP_LLM_TIMEOUT_S:-60}"
+      QSP_RND_MAX_ATTEMPTS: "${QSP_RND_MAX_ATTEMPTS:-50}"
+      QSP_RND_MAX_TOKENS_TOTAL: "${QSP_RND_MAX_TOKENS_TOTAL:-400000}"
+      QSP_RND_MIN_IS_DSR: "${QSP_RND_MIN_IS_DSR:-0.95}"
+      QSP_SANDBOX_TIMEOUT_S: "${QSP_SANDBOX_TIMEOUT_S:-25}"
+      QSP_SANDBOX_WAIT_S: "${QSP_SANDBOX_WAIT_S:-35}"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    networks: [qsp_compute, qsp_egress]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - qsp_rnd_spool:/spool
+      - "${QSP_ROOT:-../../..}/modules/strategies/_staged:/staged"
+    expose: ["8080"]
+    read_only: true
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.75
+    mem_limit: 1024m
+    pids_limit: 128
+    stop_grace_period: 20s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels: { io.qsp.role: module, io.qsp.module_id: rnd-alpha-lab, io.qsp.kind: rnd }
+
+  rnd-sandbox:
+    build:
+      context: ../../..
+      dockerfile: modules/rnd/alpha-lab/sandbox.Dockerfile
+      args: { QSP_BASE: "qsp-base:${QSP_BASE_TAG:-local}" }
+    image: qsp/rnd-sandbox:0.1.0
+    container_name: qsp-rnd-sandbox
+    hostname: rnd-sandbox
+    user: "10001:10001"
+    environment:
+      QSP_SPOOL_DIR: /spool
+      QSP_SANDBOX_TIMEOUT_S: "25"
+      QSP_SANDBOX_RLIMIT_CPU_S: "25"
+      QSP_SANDBOX_RLIMIT_AS_MB: "2048"
+      QSP_SANDBOX_RLIMIT_FSIZE_MB: "32"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    network_mode: none
+    volumes:
+      - qsp_rnd_spool:/spool
+    read_only: true
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.75
+    mem_limit: 768m
+    pids_limit: 64
+    stop_grace_period: 10s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib, sys; sys.exit(0 if pathlib.Path('/tmp/sandbox.ready').exists() else 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 3s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels: { io.qsp.role: sandbox, io.qsp.module_id: rnd-alpha-lab, io.qsp.kind: rnd }
+
+volumes:
+  qsp_rnd_spool:
+
+networks:
+  qsp_compute:
+    external: true
+    name: qsp_compute
+  qsp_egress:
+    external: true
+    name: qsp_egress

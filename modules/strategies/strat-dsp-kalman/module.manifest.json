@@ -1,0 +1,57 @@
+{
+  "module_id": "strat-dsp-kalman",
+  "kind": "strategy",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "Causal 1D local-linear-trend Kalman filter with Welch spectral-entropy dampening, CUSUM structural-break brake, Mantegna MST Graph-Laplacian smoothing, and Marchenko-Pastur RMT covariance risk sizing. Includes 5-stage filter waterfall (sosfiltfilt strictly labeled as ex-post look-ahead contrast only) and full trial-ledger accounting.",
+  "capabilities_required": [
+    "equities.us.ohlcv",
+    "equities.us.universe",
+    "macro.us.rates"
+  ],
+  "capabilities_provided": [
+    "strategy.returns",
+    "strategy.signals"
+  ],
+  "data_modes": [
+    "simulated",
+    "hybrid",
+    "replay"
+  ],
+  "trials": 6,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run"
+  },
+  "resources": {
+    "cpus": 1.0,
+    "memory": "2g"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-strat-dsp-kalman",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-strat-dsp-kalman",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "DSP Kalman & Graph",
+    "color": "#06b6d4",
+    "panels": [
+      "equity",
+      "drawdown",
+      "turnover"
+    ]
+  }
+}

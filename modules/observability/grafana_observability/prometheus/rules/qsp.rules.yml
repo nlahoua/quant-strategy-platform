@@ -1,0 +1,68 @@
+# Alert and recording rules as code (PLAN 3.21). A lint test checks that every metric used here is exported
+# by the platform. R&D alerts (LLM errors, exhausted budget) arrive with the rnd module.
+groups:
+  - name: qsp-recording
+    rules:
+      - record: qsp:compare_latency_seconds:p95
+        expr: histogram_quantile(0.95, sum by (le, endpoint) (rate(qsp_compare_latency_seconds_bucket[5m])))
+      - record: qsp:module_run_duration_seconds:p95
+        expr: histogram_quantile(0.95, sum by (le, module_id) (rate(qsp_module_run_duration_seconds_bucket[15m])))
+      - record: qsp:rnd_candidates_by_outcome:sum
+        expr: sum by (outcome) (qsp_rnd_candidates_total)
+
+  - name: qsp-alerts
+    rules:
+      - alert: QspTargetDown
+        expr: up == 0
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.module_id }} is not scrapable"
+      - alert: QspIsolationViolation
+        expr: increase(qsp_isolation_violations_total[5m]) > 0
+        labels: { severity: critical }
+        annotations:
+          summary: "isolation violation ({{ $labels.reason }}) for {{ $labels.module }}"
+      - alert: QspConformanceFailed
+        expr: qsp_module_conformance == 0
+        for: 1m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.module }} does not answer its contract endpoints"
+      - alert: QspLeaseExpirationsBurst
+        expr: increase(qsp_lease_expirations_total[10m]) > 3
+        labels: { severity: warning }
+        annotations:
+          summary: "modules are crashing (leases expiring instead of graceful unregistration)"
+      - alert: QspRunFailures
+        expr: increase(qsp_module_runs_total{status="failed"}[15m]) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.module_id }} has failed runs"
+      - alert: QspQuarantineSpike
+        expr: increase(qsp_ingest_rows_total{result="quarantined"}[15m]) > 100
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.capability }}: many rows quarantined"
+      - alert: QspSnapshotStale
+        expr: qsp_snapshot_age_seconds > 7 * 86400
+        for: 10m
+        labels: { severity: info }
+        annotations:
+          summary: "active snapshot older than 7 days (qsp run)"
+      - alert: QspHoldoutReadAttempt
+        expr: increase(qsp_reads_total{result="holdout_protected"}[10m]) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "a lease with a read ceiling tried to read beyond its hold-out barrier"
+      - alert: QspUnauthorizedReads
+        expr: sum(increase(qsp_reads_total{result=~"unauthorized|forbidden"}[10m])) > 10
+        labels: { severity: warning }
+        annotations:
+          summary: "repeated reads without a valid token on the data-hub"
+      - alert: QspRndBudgetExhausted
+        expr: qsp_rnd_budget_used_ratio >= 0.95
+        for: 1m
+        labels: { severity: warning }
+        annotations:
+          summary: "R&D Alpha Lab attempt or token budget is nearly exhausted (>= 95%)"

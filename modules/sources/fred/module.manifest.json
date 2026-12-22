@@ -1,0 +1,53 @@
+{
+  "module_id": "fred",
+  "kind": "source",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "US risk-free rate: FRED series DTB3 when FRED_API_KEY is configured, otherwise the US Treasury daily 13-week bill rate (TBILL13W).",
+  "capabilities_required": [],
+  "capabilities_provided": [
+    "macro.us.rates"
+  ],
+  "data_modes": [
+    "online"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "refresh": "/v1/refresh"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "384m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-fred",
+    "networks": [
+      "qsp_ingest",
+      "qsp_egress"
+    ],
+    "containers": [
+      {
+        "name": "qsp-fred",
+        "role": "main",
+        "networks": [
+          "qsp_ingest",
+          "qsp_egress"
+        ]
+      }
+    ]
+  },
+  "egress": {
+    "allow": [
+      "api.stlouisfed.org",
+      "home.treasury.gov"
+    ]
+  },
+  "ui": {
+    "label": "FRED / Treasury",
+    "color": "#2e86de",
+    "panels": []
+  }
+}

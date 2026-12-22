@@ -1,0 +1,54 @@
+{
+  "module_id": "ecb",
+  "kind": "source",
+  "version": "0.1.0",
+  "contract": "1.3",
+  "description": "European Central Bank keyless source: daily EUR FX reference rates (eurofxref, 15:00 UTC) and euro short-term rate (€STR, 1-day lag).",
+  "capabilities_required": [],
+  "capabilities_provided": [
+    "fx.eur.reference",
+    "macro.eu.rates"
+  ],
+  "data_modes": [
+    "online"
+  ],
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "refresh": "/v1/refresh"
+  },
+  "resources": {
+    "cpus": 0.5,
+    "memory": "384m"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-ecb",
+    "networks": [
+      "qsp_ingest",
+      "qsp_egress"
+    ],
+    "containers": [
+      {
+        "name": "qsp-ecb",
+        "role": "main",
+        "networks": [
+          "qsp_ingest",
+          "qsp_egress"
+        ]
+      }
+    ]
+  },
+  "egress": {
+    "allow": [
+      "www.ecb.europa.eu",
+      "data-api.ecb.europa.eu"
+    ]
+  },
+  "ui": {
+    "label": "ECB FX & €STR",
+    "color": "#003399",
+    "panels": []
+  }
+}

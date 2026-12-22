@@ -1,0 +1,46 @@
+# Independent pre-trade & portfolio risk gatekeeper (M11.8, Gate G18, E35).
+# Hardened qsp_compute-only container: zero docker.sock, read_only, cap_drop ALL, non-root, 256m limit.
+name: qsp-mod-risk-gatekeeper
+
+services:
+  risk-gatekeeper:
+    build:
+      context: ../../..
+      dockerfile: modules/meta/risk-gatekeeper/Dockerfile
+      args: { QSP_BASE: "qsp-base:${QSP_BASE_TAG:-local}" }
+    image: qsp/risk-gatekeeper:0.1.0
+    container_name: qsp-risk-gatekeeper
+    hostname: risk-gatekeeper
+    user: "10001:10001"
+    environment:
+      QSP_CONTROL_URL: http://control-plane:8000
+      QSP_DATAHUB_URL: http://data-hub:8000
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    networks: [qsp_compute]
+    expose: ["8080"]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.5
+    mem_limit: 256m
+    pids_limit: 64
+    stop_grace_period: 10s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels: { io.qsp.role: module, io.qsp.module_id: risk-gatekeeper, io.qsp.kind: risk_gatekeeper }
+
+networks:
+  qsp_compute:
+    external: true
+    name: qsp_compute

@@ -1,0 +1,40 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+dist/
+.qsp/
+deploy/fallback/*.generated.yml
+evidence/runs/
+.env
+.env.*
+!.env.example
+
+# private user data (real brokerage holdings): never committed (PLAN 3.14, invariant 13)
+config/portfolios/user_*.toml
+
+# R&D Alpha Lab staged strategy candidates (promote explicitly with `qsp module promote <id>`)
+modules/strategies/_staged/*
+!modules/strategies/_staged/.gitkeep
+
+# Local test, coverage, and packaging artifacts
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Additional secrets, private portfolio CSVs, certificates, and local runtime DBs
+*.token
+*real_portfolio*
+config/portfolios/*.csv
+*.pem
+*.key
+*.crt
+*.duckdb
+*.duckdb.*
+*.wal

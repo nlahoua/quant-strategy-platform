@@ -1,0 +1,509 @@
+{
+  "verified_at": "2026-12-20T14:45:47.401257+00:00",
+  "duration_s": 32.6,
+  "passed": true,
+  "gates": {
+    "K": true,
+    "T": true,
+    "V": true,
+    "I": true,
+    "TS": true,
+    "P": true
+  },
+  "skipped": [],
+  "checks": [
+    {
+      "gate": "K",
+      "check": "strat-garch-breakout: 40 served KPIs recomputed from the JSON (\u2264 1e-9)",
+      "passed": true,
+      "detail": 4.996003610813204e-16
+    },
+    {
+      "gate": "K",
+      "check": "strat-garch-breakout: all five section-8 KPI categories present",
+      "passed": true,
+      "detail": [
+        "implementability",
+        "n_obs",
+        "performance",
+        "periods_per_year",
+        "relative",
+        "risk",
+        "robustness"
+      ]
+    },
+    {
+      "gate": "K",
+      "check": "strat-garch-breakout: 5 KPIs match quantstats 0.0.86 (\u2264 1e-9)",
+      "passed": true,
+      "detail": {
+        "sharpe": "0.0e+00",
+        "ann_vol": "0.0e+00",
+        "skew": "2.4e-16",
+        "excess kurtosis": "2.0e-15",
+        "compounded return": "0.0e+00"
+      }
+    },
+    {
+      "gate": "K",
+      "check": "strat-garch-breakout: scorecard DSR == decision DSR (0.1282)",
+      "passed": true,
+      "detail": 0.12820482002092193
+    },
+    {
+      "gate": "K",
+      "check": "strat-trend-carry: 40 served KPIs recomputed from the JSON (\u2264 1e-9)",
+      "passed": true,
+      "detail": 1.3877787807814457e-16
+    },
+    {
+      "gate": "K",
+      "check": "strat-trend-carry: all five section-8 KPI categories present",
+      "passed": true,
+      "detail": [
+        "implementability",
+        "n_obs",
+        "performance",
+        "periods_per_year",
+        "relative",
+        "risk",
+        "robustness"
+      ]
+    },
+    {
+      "gate": "K",
+      "check": "strat-trend-carry: 5 KPIs match quantstats 0.0.86 (\u2264 1e-9)",
+      "passed": true,
+      "detail": {
+        "sharpe": "0.0e+00",
+        "ann_vol": "0.0e+00",
+        "skew": "6.7e-16",
+        "excess kurtosis": "9.3e-16",
+        "compounded return": "0.0e+00"
+      }
+    },
+    {
+      "gate": "K",
+      "check": "strat-trend-carry: scorecard DSR == decision DSR (0.6279)",
+      "passed": true,
+      "detail": 0.6278932517770949
+    },
+    {
+      "gate": "T",
+      "check": "strat-garch-breakout: ledger hash chain intact (288 lines)",
+      "passed": true,
+      "detail": "4cb493ba7a31"
+    },
+    {
+      "gate": "T",
+      "check": "strat-garch-breakout: N = 12 == grid size 12 \u2265 declared 12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "T",
+      "check": "strat-trend-carry: ledger hash chain intact (132 lines)",
+      "passed": true,
+      "detail": "534dc825ea5b"
+    },
+    {
+      "gate": "T",
+      "check": "strat-trend-carry: N = 6 == grid size 6 \u2265 declared 6",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "T",
+      "check": "re-run of strat-garch-breakout succeeded",
+      "passed": true,
+      "detail": "5e308200d7c9"
+    },
+    {
+      "gate": "T",
+      "check": "re-run adds evaluations (288 \u2192 300) but no trials (N = 12)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "T",
+      "check": "chain still intact, head moved",
+      "passed": true,
+      "detail": "fd802f1c38a5"
+    },
+    {
+      "gate": "T",
+      "check": "deterministic re-run: scorecard Sharpe unchanged",
+      "passed": true,
+      "detail": 2.075151896326685
+    },
+    {
+      "gate": "T",
+      "check": "`qsp trials` verifies the chain (exit 0)",
+      "passed": true,
+      "detail": [
+        "evaluations \u00b7 chain intact \u00b7 head fd802f1c38a5"
+      ]
+    },
+    {
+      "gate": "V",
+      "check": "strat-garch-breakout: CSCV over 12870 splits (S = 16, 12 configs), PBO = 0.001",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "V",
+      "check": "strat-garch-breakout: walk-forward with 3 OOS windows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "V",
+      "check": "strat-garch-breakout: committee decision 'reject' from six criteria",
+      "passed": true,
+      "detail": {
+        "psr": "green",
+        "dsr": "red",
+        "oos_is_sharpe": "green",
+        "breakeven_ratio": "yellow",
+        "pbo": "green",
+        "mdd_vs_benchmark": "green"
+      }
+    },
+    {
+      "gate": "V",
+      "check": "strat-trend-carry: CSCV over 12870 splits (S = 16, 6 configs), PBO = 0.556",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "V",
+      "check": "strat-trend-carry: walk-forward with 2 OOS windows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "V",
+      "check": "strat-trend-carry: committee decision 'reject' from six criteria",
+      "passed": true,
+      "detail": {
+        "psr": "red",
+        "dsr": "yellow",
+        "oos_is_sharpe": "grey",
+        "breakeven_ratio": "green",
+        "pbo": "red",
+        "mdd_vs_benchmark": "green"
+      }
+    },
+    {
+      "gate": "V",
+      "check": "GARCH grid is not overfit (PBO < 0.2)",
+      "passed": true,
+      "detail": 0.004351204351204351
+    },
+    {
+      "gate": "V",
+      "check": "CSCV uses all C(16,8) = 12 870 splits",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "V",
+      "check": "time travel: evaluation as of 2026-06-01 ends 2026-05-31",
+      "passed": true,
+      "detail": "2026-05-31 00:00:00"
+    },
+    {
+      "gate": "I",
+      "check": "strat-garch-breakout: square-root impact inputs published",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "I",
+      "check": "strat-garch-breakout: Sharpe falls with capital $0 / $1 m / $100 m: 2.08 / -10.92 / -21.49",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "I",
+      "check": "strat-garch-breakout: cost scenarios frictionless 4.76 \u2265 base 2.13 \u2265 stress 2\u00d7 -0.43",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "I",
+      "check": "strat-garch-breakout: capacity curve (25 points), half-Sharpe capital 10000.0 (below the grid)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "I",
+      "check": "strat-garch-breakout: break-even cost 18.6 bps reported",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "I",
+      "check": "strat-trend-carry: square-root impact inputs published",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "I",
+      "check": "strat-trend-carry: Sharpe falls with capital $0 / $1 m / $100 m: 0.46 / 0.32 / -0.88",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "I",
+      "check": "strat-trend-carry: cost scenarios frictionless 0.59 \u2265 base 0.46 \u2265 stress 2\u00d7 0.32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "I",
+      "check": "strat-trend-carry: capacity curve (25 points), half-Sharpe capital 3162277.6601683795",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "I",
+      "check": "strat-trend-carry: break-even cost 74.9 bps reported",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS",
+      "check": "tearsheet through the gateway as viewer: 200 text/html",
+      "passed": true,
+      "detail": "text/html; charset=utf-8"
+    },
+    {
+      "gate": "TS",
+      "check": "strict CSP (default-src 'none')",
+      "passed": true,
+      "detail": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    },
+    {
+      "gate": "TS",
+      "check": "no script, no external reference",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS",
+      "check": "Cache-Control: no-store",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS",
+      "check": "tearsheet contains 'Walk-forward'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS",
+      "check": "tearsheet contains 'PBO'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS",
+      "check": "tearsheet contains 'Capacity'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS",
+      "check": "tearsheet contains 'Provenance'",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS",
+      "check": "`qsp tearsheet --json` writes HTML + KPI JSON (git-ignored .qsp/reports)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS",
+      "check": "KPI JSON carries the run manifest, not the raw series",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "TS",
+      "check": "evaluation is deterministic (identical apart from generated_at)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "gate": "P",
+      "check": "cost / capital slider round trip (summary + curves) p95 < 200 ms",
+      "passed": true,
+      "detail": {
+        "p50": 84.5,
+        "p95": 124.9,
+        "n": 40
+      }
+    },
+    {
+      "gate": "P",
+      "check": "validation timed (p50 150.0 ms, p95 211.0 ms; budget 5 s)",
+      "passed": true,
+      "detail": {
+        "p50": 150.0,
+        "p95": 211.0,
+        "n": 8
+      }
+    },
+    {
+      "gate": "P",
+      "check": "evaluation timed (p50 299.5 ms, p95 363.9 ms; budget 5 s)",
+      "passed": true,
+      "detail": {
+        "p50": 299.5,
+        "p95": 363.9,
+        "n": 8
+      }
+    },
+    {
+      "gate": "P",
+      "check": "tearsheet timed (p50 258.1 ms, p95 366.8 ms; budget 5 s)",
+      "passed": true,
+      "detail": {
+        "p50": 258.1,
+        "p95": 366.8,
+        "n": 8
+      }
+    }
+  ],
+  "evidence": {
+    "kpi_parity": {
+      "strat-garch-breakout": {
+        "keys": 40,
+        "max_rel_dev": 4.996003610813204e-16,
+        "quantstats_max_rel_dev": 1.952956459627246e-15
+      },
+      "strat-trend-carry": {
+        "keys": 40,
+        "max_rel_dev": 1.3877787807814457e-16,
+        "quantstats_max_rel_dev": 9.301078542608948e-16
+      }
+    },
+    "rerun": {
+      "pipeline": "5e308200d7c9",
+      "status": "succeeded",
+      "evaluations": [
+        288,
+        300
+      ],
+      "n_trials": [
+        12,
+        12
+      ]
+    },
+    "validation": {
+      "strat-garch-breakout": {
+        "module_id": "strat-garch-breakout",
+        "dsr": 0.12820482002092193,
+        "sharpe": 2.075151896326685,
+        "pbo": 0.004351204351204351,
+        "prob_oos_loss": 7.77000777000777e-05,
+        "oos_is_sharpe": 0.9798172585481383,
+        "walk_forward_windows": 2,
+        "capacity_half_sharpe": 10000.0,
+        "n_trials": 12,
+        "grid_size": 12,
+        "criteria": {
+          "psr": "green",
+          "dsr": "red",
+          "oos_is_sharpe": "green",
+          "breakeven_ratio": "yellow",
+          "pbo": "green",
+          "mdd_vs_benchmark": "green"
+        },
+        "decision": "reject"
+      },
+      "strat-trend-carry": {
+        "module_id": "strat-trend-carry",
+        "dsr": 0.6278932517770949,
+        "sharpe": 0.45761442644401473,
+        "pbo": 0.5558663558663559,
+        "prob_oos_loss": 0.3662781662781663,
+        "oos_is_sharpe": null,
+        "walk_forward_windows": 2,
+        "capacity_half_sharpe": 3162277.6601683795,
+        "n_trials": 6,
+        "grid_size": 6,
+        "criteria": {
+          "psr": "red",
+          "dsr": "yellow",
+          "oos_is_sharpe": "grey",
+          "breakeven_ratio": "green",
+          "pbo": "red",
+          "mdd_vs_benchmark": "green"
+        },
+        "decision": "reject"
+      }
+    },
+    "costs": {
+      "strat-garch-breakout": {
+        "sharpe_by_aum": {
+          "0": 2.075151896326685,
+          "1e6": -10.916832631055025,
+          "1e8": -21.49269263301973
+        },
+        "cost_scenarios": {
+          "frictionless": 4.761443256236576,
+          "base": 2.1347159535498084,
+          "stress 2\u00d7": -0.4342446266964658
+        },
+        "capacity_half_sharpe": 10000.0,
+        "below_grid": true,
+        "breakeven_cost_bps": 18.645514856906196
+      },
+      "strat-trend-carry": {
+        "sharpe_by_aum": {
+          "0": 0.45761442644401473,
+          "1e6": 0.3234364192758468,
+          "1e8": -0.8768223480263008
+        },
+        "cost_scenarios": {
+          "frictionless": 0.594794434949373,
+          "base": 0.45761442644401473,
+          "stress 2\u00d7": 0.32039869527763376
+        },
+        "capacity_half_sharpe": 3162277.6601683795,
+        "below_grid": false,
+        "breakeven_cost_bps": 74.91273753402528
+      }
+    },
+    "tearsheet": {
+      "bytes": 41200,
+      "csp": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    },
+    "slider_roundtrip_ms": {
+      "p50": 84.5,
+      "p95": 124.9,
+      "n": 40
+    },
+    "validation_ms": {
+      "p50": 150.0,
+      "p95": 211.0,
+      "n": 8
+    },
+    "evaluation_ms": {
+      "p50": 299.5,
+      "p95": 363.9,
+      "n": 8
+    },
+    "tearsheet_ms": {
+      "p50": 258.1,
+      "p95": 366.8,
+      "n": 8
+    }
+  },
+  "environment": "Docker Desktop | 6.6.87.2-microsoft-standard-WSL2 | 16 CPU | server 29.9.3"
+}

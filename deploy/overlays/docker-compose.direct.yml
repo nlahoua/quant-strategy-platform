@@ -1,0 +1,48 @@
+# Optional hardened direct-loopback diagnostic overlay for QSP (M11.5, Gate G15).
+#
+# Provides an isolated edge-only HTTP health/latency probe sidecar on qsp_edge with zero access to
+# internal compute/ingest networks and zero /var/run/docker.sock mounts.
+#
+# Usage:
+#   docker compose -p qsp-overlay-direct -f deploy/overlays/docker-compose.direct.yml up -d
+name: qsp-overlay-direct
+
+services:
+  edge-direct:
+    build:
+      context: .
+      dockerfile: Dockerfile.tls
+    image: qsp/tls-proxy:0.1.0
+    container_name: qsp-edge-direct
+    hostname: edge-direct
+    user: "10001:10001"
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command: ["reverse-proxy", "--from", ":8090", "--to", "http://gateway:8080", "--disable-redirects"]
+    networks: [qsp_edge]
+    ports:
+      - "127.0.0.1:${DIRECT_PORT:-8090}:8090"
+    cpus: 0.25
+    mem_limit: 64m
+    pids_limit: 64
+    stop_grace_period: 5s
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8090/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    labels:
+      io.qsp.role: overlay
+      io.qsp.component: edge-direct
+
+networks:
+  qsp_edge:
+    external: true
+    name: qsp_edge

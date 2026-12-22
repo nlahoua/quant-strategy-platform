@@ -1,0 +1,277 @@
+# Synthetic public demo portfolio for CI, docs, screenshots, and zero-key demos (Privacy Invariant 13).
+# Mirrors the structural mix of a real EUR multi-asset portfolio without any private holdings.
+
+[portfolio]
+id               = "demo_main"
+base_currency    = "EUR"
+valuation_date   = "2026-11-30"
+stated_total_eur = 9850.00   # intentional -150.00 EUR mismatch to exercise the plausibility warning
+
+[costs]
+fixed_fee_eur           = 1.00
+min_rebalance_delta_eur = 50.00
+
+# --- 2 core_hold world ETFs (planted 87.0% constituent overlap in simulator) ---
+[[positions]]
+symbol                = "VWCE.DE"
+isin                  = "IE00BK5BQT80"
+name                  = "All-World Equity IMI ETF"
+asset_class           = "etf"
+status                = "core_hold"
+value_eur             = 2600.00
+unrealized_return_pct = 14.5
+savings_plan          = true
+currency              = "USD"
+sector                = "Multi-Sector"
+region                = "Global"
+
+[[positions]]
+symbol                = "IWDA.AS"
+isin                  = "IE00B4L5Y983"
+name                  = "Developed World Equity ETF"
+asset_class           = "etf"
+status                = "core_hold"
+value_eur             = 1900.00
+unrealized_return_pct = 12.2
+savings_plan          = false
+currency              = "USD"
+sector                = "Multi-Sector"
+region                = "Developed"
+
+# --- Tradable global equities (including 2 dust positions < 20 EUR and 4-stock travel cluster) ---
+[[positions]]
+symbol                = "AAPL"
+isin                  = "US0378331005"
+name                  = "Apple Inc."
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 650.00
+unrealized_return_pct = 28.0
+savings_plan          = false
+currency              = "USD"
+sector                = "Information Technology"
+region                = "North America"
+
+[[positions]]
+symbol                = "MSFT"
+isin                  = "US5949181045"
+name                  = "Microsoft Corp."
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 600.00
+unrealized_return_pct = 24.5
+savings_plan          = false
+currency              = "USD"
+sector                = "Information Technology"
+region                = "North America"
+
+[[positions]]
+symbol                = "ASML.AS"
+isin                  = "NL0010273215"
+name                  = "ASML Holding NV"
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 480.00
+unrealized_return_pct = 18.0
+savings_plan          = false
+currency              = "EUR"
+sector                = "Information Technology"
+region                = "Europe"
+
+[[positions]]
+symbol                = "SAP.DE"
+isin                  = "DE0007164600"
+name                  = "SAP SE"
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 420.00
+unrealized_return_pct = 31.0
+savings_plan          = false
+currency              = "EUR"
+sector                = "Information Technology"
+region                = "Europe"
+
+[[positions]]
+symbol                = "NESN.SW"
+isin                  = "CH0038863350"
+name                  = "Nestle SA"
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 380.00
+unrealized_return_pct = -4.2
+savings_plan          = false
+currency              = "CHF"
+sector                = "Consumer Staples"
+region                = "Europe"
+
+[[positions]]
+symbol                = "AZN.L"
+isin                  = "GB0009895292"
+name                  = "AstraZeneca PLC"
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 340.00
+unrealized_return_pct = 9.4
+savings_plan          = false
+currency              = "GBP"
+sector                = "Health Care"
+region                = "Europe"
+
+[[positions]]
+symbol                = "7203.T"
+isin                  = "JP3633400001"
+name                  = "Toyota Motor Corp."
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 260.00
+unrealized_return_pct = 11.3
+savings_plan          = false
+currency              = "JPY"
+sector                = "Consumer Discretionary"
+region                = "Asia-Pacific"
+
+[[positions]]
+symbol                = "NOVO-B.CO"
+isin                  = "DK0062498333"
+name                  = "Novo Nordisk A/S"
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 190.00
+unrealized_return_pct = 22.0
+savings_plan          = false
+currency              = "DKK"
+sector                = "Health Care"
+region                = "Europe"
+
+[[positions]]
+symbol                = "MC.PA"
+isin                  = "FR0000121014"
+name                  = "LVMH Moet Hennessy"
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 14.00
+unrealized_return_pct = -1.5
+savings_plan          = false
+currency              = "EUR"
+sector                = "Consumer Discretionary"
+region                = "Europe"
+
+[[positions]]
+symbol                = "SIE.DE"
+isin                  = "DE0007236101"
+name                  = "Siemens AG"
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 16.00
+unrealized_return_pct = 6.0
+savings_plan          = false
+currency              = "EUR"
+sector                = "Industrials"
+region                = "Europe"
+
+# Planted Aviation & Travel cluster across Industrials + Consumer Discretionary (17% weight)
+[[positions]]
+symbol                = "LHA.DE"
+isin                  = "DE0008232125"
+name                  = "Deutsche Lufthansa AG"
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 450.00
+unrealized_return_pct = -6.0
+savings_plan          = false
+currency              = "EUR"
+sector                = "Industrials"
+region                = "Europe"
+
+[[positions]]
+symbol                = "AF.PA"
+isin                  = "FR001400J770"
+name                  = "Air France-KLM"
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 400.00
+unrealized_return_pct = -11.5
+savings_plan          = false
+currency              = "EUR"
+sector                = "Industrials"
+region                = "Europe"
+
+[[positions]]
+symbol                = "BKNG"
+isin                  = "US09857L1089"
+name                  = "Booking Holdings Inc."
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 450.00
+unrealized_return_pct = 19.0
+savings_plan          = false
+currency              = "USD"
+sector                = "Consumer Discretionary"
+region                = "North America"
+
+[[positions]]
+symbol                = "ABNB"
+isin                  = "US0090661010"
+name                  = "Airbnb Inc."
+asset_class           = "equity"
+status                = "tradable"
+value_eur             = 400.00
+unrealized_return_pct = 5.5
+savings_plan          = false
+currency              = "USD"
+sector                = "Consumer Discretionary"
+region                = "North America"
+
+# --- 1 tradable crypto position ---
+[[positions]]
+symbol                = "SIMBTC"
+isin                  = ""
+name                  = "Bitcoin (Synthetic Proxy)"
+asset_class           = "crypto"
+status                = "tradable"
+value_eur             = 450.00
+unrealized_return_pct = 42.0
+savings_plan          = false
+currency              = "USD"
+sector                = "Digital Assets"
+region                = "Global"
+
+# --- 3 non_tradable quarantined positions (0.00 EUR, locked Delta = 0) ---
+[[positions]]
+symbol                = "LOCKED_ALPHA"
+isin                  = "XX0000000101"
+name                  = "Suspended Equity Alpha"
+asset_class           = "equity"
+status                = "non_tradable"
+value_eur             = 0.00
+unrealized_return_pct = -100.0
+savings_plan          = false
+currency              = "EUR"
+sector                = "Other"
+region                = "Europe"
+
+[[positions]]
+symbol                = "LOCKED_BETA"
+isin                  = "XX0000000102"
+name                  = "Suspended Equity Beta"
+asset_class           = "equity"
+status                = "non_tradable"
+value_eur             = 0.00
+unrealized_return_pct = -100.0
+savings_plan          = false
+currency              = "EUR"
+sector                = "Other"
+region                = "North America"
+
+[[positions]]
+symbol                = "LOCKED_GAMMA"
+isin                  = "XX0000000103"
+name                  = "Suspended Equity Gamma"
+asset_class           = "equity"
+status                = "non_tradable"
+value_eur             = 0.00
+unrealized_return_pct = -100.0
+savings_plan          = false
+currency              = "EUR"
+sector                = "Other"
+region                = "Europe"

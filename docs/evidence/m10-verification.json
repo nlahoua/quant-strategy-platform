@@ -1,0 +1,151 @@
+{
+  "milestone": "M10",
+  "gate": "G10",
+  "snapshot_hash": "12bf1b3495f1dba4f7176ce8f9d22009cf1c588529bfc02f3e0b734926b4b15c",
+  "summary": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0
+  },
+  "latency_4view_ms": {
+    "p50": 82.66,
+    "p95": 150.43,
+    "max": 171.68
+  },
+  "planted_recovery": {
+    "aapl_flow_15m_ret": 0.01178,
+    "asml_pos_catalyst_30m_ret": 0.025259,
+    "lha_neg_catalyst_30m_ret": -0.021068,
+    "noise_neutral_count": 12
+  },
+  "checks": [
+    {
+      "group": "CTX",
+      "name": "/v1/context reports active mode, snapshot, sources & flow_methods",
+      "ok": true,
+      "detail": "mode=simulated snap=12bf1b3495f1 methods={'crypto': 'simulated', 'equity': 'simulated', 'etf': 'simulated'}"
+    },
+    {
+      "group": "CAUSAL",
+      "name": "/api/data/v1/market/flow rejects missing as_of with 400",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "group": "CAUSAL",
+      "name": "/api/data/v1/market/candles?symbol=AAPL rejects missing as_of with 400",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "group": "CAUSAL",
+      "name": "/api/data/v1/market/news rejects missing as_of with 400",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "group": "CAUSAL",
+      "name": "/api/data/v1/market/treemap rejects missing as_of with 400",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "group": "G10",
+      "name": "backdated news invisible at T=12:00Z",
+      "ok": true,
+      "detail": "visible_count=5"
+    },
+    {
+      "group": "G10",
+      "name": "backdated news visible at T=17:00Z",
+      "ok": true,
+      "detail": "visible_count=17"
+    },
+    {
+      "group": "G10",
+      "name": "news feed sorted by knowledge_time DESC with all items <= as_of",
+      "ok": true,
+      "detail": "n=17"
+    },
+    {
+      "group": "G10",
+      "name": "no flow row, candle, or treemap value leaks knowledge_time > T",
+      "ok": true,
+      "detail": "flow_rows=23 bars=186 sectors=10"
+    },
+    {
+      "group": "G10",
+      "name": "every flow row explicitly declares its estimation method",
+      "ok": true,
+      "detail": [
+        "simulated"
+      ]
+    },
+    {
+      "group": "SIM",
+      "name": "planted AAPL bullish flow lead signal produces positive 15m drift",
+      "ok": true,
+      "detail": "ret_15m=1.1780%"
+    },
+    {
+      "group": "SIM",
+      "name": "planted ASML.AS positive catalyst produces positive 30m return",
+      "ok": true,
+      "detail": "ret_30m=2.5259%"
+    },
+    {
+      "group": "SIM",
+      "name": "planted LHA.DE negative catalyst produces negative 30m return",
+      "ok": true,
+      "detail": "ret_30m=-2.1068%"
+    },
+    {
+      "group": "SIM",
+      "name": "12 planted noise news controls classified Neutral",
+      "ok": true,
+      "detail": "count=12"
+    },
+    {
+      "group": "CAUSAL",
+      "name": "treemap rejects intraday_ts > as_of with 400",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "group": "G10",
+      "name": "treemap portfolio_eur renders demo_main holdings totaling 10000 EUR",
+      "ok": true,
+      "detail": "sectors=7 total_eur=10000.00"
+    },
+    {
+      "group": "PERF",
+      "name": "4-view scrubber round-trip p95 < 300 ms",
+      "ok": true,
+      "detail": "p50=82.7ms p95=150.4ms max=171.7ms"
+    },
+    {
+      "group": "SDK",
+      "name": "QspClient Arrow read returns causal DataFrame",
+      "ok": true,
+      "detail": "rows=1170"
+    },
+    {
+      "group": "OPS",
+      "name": "portfolio.approved_orders records manual checklist (zero broker)",
+      "ok": true,
+      "detail": "apr-1797862447-786b24"
+    },
+    {
+      "group": "CTX",
+      "name": "/v1/context reflects mode switch immediately (simulated -> replay -> simulated)",
+      "ok": true,
+      "detail": "replay=replay restored=simulated"
+    },
+    {
+      "group": "PRIV",
+      "name": "no user_*.toml file staged or tracked",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

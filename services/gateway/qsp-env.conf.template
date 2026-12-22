@@ -1,0 +1,20 @@
+# Rendered at container start by the nginx image's envsubst step (only defined env vars are substituted,
+# nginx variables such as $http_authorization stay as they are). Output: /tmp/qsp-env.conf (tmpfs).
+
+# Requests from the compute zone come from modules (source IP in the qsp_compute subnet). They never get the
+# viewer token injected: every module reads with its own lease token, attributed and ceiling-checked.
+geo $qsp_from_compute {
+    default 0;
+    ${QSP_COMPUTE_PREFIX}.0/24 1;
+}
+
+map $host $qsp_viewer_auth {
+    default "Bearer ${QSP_VIEWER_TOKEN}";
+}
+
+# explicit token (CLI: admin) passes through; edge request without token -> viewer; compute without -> none
+map "$qsp_from_compute|$http_authorization" $qsp_data_auth {
+    "~^0\|$"  $qsp_viewer_auth;
+    "~^1\|$"  "";
+    default   $http_authorization;
+}

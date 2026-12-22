@@ -1,0 +1,66 @@
+{
+  "milestone": "M11.10",
+  "gate": "G20",
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "group": "TAX_DE",
+      "name": "Vorabpauschale & 30% equity-ETF Teilfreistellung exact analytical parity",
+      "ok": true,
+      "detail": {
+        "basisertrag_eur": 160.3,
+        "gross_vorabpauschale_eur": 160.3,
+        "teilfreistellung_rate": 0.3,
+        "taxable_vorabpauschale_eur": 112.21,
+        "tax_due_eur": 29.5954,
+        "months_held": 12.0
+      }
+    },
+    {
+      "group": "TAX_DE",
+      "name": "live /v1/portfolio/tax-de -> 200 demo_main with permanent disclaimer & rates",
+      "ok": true,
+      "detail": "HTTP 200 total_eur=10000.0 net_dist=168.5"
+    },
+    {
+      "group": "PRIVACY",
+      "name": "tax-de rejects private portfolio_id without admin token (403)",
+      "ok": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "group": "COMPACT",
+      "name": "POST /v1/snapshots/compact idempotent double-run & Merkle verified",
+      "ok": true,
+      "detail": "h1=76b1216f49c3c16853c6bdffa5779cac6f2e8ffdb7922e28849d21893f1e071a h2=76b1216f49c3c16853c6bdffa5779cac6f2e8ffdb7922e28849d21893f1e071a dedup2=0"
+    },
+    {
+      "group": "PARITY",
+      "name": "check_replay_parity passes <=1e-12 & flags vendor revisions",
+      "ok": true,
+      "detail": "exact=exact_parity rev=vendor_revision_detected"
+    },
+    {
+      "group": "PARITY",
+      "name": "qsp parity check CLI exits 0 on exact parity",
+      "ok": true,
+      "detail": "record=0 parity=0 \u2713 parity status=exact_parity \u00b7 max_abs_diff=0.000e+00 \u00b7 tol=1.0e-12 \u00b7 \nas_of=2026-12-21T23:00:46Z"
+    },
+    {
+      "group": "EGRESS_STAGE2",
+      "name": "docker-compose.egress-enforced.yml declares read_only, cap_drop ALL, io.qsp.role=overlay, 0 docker.sock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "EGRESS_STAGE2",
+      "name": "Stage-2 overlay starts cleanly & qsp doctor exits 0 (0 shadow containers)",
+      "ok": true,
+      "detail": "doctor=0 egress_stage=network_stage_2"
+    }
+  ]
+}

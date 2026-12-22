@@ -1,0 +1,52 @@
+[
+ {
+  "host": "data-api.binance.vision",
+  "path": "/api/v3/klines",
+  "params": {
+   "symbol": "TESTUSDT",
+   "startTime": 1767225300000
+  },
+  "file": "klines_page1.json"
+ },
+ {
+  "host": "data-api.binance.vision",
+  "path": "/api/v3/klines",
+  "params": {
+   "symbol": "TESTUSDT",
+   "startTime": 1767226200000
+  },
+  "file": "klines_page2.json"
+ },
+ {
+  "host": "data-api.binance.vision",
+  "path": "/api/v3/klines",
+  "params": {
+   "symbol": "FAILOVER"
+  },
+  "status": 503
+ },
+ {
+  "host": "api.binance.com",
+  "path": "/api/v3/klines",
+  "params": {
+   "symbol": "FAILOVER"
+  },
+  "file": "klines_page2.json"
+ },
+ {
+  "host": "data-api.binance.vision",
+  "path": "/api/v3/klines",
+  "params": {
+   "symbol": "NOSUCH"
+  },
+  "status": 400
+ },
+ {
+  "host": "fapi.binance.com",
+  "path": "/fapi/v1/fundingRate",
+  "params": {
+   "symbol": "TESTUSDT"
+  },
+  "file": "funding.json"
+ }
+]

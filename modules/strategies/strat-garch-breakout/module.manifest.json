@@ -1,0 +1,50 @@
+{
+  "module_id": "strat-garch-breakout",
+  "kind": "strategy",
+  "version": "0.1.0",
+  "contract": "1.2",
+  "description": "Hourly volatility breakout against a weekly-refitted GARCH(1,1) forecast. High turnover, cost-sensitive.",
+  "capabilities_required": [
+    "crypto.spot.ohlcv"
+  ],
+  "capabilities_provided": [
+    "strategy.returns",
+    "strategy.signals"
+  ],
+  "trials": 12,
+  "port": 8080,
+  "endpoints": {
+    "health": "/health",
+    "manifest": "/manifest",
+    "metrics": "/metrics",
+    "run": "/v1/run"
+  },
+  "resources": {
+    "cpus": 1.0,
+    "memory": "1g"
+  },
+  "topology": {
+    "compose_project": "qsp-mod-strat-garch-breakout",
+    "networks": [
+      "qsp_compute"
+    ],
+    "containers": [
+      {
+        "name": "qsp-strat-garch-breakout",
+        "role": "main",
+        "networks": [
+          "qsp_compute"
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "label": "GARCH Breakout",
+    "color": "#257de0",
+    "panels": [
+      "equity",
+      "drawdown",
+      "turnover"
+    ]
+  }
+}
